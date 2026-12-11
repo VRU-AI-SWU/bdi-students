@@ -1,0 +1,70 @@
+# Advanced AI-Driven Data Science & Decision Intelligence · Notebooks
+
+[ภาษาไทย](README.md)
+
+Notebooks for the training course **Advanced AI-Driven Data Science & Decision Intelligence**,
+an 18-hour (3-day) hands-on course supported by the Big Data Institute (Public Organization), Thailand,
+prepared by faculty of the Department of Computer Science, Faculty of Science, Srinakharinwirot University.
+
+📖 **Course website** (each module's pages and cell-by-cell solutions with outputs): https://vru-ai-swu.github.io/bdi-students/en/
+
+## Getting started
+
+**You need** a Google account (a free one works) and a browser. Nothing to install.
+
+1. **Open a lab:** click ![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg) in the tables below; the notebook opens in Google Colab.
+2. **Save your own copy:** **File → Save a copy in Drive** before you start, or your work is lost when you close the tab.
+3. **Run from top to bottom:** `Shift + Enter` cell by cell (the first cell installs the package versions the course uses), or **Runtime → Run all**.
+4. **Do the hands-on parts**, then run the 🔎 cells to check your answers.
+
+## Symbols in the notebooks
+
+| Symbol | Meaning |
+|---|---|
+| ✏️ **TODO** | write code in place of `___` or `...` |
+| 🤖 **Gemini** | a task where Gemini writes code or a report for you; the prompt is given, with a list of mistakes Gemini often makes |
+| 🔎 **Check** | a cell that checks your result or Gemini's and says what is wrong if it fails |
+| 🤔 **Think first** | a question to think about and answer briefly before you look at the solution |
+
+## Try first, then look at the solution
+
+Every lab comes in two versions: **✏️ Starter** and **✅ Solution**. Always open the starter first. If you are really stuck,
+open the lab's page on the course website, where each answer is folded so you can open only the one you need.
+
+## Using Gemini in Colab
+
+- **Gemini panel:** click ✦ at the bottom of Colab and type the prompt the lab gives. Gemini writes code into a cell; click **Accept and run**, or edit it first.
+- **Gemini in code** (`from google.colab import ai`): uses the Google account you are signed in with; no API key needed.
+- **Gemini's answers change every time.** Yours may differ from the solution; what must pass is the 🔎 cell, not the exact text.
+- **Do not trust Gemini straight away:** check its numbers and conclusions every time. That is the core skill of this course.
+- **Never put real organisational or personal data into Gemini.** Use only the course data.
+
+## Labs
+
+### Module 1: Advanced Data Science with Generative AI
+
+| Lab | ✏️ Starter | ✅ Solution |
+|---|---|---|
+| Lab 1: Frame the question, then explore the data with Gemini | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.en.ipynb) |
+| Lab 2: Four "unusual" groups: how many are real? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.en.ipynb) |
+| Lab 3: A PM2.5 forecast that is too good to be true (data leakage) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.en.ipynb) |
+| Lab 4: Check a report Gemini wrote (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.ipynb) |
+
+## Data
+
+The notebooks load their data from the [`data/`](data/) folder by URL; there is nothing to download.
+Datasets A–D are **simulated** for teaching and do not come from any real organisation. Dataset E (PM2.5, Chiang Mai) comes from Open-Meteo; see [`data/README.md`](data/README.md) for details and credits.
+
+## Troubleshooting
+
+| Problem | Try |
+|---|---|
+| `NameError` for a variable | an earlier cell has not run: **Runtime → Run before** |
+| strange results after many edits | **Runtime → Restart session and run all** |
+| Colab disconnected | click **Connect** and run again from the top (your Drive copy is safe) |
+| Gemini is slow or unavailable for a while | wait and try again; labs that call Gemini in code include a recorded report so you can carry on |
+| a 🔎 cell fails | read its message, fix your cell or Gemini's, and run it again |
+
+## License
+
+Notebook text: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · code: MIT · dataset E: Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

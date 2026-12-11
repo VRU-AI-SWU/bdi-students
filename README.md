@@ -1,0 +1,70 @@
+# Advanced AI-Driven Data Science & Decision Intelligence · Notebooks
+
+[English](README.en.md)
+
+Notebook สำหรับหลักสูตรอบรม **การพัฒนาทักษะด้านวิทยาศาสตร์ข้อมูลขั้นสูงด้วยปัญญาประดิษฐ์ เพื่อการวิเคราะห์เชิงคาดการณ์และการตัดสินใจอัจฉริยะ**
+หลักสูตรอบรมเชิงปฏิบัติการ 18 ชั่วโมง (3 วัน) สนับสนุนโดยสถาบันข้อมูลขนาดใหญ่ (องค์การมหาชน)
+จัดทำโดยคณาจารย์ภาควิชาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ
+
+📖 **เว็บไซต์หลักสูตร** (เนื้อหาแต่ละ module และเฉลยพร้อม output ทีละ cell): https://vru-ai-swu.github.io/bdi-students/
+
+## เริ่มต้นใช้งาน
+
+**สิ่งที่ต้องมี:** บัญชี Google (บัญชีฟรีใช้ได้) และเบราว์เซอร์ ไม่ต้องติดตั้งอะไรในเครื่อง
+
+1. **เปิด lab:** กดปุ่ม ![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg) ในตารางด้านล่าง notebook จะเปิดใน Google Colab
+2. **บันทึกสำเนาของตัวเอง:** เมนู **File → Save a copy in Drive** ก่อนเริ่มเขียน ถ้าไม่บันทึก งานที่ทำจะหายเมื่อปิดหน้า
+3. **รันจากบนลงล่าง:** กด `Shift + Enter` ทีละ cell (cell แรกติดตั้ง package รุ่นที่หลักสูตรใช้) หรือ **Runtime → Run all**
+4. **ทำส่วนที่ต้องลงมือทำ** แล้วรัน cell 🔎 เพื่อตรวจคำตอบ
+
+## สัญลักษณ์ใน notebook
+
+| สัญลักษณ์ | ความหมาย |
+|---|---|
+| ✏️ **TODO** | เติมโค้ดแทนที่ `___` หรือ `...` |
+| 🤖 **Gemini** | งานที่ให้ Gemini ช่วยเขียนโค้ดหรือรายงาน มี prompt ให้ และมีรายการ "จุดที่ Gemini มักพลาด" ให้ระวัง |
+| 🔎 **ตรวจ** | cell ตรวจผลของคุณหรือของ Gemini ถ้าไม่ผ่านจะบอกว่าผิดตรงไหน |
+| 🤔 **ลองคิดก่อน** | คำถามให้คิดและเขียนคำตอบสั้นๆ ก่อนดูเฉลย |
+
+## ลงมือทำก่อน แล้วค่อยดูเฉลย
+
+ทุก lab มี 2 ฉบับ: **✏️ ลงมือทำ** (starter) และ **✅ เฉลย** ให้เปิดฉบับลงมือทำก่อนเสมอ ถ้าติดจริงๆ
+ค่อยเปิดหน้า lab บนเว็บไซต์หลักสูตร ซึ่งซ่อนเฉลยไว้ทีละจุดให้กดเปิดเฉพาะที่ต้องการ
+
+## ใช้ Gemini ใน Colab
+
+- **แผง Gemini:** กดปุ่ม ✦ ด้านล่างของ Colab แล้วพิมพ์ prompt ตามที่ lab ให้ Gemini จะเขียนโค้ดลง cell ให้กด **Accept and run** หรือแก้ก่อนรัน
+- **Gemini ในโค้ด** (`from google.colab import ai`): ใช้บัญชี Google ที่ล็อกอินอยู่ ไม่ต้องมี API key
+- **คำตอบของ Gemini เปลี่ยนไปทุกครั้ง** ของคุณอาจต่างจากเฉลย สิ่งที่ต้องผ่านคือ cell 🔎 ไม่ใช่ข้อความให้ตรงกัน
+- **อย่าเชื่อ Gemini ทันที:** ตรวจตัวเลขและข้อสรุปทุกครั้ง นี่คือทักษะหลักของหลักสูตร
+- **ห้ามใส่ข้อมูลจริงของหน่วยงานหรือข้อมูลส่วนบุคคล** ลงใน Gemini ใช้เฉพาะข้อมูลของหลักสูตร
+
+## Labs
+
+### Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.ipynb) |
+| Lab 2: เจอ "กลุ่มผิดปกติ" 4 กลุ่ม จริงกี่กลุ่ม | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.ipynb) |
+| Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.ipynb) |
+| Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.ipynb) |
+
+## ข้อมูลที่ใช้
+
+notebook โหลดข้อมูลจากโฟลเดอร์ [`data/`](data/) ผ่าน URL โดยอัตโนมัติ ไม่ต้องดาวน์โหลดเอง
+ชุด A–D เป็น **ข้อมูลจำลอง** สำหรับการสอน ไม่ใช่ข้อมูลจริงของหน่วยงานใด ชุด E (PM2.5 เชียงใหม่) มาจาก Open-Meteo ดูรายละเอียดและที่มาใน [`data/README.md`](data/README.md)
+
+## ถ้าติดปัญหา
+
+| อาการ | ลองทำ |
+|---|---|
+| `NameError` ว่าไม่รู้จักตัวแปร | ยังไม่ได้รัน cell ก่อนหน้า ใช้ **Runtime → Run before** |
+| ผลแปลกหลังแก้หลายรอบ | **Runtime → Restart session and run all** |
+| Colab ตัดการเชื่อมต่อ | กด **Connect** แล้วรันใหม่จากบนลงล่าง (สำเนาใน Drive ยังอยู่) |
+| Gemini ตอบช้าหรือใช้ไม่ได้ชั่วคราว | รอสักครู่แล้วลองใหม่ lab ที่ใช้ Gemini ในโค้ดมีรายงานที่บันทึกไว้ให้ทำต่อได้ |
+| cell 🔎 ไม่ผ่าน | อ่านข้อความที่แจ้ง แก้ cell ของคุณหรือของ Gemini แล้วรันซ้ำ |
+
+## License
+
+เนื้อหาใน notebook เผยแพร่ภายใต้ [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · โค้ดใช้ MIT · ข้อมูลชุด E ใช้ตาม [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ของ Open-Meteo
