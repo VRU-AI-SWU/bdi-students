@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../m4-causal-whatif/index.html" rel="next">
+<link href="../m3-forecasting/m3-lab1-baselines-cv.html" rel="next">
 <link href="../w1-human-ai-modeling/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
 
@@ -202,6 +205,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Forecasting workload against baselines, with time-ordered CV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab2-ml-exogenous.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: One ML model for 20 stores, and features you can really know in advance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab3-uncertainty.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: Prediction intervals you can trust, with coverage checked by CV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab4-ai-interpretation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: Let Gemini forecast and explain, then check it against the data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></a>
   </div>
 </li>
@@ -245,8 +268,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#example-used-throughout-pm2.5-in-chiang-mai" id="toc-example-used-throughout-pm2.5-in-chiang-mai" class="nav-link" data-scroll-target="#example-used-throughout-pm2.5-in-chiang-mai">Example used throughout: PM2.5 in Chiang Mai</a></li>
+  <li><a href="#time-series-forecasting-start-from-a-baseline" id="toc-time-series-forecasting-start-from-a-baseline" class="nav-link" data-scroll-target="#time-series-forecasting-start-from-a-baseline">1. Time Series Forecasting: start from a baseline</a></li>
+  <li><a href="#time-series-cross-validation" id="toc-time-series-cross-validation" class="nav-link" data-scroll-target="#time-series-cross-validation">2. Time-series Cross-validation</a></li>
+  <li><a href="#ml-based-forecasting" id="toc-ml-based-forecasting" class="nav-link" data-scroll-target="#ml-based-forecasting">3. ML-based Forecasting</a></li>
+  <li><a href="#external-factors-and-feature-engineering" id="toc-external-factors-and-feature-engineering" class="nav-link" data-scroll-target="#external-factors-and-feature-engineering">4. External Factors and Feature Engineering</a></li>
+  <li><a href="#forecast-uncertainty" id="toc-forecast-uncertainty" class="nav-link" data-scroll-target="#forecast-uncertainty">5. Forecast Uncertainty</a></li>
+  <li><a href="#ai-assisted-forecast-interpretation" id="toc-ai-assisted-forecast-interpretation" class="nav-link" data-scroll-target="#ai-assisted-forecast-interpretation">6. AI-assisted Forecast Interpretation</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#review-questions" id="toc-review-questions" class="nav-link" data-scroll-target="#review-questions">Review questions</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: closing the module</a></li>
   </ul>
 </nav>
@@ -257,7 +289,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">Day 2</a></li><li class="breadcrumb-item"><a href="../m3-forecasting/index.html"><span class="chapter-title">Module 3: AI-Enhanced Forecasting</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Module 3: AI-Enhanced Forecasting</span></h1>
-<p class="subtitle lead">Day 2</p>
+<p class="subtitle lead">Day 2 · 2.5 hours (30-minute talk + 120 minutes of labs)</p>
 </div>
 
 
@@ -274,49 +306,420 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
+<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step.
+     Numbers on this page: docs/page-numbers/m3-theory.py (dataset E) and the lab runs. -->
+<p>Ask Gemini to “forecast the next 4 weeks” and you get numbers at once. But how accurate are they, are they better than a simple method, do they use data that has not happened yet, and how far off could they be? This module asks those questions of every forecast, whether it comes from a model or from AI.</p>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>After this module, learners will be able to</p>
+<ol type="1">
+<li>Build time-series baselines (naive, seasonal naive, the seasonal normal) and compare models with them fairly</li>
+<li>Evaluate forecasts with rolling-origin cross-validation that moves forward in time, not one split or a random split</li>
+<li>Build one ML model for many series (a global model) from lags and features that are really known on the forecast day</li>
+<li>Build prediction intervals and check their coverage, overall and by group</li>
+<li>Check forecasts and explanations from AI against the data before acting on them</li>
+</ol>
+</section>
+<section id="example-used-throughout-pm2.5-in-chiang-mai" class="level2">
+<h2 class="anchored" data-anchor-id="example-used-throughout-pm2.5-in-chiang-mai">Example used throughout: PM2.5 in Chiang Mai</h2>
+<p>This page uses <strong>real dataset E</strong> (<code>pm25_chiangmai.csv</code>): daily PM2.5 for Chiang Mai over 1,579 days (5 Aug 2022 – 30 Nov 2026), with rain, wind and humidity, from Open-Meteo (CC BY 4.0). The PM2.5 values come from the CAMS atmospheric model, not from a monitoring station. Every number on this page was computed from this file. The labs use simulated datasets A (patient appointments), B (permits) and D (store sales).</p>
+<p>The task: <strong>“forecast PM2.5 1–7 days ahead to warn the public and plan outdoor activities”</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Month</th>
+<th>Mean PM2.5 (µg/m³)</th>
+<th>Month</th>
+<th>Mean PM2.5 (µg/m³)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jan</td>
+<td>26</td>
+<td>Jul</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Feb</td>
+<td>29</td>
+<td>Aug</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Mar</td>
+<td><strong>38</strong></td>
+<td>Sep</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Apr</td>
+<td><strong>37</strong></td>
+<td>Oct</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>May</td>
+<td>18</td>
+<td>Nov</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Jun</td>
+<td>12</td>
+<td>Dec</td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<p>The haze season (Feb–Apr) is about 3 times higher than the rainy season, and it moves more from day to day: the day-to-day change has a standard deviation of about 9.5 µg/m³ in March and April against 2.7 in July.</p>
+</section>
+<section id="time-series-forecasting-start-from-a-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="time-series-forecasting-start-from-a-baseline">1. Time Series Forecasting: start from a baseline</h2>
+<p>A time series usually has a <strong>level</strong>, a <strong>trend</strong> and <strong>seasonality</strong> (FPPpy Ch.3). Before any model, you need <strong>baselines</strong> anyone can compute (FPPpy §5.2):</p>
+<ul>
+<li><strong>mean:</strong> the average of all past values</li>
+<li><strong>naive:</strong> the latest value, “tomorrow is like today”</li>
+<li><strong>seasonal naive:</strong> the value from the same point of the last season, such as the same day last year</li>
+<li><strong>seasonal normal (climatology):</strong> the average of the same period in earlier years (here ±7 days)</li>
+</ul>
+<p>Only then compare with models such as <strong>ETS</strong> (exponential smoothing, FPPpy Ch.8) and ARIMA (Ch.9). This table forecasts 7 days ahead every 14 days over the last 2 years (52 cut-offs × 7 days), each time using only data before the cut-off.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>MAE (µg/m³)</th>
+<th>1 day ahead</th>
+<th>7 days ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mean</td>
+<td>9.35</td>
+<td>11.0</td>
+<td>9.2</td>
+</tr>
+<tr class="even">
+<td>same day last year (seasonal naive)</td>
+<td>8.04</td>
+<td>8.5</td>
+<td>9.0</td>
+</tr>
+<tr class="odd">
+<td>naive</td>
+<td>6.98</td>
+<td>4.9</td>
+<td>7.7</td>
+</tr>
+<tr class="even">
+<td>ETS (log, damped trend)</td>
+<td>6.90</td>
+<td>4.8</td>
+<td>7.6</td>
+</tr>
+<tr class="odd">
+<td>seasonal normal (±7 days)</td>
+<td>5.53</td>
+<td>6.1</td>
+<td>6.5</td>
+</tr>
+<tr class="even">
+<td><strong>naive → seasonal normal</strong></td>
+<td><strong>5.11</strong></td>
+<td><strong>4.2</strong></td>
+<td><strong>6.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For tomorrow, today’s value says the most; further ahead, the seasonal normal matters more. ETS, which knows nothing of the yearly season, is therefore no better than naive. The last row combines the two: it starts from today’s ratio to the seasonal normal and lets that ratio fade day by day (× 0.8 per day, a value set in advance, not tuned). A simple method that understands the data beats a more complex model, in line with the M5 forecasting competition, where simple methods remained hard to beat (Makridakis et al., 2022).</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a> (dataset B) the mean for each weekday is off by 2.76 requests per day, the same as ETS (MASE 0.77, i.e.&nbsp;23% better than seasonal naive), while seasonal ARIMA gets 3.57, no different from seasonal naive at 3.58.</p>
+</section>
+<section id="time-series-cross-validation" class="level2">
+<h2 class="anchored" data-anchor-id="time-series-cross-validation">2. Time-series Cross-validation</h2>
+<p>A random train/test split does not work for time series: the model would see days after the test days, which in real use have not happened yet. And a single split can be lucky or unlucky. <strong>Rolling-origin CV</strong> (FPPpy §5.10; Tashman, 2000) uses many cut-offs and moves forward:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  C1["Cut-off 1&lt;br/&gt;train: every day before it → test: next 7 days"]
+  C2["Cut-off 2 (+14 days)&lt;br/&gt;longer train → test: next 7 days"]
+  C3["… cut-off 52&lt;br/&gt;longest train → test: last 7 days"]
+  M["Average the errors over all cut-offs&lt;br/&gt;then compare methods"]
+  C1 --&gt; C2 --&gt; C3 --&gt; M
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Two examples from the PM2.5 data:</p>
+<ul>
+<li><strong>A single split can mislead:</strong> on the last 7 days alone, “same day last year” beats every method (MAE 4.21), although over 52 cut-offs it is the second worst (8.04).</li>
+<li><strong>A random split looks too good:</strong> a gradient-boosting model using yesterday’s value and the day of the year gets an MAE of 3.94 with a random 80/20 split, but 4.59 when trained on earlier data and tested on the actual last year (different test days, but the second is what users will experience). k-fold is valid only in some cases, such as autoregressive models with uncorrelated residuals (Bergmeir et al., 2018).</li>
+</ul>
+<p>Measure with <strong>MAE</strong> (average error in the data’s units) and <strong>MASE</strong> (MAE divided by the error of seasonal naive, FPPpy §5.8; below 1 = better than seasonal naive). Never report the error on the data used for fitting: in Lab 1 it is 2.61, lower than CV (2.76), because the model has already seen that data.</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a> Gemini picked the right method because it copied the notebook’s CV results, but it put in MAE 2.76 as a fixed number instead of computing it.</p>
+</section>
+<section id="ml-based-forecasting" class="level2">
+<h2 class="anchored" data-anchor-id="ml-based-forecasting">3. ML-based Forecasting</h2>
+<p>With many series (many stores, many stations), instead of one model per series, build one <strong>global model</strong> that learns from all of them at once (Montero-Manso &amp; Hyndman, 2021). Turn the series into a table: each row is one day of one series, and the features are past values (<strong>lags</strong>), moving averages and the calendar; then use gradient boosting (Januschowski et al., 2022), the approach that won the M5 competition (Makridakis et al., 2022). Deep-learning and foundation models for time series (TimeGPT, Chronos, TimesFM) are covered in FPPpy Ch.14–15.</p>
+<p>The key rule: to forecast h steps ahead, lags must be <strong>at least h</strong> back, and moving averages must be shifted before averaging.</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a> (dataset D, 20 stores, 4 weeks ahead) the global model gets a CV MAE of 0.095 million THB against 0.167 for the best baseline, while leaky features (a 1-week lag) get 0.075, which looks better but cannot be used.</p>
+</section>
+<section id="external-factors-and-feature-engineering" class="level2">
+<h2 class="anchored" data-anchor-id="external-factors-and-feature-engineering">4. External Factors and Feature Engineering</h2>
+<p>External factors help if they are <strong>known on the forecast day</strong> (FPPpy §7.4, Ch.10):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Example</th>
+<th>Usable?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Known in advance for certain</td>
+<td>holidays, calendar, promotion plan</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Known only as a forecast</td>
+<td>weather on the days ahead</td>
+<td>use the <strong>forecast</strong>, and evaluate with the forecast</td>
+</tr>
+<tr class="odd">
+<td>Actual values from the past</td>
+<td>yesterday’s weather</td>
+<td>✅ as a lag</td>
+</tr>
+<tr class="even">
+<td>Known only after the fact</td>
+<td>actual weather on the forecast day</td>
+<td>❌ data leakage</td>
+</tr>
+</tbody>
+</table>
+<p>A test on tomorrow’s PM2.5 (gradient boosting, tested on the last 365 days):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Features</th>
+<th>MAE (µg/m³)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM2.5 of the last 2 days + day of year</td>
+<td>4.69</td>
+</tr>
+<tr class="even">
+<td>+ <strong>yesterday’s</strong> rain, wind, humidity</td>
+<td><strong>4.41</strong></td>
+</tr>
+<tr class="odd">
+<td>+ <strong>tomorrow’s actual</strong> rain, wind, humidity</td>
+<td>4.64</td>
+</tr>
+</tbody>
+</table>
+<p>Yesterday’s weather helps and is really known. Tomorrow’s actual weather did not help in this test, and even if it did it could not be used, because it has not happened yet: you would need a weather forecast, which can be wrong. (This test is a single split: a pointer, not a conclusion.)</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a>, dropping the promotion and holiday plan worsens MAE from 0.095 to 0.134, while adding the actual temperature gives 0.096, and <code>leak_test</code> (change the future data and see whether the features change) flags that column.</p>
+</section>
+<section id="forecast-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="forecast-uncertainty">5. Forecast Uncertainty</h2>
+<p>A forecast should come with a <strong>prediction interval</strong> (FPPpy §5.5), and its <strong>coverage</strong> must be checked: a 90% interval should contain the actual value about 90% of the time on data not used to build it.</p>
+<p>A test with the naive → seasonal normal method: the width of the 90% interval is set from the errors at the first year of cut-offs (Dec 2024 – Nov 2025) and tested on the next year (182 forecasts, 42 of them in the haze season).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Interval width</th>
+<th>Coverage</th>
+<th>Haze season</th>
+<th>Other</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Same every day</td>
+<td>0.90</td>
+<td><strong>0.71</strong></td>
+<td>0.95</td>
+</tr>
+<tr class="even">
+<td>By season</td>
+<td>0.90</td>
+<td>0.81</td>
+<td>0.93</td>
+</tr>
+<tr class="odd">
+<td><strong>Proportional (log)</strong></td>
+<td><strong>0.93</strong></td>
+<td><strong>0.93</strong></td>
+<td><strong>0.93</strong></td>
+</tr>
+</tbody>
+</table>
+<p>An overall coverage of 0.90 looks on target, but in the haze season, when people need warnings most, the interval covers only 71%. Errors grow with the level, so a proportional width covers both seasons equally: it is 41 µg/m³ wide on average in the haze season and 18 in the rest of the year, against 23 every day with the same width.</p>
+<p>Using real past errors instead of an assumed distribution is called <strong>conformal prediction</strong> (Angelopoulos &amp; Bates, 2023). Time series are not exchangeable as the basic theory assumes, so always check coverage on a later period (Stankevičiūtė et al., 2021). For a decision, forecast the <strong>quantile</strong> that matches the risk you can accept and score it with <strong>pinball loss</strong> (FPPpy §5.9; Gneiting &amp; Raftery, 2007).</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a> (dataset A) the normal-formula 95% interval covers 0.91 but only 0.66 on Mondays; conformal covers 0.96 and 0.91 on Mondays. Gemini said it wrote its code “to pass the asserts” and computed the errors on the data used for fitting, so it covered only 0.91.</p>
+</section>
+<section id="ai-assisted-forecast-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-forecast-interpretation">6. AI-assisted Forecast Interpretation</h2>
+<p>An LLM reads time-series numbers and writes explanations fluently, but the evidence on accuracy is weak: Tan et al. (2024) found that removing the LLM from LLM-based forecasters did not reduce accuracy, and Merrill et al.&nbsp;(2024) found that LLMs still reason poorly about time series. Use AI to draft, write code and suggest hypotheses, then <strong>check every number and every causal claim against the data</strong>.</p>
+<p><strong>In the lab:</strong> in <a href="../m3-forecasting/m3-lab4-ai-interpretation.html">Lab 4</a> (dataset D) Gemini forecast 8 weeks for 20 stores with an MAE of 0.127: better than the baseline (0.162) but worse than our model (0.094). Asked why store S11’s sales fell, all 3 runs blamed hotter weather, although the other stores had the same weather and did not fall: relative to them, S11 dropped suddenly to 85% from 3 Feb 2025 and never recovered.</p>
+</section>
+<section id="labs" class="level2">
+<h2 class="anchored" data-anchor-id="labs">Labs</h2>
+<p>Every lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Lab</th>
+<th>📖 Read online</th>
+<th>✏️ Starter</th>
+<th>✅ Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1: Forecasting workload against baselines, with time-ordered CV · 30 min · dataset B</td>
+<td><a href="../m3-forecasting/m3-lab1-baselines-cv.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab1-baselines-cv.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab1-baselines-cv.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: One ML model for 20 stores, and features you can really know in advance · 35 min · dataset D</td>
+<td><a href="../m3-forecasting/m3-lab2-ml-exogenous.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab2-ml-exogenous.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab2-ml-exogenous.en.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: Prediction intervals you can trust, with coverage checked by CV · 30 min · dataset A</td>
+<td><a href="../m3-forecasting/m3-lab3-uncertainty.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: Let Gemini forecast and explain, then check it against the data · 25 min · dataset D</td>
+<td><a href="../m3-forecasting/m3-lab4-ai-interpretation.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.en.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+<p>Datasets A, B and D are simulated, not real data from any organisation. Lab 4 calls Gemini from code, so it must run in Colab; if Gemini cannot be called, the notebook uses a real recorded answer from Gemini.</p>
+<p><strong>Exercise (category 4, forecasting and scenario simulation):</strong> it comes at the end of Module 4 and starts from a forecast with an interval, as in <a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a>.</p>
+</section>
+<section id="review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="review-questions">Review questions</h2>
+<ol type="1">
+<li>ETS has an MAE of 6.90 µg/m³. What else do you need to know before calling it good?</li>
+<li>Why does naive win for tomorrow, while the seasonal normal wins further ahead?</li>
+<li>On the last 7 days alone, “same day last year” wins. Why should you not choose it?</li>
+<li>When forecasting 4 weeks ahead, can a 1-week lag be a feature? Why?</li>
+<li>How should weather on the forecast day be used as a feature without leaking?</li>
+<li>A 90% interval covers 90% overall but only 71% in the haze season. How would you fix it, and how would you know it is fixed?</li>
+<li>Gemini says sales fell because of hot weather. How would you check that explanation against the data?</li>
+</ol>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>Hyndman, Athanasopoulos, Garza, Challu, Mergenthaler &amp; Olivares (2026), <em>Forecasting: Principles and Practice, the Pythonic Way</em> (FPPpy), Ch.3, §5.2, §5.5, §5.8, §5.9, §5.10, §7.4, Ch.8–10, Ch.14–15 · <a href="https://otexts.com/fpppy" class="uri">https://otexts.com/fpppy</a></li>
+<li>Tashman (2000), “Out-of-sample tests of forecasting accuracy: an analysis and review”, <em>IJF</em> 16(4) · <a href="https://doi.org/10.1016/S0169-2070(00)00065-0" class="uri">https://doi.org/10.1016/S0169-2070(00)00065-0</a></li>
+<li>Bergmeir, Hyndman &amp; Koo (2018), “A note on the validity of cross-validation for evaluating autoregressive time series prediction”, <em>CSDA</em> 120 · <a href="https://doi.org/10.1016/j.csda.2017.11.003" class="uri">https://doi.org/10.1016/j.csda.2017.11.003</a></li>
+<li>Makridakis, Spiliotis &amp; Assimakopoulos (2022), “M5 accuracy competition: Results, findings, and conclusions”, <em>IJF</em> 38(4) · <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" class="uri">https://doi.org/10.1016/j.ijforecast.2021.11.013</a></li>
+<li>Montero-Manso &amp; Hyndman (2021), “Principles and algorithms for forecasting groups of time series: Locality and globality”, <em>IJF</em> 37(4) · <a href="https://arxiv.org/abs/2008.00444" class="uri">https://arxiv.org/abs/2008.00444</a></li>
+<li>Januschowski et al.&nbsp;(2022), “Forecasting with trees”, <em>IJF</em> 38(4) · <a href="https://doi.org/10.1016/j.ijforecast.2021.10.004" class="uri">https://doi.org/10.1016/j.ijforecast.2021.10.004</a></li>
+<li>Angelopoulos &amp; Bates (2023), “Conformal Prediction: A Gentle Introduction”, <em>Foundations and Trends in ML</em> 16(4) · <a href="https://arxiv.org/abs/2107.07511" class="uri">https://arxiv.org/abs/2107.07511</a></li>
+<li>Stankevičiūtė, Alaa &amp; van der Schaar (2021), “Conformal Time-series Forecasting”, <em>Advances in NeurIPS</em> 34</li>
+<li>Gneiting &amp; Raftery (2007), “Strictly proper scoring rules, prediction, and estimation”, <em>JASA</em> 102(477) · <a href="https://doi.org/10.1198/016214506000001437" class="uri">https://doi.org/10.1198/016214506000001437</a></li>
+<li>Tan et al.&nbsp;(2024), “Are Language Models Actually Useful for Time Series Forecasting?”, NeurIPS · <a href="https://arxiv.org/abs/2406.16964" class="uri">https://arxiv.org/abs/2406.16964</a></li>
+<li>Merrill et al.&nbsp;(2024), “Language Models Still Struggle to Zero-shot Reason about Time Series” · <a href="https://arxiv.org/abs/2404.11757" class="uri">https://arxiv.org/abs/2404.11757</a></li>
+<li>statsmodels User Guide: Time Series Analysis · <a href="https://www.statsmodels.org/stable/tsa.html" class="uri">https://www.statsmodels.org/stable/tsa.html</a></li>
+<li>Dataset E: Open-Meteo Air Quality API (CAMS) and Historical Weather API (ERA5), CC BY 4.0 · <a href="https://open-meteo.com" class="uri">https://open-meteo.com</a></li>
+</ul>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In preparation
+<span class="screen-reader-only">Note</span>4 points to remember
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This page is being written.</p>
+<ol type="1">
+<li><strong>Compare with baselines using CV that moves forward in time.</strong> Naive, seasonal naive and the seasonal normal are often hard to beat; a single split or a random split gives misleading numbers (<a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a>)</li>
+<li><strong>Every feature must be known on the forecast day.</strong> Lags at least as long as the horizon; external factors that have not happened yet need their forecast; check with <code>leak_test</code>, not by a better MAE (<a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a>)</li>
+<li><strong>A forecast needs an interval, and the interval needs its coverage checked by group.</strong> An overall coverage on target can hide an interval that is too narrow on the days or seasons that matter most (<a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a>)</li>
+<li><strong>Numbers and explanations from AI are hypotheses.</strong> Compare them with baselines on unseen data, and check causal claims against a comparison group (<a href="../m3-forecasting/m3-lab4-ai-interpretation.html">Lab 4</a>)</li>
+</ol>
 </div>
 </div>
-<section id="topics" class="level2">
-<h2 class="anchored" data-anchor-id="topics">Topics</h2>
-<ul>
-<li>Time Series Forecasting</li>
-<li>ML-based Forecasting</li>
-<li>Time-series Cross-validation</li>
-<li>Forecast Uncertainty</li>
-<li>External Factors &amp; Feature Engineering</li>
-<li>AI-assisted Forecast Interpretation</li>
+<p><strong>After this module you should be able to</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Build naive, seasonal naive and the seasonal normal, and report models against them with MAE and MASE</label></li>
+<li><label><input type="checkbox">Write rolling-origin CV over many cut-offs, and explain why a random split is not allowed</label></li>
+<li><label><input type="checkbox">Build lags and moving averages that do not leak, and a global model for many series</label></li>
+<li><label><input type="checkbox">Sort external factors into known in advance, known only as a forecast, and known only after the fact</label></li>
+<li><label><input type="checkbox">Build conformal prediction intervals and check coverage overall and by group</label></li>
+<li><label><input type="checkbox">Use quantiles and pinball loss when the decision is asymmetric</label></li>
+<li><label><input type="checkbox">Check forecasts and explanations from Gemini against the data</label></li>
 </ul>
-</section>
-<section id="labs" class="level2">
-<h2 class="anchored" data-anchor-id="labs">Labs</h2>
-<table class="caption-top">
+<p><strong>Common mistakes</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Lab</th>
-<th>📖 On this site</th>
-<th>✏️ Starter</th>
-<th>✅ Solution</th>
+<th>You see</th>
+<th>Ask</th>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>“The model has an MAE of 2.4”</td>
+<td>Measured on the fitted data, one split, or CV over many cut-offs, and what does seasonal naive get over the same period?</td>
+</tr>
+<tr class="even">
+<td>“80/20 train/test split, very accurate”</td>
+<td>Random or time-ordered? Is the test entirely after the training data?</td>
+</tr>
+<tr class="odd">
+<td>“Adding a feature improved MAE a lot”</td>
+<td>Is that feature known on the forecast day? Are the lags far enough back?</td>
+</tr>
+<tr class="even">
+<td>“Using weather made it more accurate”</td>
+<td>Actual weather or the weather forecast? Which will exist in real use?</td>
+</tr>
+<tr class="odd">
+<td>“The model’s 95% interval”</td>
+<td>Has its coverage been checked on data not used to build it, and for the groups that matter?</td>
+</tr>
+<tr class="even">
+<td>“AI says sales fell because of the weather”</td>
+<td>Did other groups with the same weather fall too, and was the change sudden or seasonal?</td>
+</tr>
 </tbody>
 </table>
-</section>
-<section id="recap" class="level2">
-<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
-<!-- Written in step 3 (CLAUDE.md): key points, what you can now do, common mistakes, on to the next module -->
+<p><strong>Next:</strong> a forecast says <strong>what will happen</strong> if things carry on as before, not <strong>what will happen if we do X</strong>. Module 4 is about separating association from cause, and about simulating “what if…” scenarios.</p>
 
 
 </section>
@@ -832,8 +1235,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../m4-causal-whatif/index.html" class="pagination-link" aria-label="Module 4: Causal Thinking &amp; What-if Analysis">
-        <span class="nav-page-text"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="pagination-link" aria-label="Lab 1: Forecasting workload against baselines, with time-ordered CV">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: Forecasting workload against baselines, with time-ordered CV</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

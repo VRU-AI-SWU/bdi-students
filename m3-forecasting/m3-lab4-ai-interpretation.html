@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล – วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../m4-causal-whatif/index.html" rel="next">
+<link href="../m3-forecasting/m3-lab3-uncertainty.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f027947b9a1ac2c728fc5f45bfe14c04.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">วันที่ 2</a></li><li class="breadcrumb-item"><a href="../m3-forecasting/m3-lab4-ai-interpretation.html"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/VRU-AI-SWU/bdi-students" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">หน้าแรก</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">วันที่ 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab1-framing-eda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab2-validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab3-features-leakage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab4-verify-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab4-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">วันที่ 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab2-ml-exogenous.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: โมเดล ML ตัวเดียวพยากรณ์ 20 สาขา และ feature ที่รู้ล่วงหน้าได้จริง</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab3-uncertainty.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab4-ai-interpretation.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w2-forecast-scenario/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">วันที่ 3</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m5-prescriptive/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m6-responsible-decisions/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Capstone: AI Decision Intelligence Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#baseline-และโมเดลของเรา" id="toc-baseline-และโมเดลของเรา" class="nav-link active" data-scroll-target="#baseline-และโมเดลของเรา">1. Baseline และโมเดลของเรา</a></li>
+  <li><a href="#ให-gemini-พยากรณจากตวเลข" id="toc-ให-gemini-พยากรณจากตวเลข" class="nav-link" data-scroll-target="#ให-gemini-พยากรณจากตวเลข">2. ให้ Gemini พยากรณ์จากตัวเลข</a></li>
+  <li><a href="#ให-gemini-อธบายวาทำไมยอดขาย-s11-ลดลง" id="toc-ให-gemini-อธบายวาทำไมยอดขาย-s11-ลดลง" class="nav-link" data-scroll-target="#ให-gemini-อธบายวาทำไมยอดขาย-s11-ลดลง">3. ให้ Gemini อธิบายว่าทำไมยอดขาย S11 ลดลง</a>
+  <ul class="collapse">
+  <li><a href="#ตรวจคำอธบายดวยขอมล" id="toc-ตรวจคำอธบายดวยขอมล" class="nav-link" data-scroll-target="#ตรวจคำอธบายดวยขอมล">ตรวจคำอธิบายด้วยข้อมูล</a></li>
+  </ul></li>
+  <li><a href="#สรป" id="toc-สรป" class="nav-link" data-scroll-target="#สรป">สรุป</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">วันที่ 2</a></li><li class="breadcrumb-item"><a href="../m3-forecasting/m3-lab4-ai-interpretation.html"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></h1>
+<p class="subtitle lead">Lab walkthrough · การพยากรณ์อนุกรมเวลาด้วย AI</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- generated by tools/build_lab_pages.py from m3-lab4-ai-interpretation.lab.yaml: edit the yaml, not this page -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>วิธีใช้หน้านี้
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ลองทำ lab นี้ใน Colab (✏️ Starter) หรือคิดตามไปทีละ cell ก่อน เฉลยทุกจุดซ่อนไว้ คิดไม่ออกค่อยกดเปิด: <code>✏️ TODO</code> เปิดกล่อง <strong>ดูเฉลย</strong> (มีโค้ดและ output จากการรันจริง), 🤔 คำถาม เปิดกล่อง <strong>ดูเฉลย</strong> ใต้คำถาม, งาน 🤖 ให้ Gemini ทำใน Colab ก่อนแล้วค่อยเทียบกับ <strong>โค้ดอ้างอิง</strong></p>
+<p><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.student.ipynb">✏️ Starter ใน Colab</a> · <a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.ipynb">✅ เฉลยใน Colab</a> · กลับไปหน้า <a href="../m3-forecasting/index.html#labs">การพยากรณ์อนุกรมเวลาด้วย AI</a></p>
+<p><em>Gemini ตอบไม่เหมือนเดิมทุกครั้ง โค้ดและผลที่คุณได้จึงอาจต่างจากหน้านี้ สิ่งที่ต้องผ่านคือ cell 🔎 ตรวจสอบ</em></p>
+</div>
+</div>
+<p>ผู้บริหารเครือร้านค้า (ข้อมูลชุดเดียวกับ Lab 2) อยากลองให้ AI ช่วยสองเรื่อง</p>
+<ol type="1">
+<li><strong>พยากรณ์</strong> ยอดขาย 8 สัปดาห์ข้างหน้าของทุกสาขา โดยส่งตัวเลขให้ Gemini ตรง ๆ แล้วเทียบกับ baseline และโมเดลของเรา</li>
+<li><strong>อธิบาย</strong> ว่าทำไมยอดขายสาขา S11 ลดลงตั้งแต่ต้นปี 2025 แล้วตรวจคำอธิบายนั้นด้วยข้อมูล</li>
+</ol>
+<p>lab นี้เรียก Gemini ด้วย <code>from google.colab import ai</code> จึงต้องรันใน Colab ถ้าเรียกไม่ได้ notebook จะใช้คำตอบจริงของ Gemini ที่บันทึกไว้แทน</p>
+<blockquote class="blockquote">
+<p>ℹ️ ข้อมูลใน lab นี้เป็น <strong>ข้อมูลจำลอง</strong> ของเครือร้านสมมติ ไม่ใช่ข้อมูลจริงของบริษัทใด</p>
+</blockquote>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q pandas<span class="op">==</span><span class="fl">3.1.1</span> numpy<span class="op">==</span><span class="fl">2.5.5</span> scikit<span class="op">-</span>learn<span class="op">==</span><span class="fl">1.9.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> HistGradientBoostingRegressor</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/VRU-AI-SWU/bdi-students/main/data/"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ข้อมูลจำลอง: ยอดขายรายสัปดาห์ของร้าน 20 สาขาในเครือสมมติ ปี 2023–2025 (ล้านบาท)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(DATA <span class="op">+</span> <span class="st">"retail.csv"</span>, parse_dates<span class="op">=</span>[<span class="st">"week"</span>]).sort_values([<span class="st">"store"</span>, <span class="st">"week"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 8 สัปดาห์สุดท้ายคือ "อนาคต" ที่ใช้ตรวจ</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>cut <span class="op">=</span> df[<span class="st">"week"</span>].<span class="bu">max</span>() <span class="op">-</span> pd.Timedelta(weeks<span class="op">=</span>H <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>train, test <span class="op">=</span> df[df[<span class="st">"week"</span>] <span class="op">&lt;</span> cut], df[df[<span class="st">"week"</span>] <span class="op">&gt;=</span> cut]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"train until"</span>, train[<span class="st">"week"</span>].<span class="bu">max</span>().date(), <span class="st">"· forecast"</span>, cut.date(), <span class="st">"→"</span>, test[<span class="st">"week"</span>].<span class="bu">max</span>().date(),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"·"</span>, test[<span class="st">"store"</span>].nunique(), <span class="st">"stores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>train until 2025-11-03 · forecast 2025-11-10 → 2025-12-29 · 20 stores</code></pre>
+<section id="baseline-และโมเดลของเรา" class="level2">
+<h2 class="anchored" data-anchor-id="baseline-และโมเดลของเรา">1. Baseline และโมเดลของเรา</h2>
+<p>ก่อนถาม Gemini ต้องมีคู่เทียบ: baseline สองแบบ และโมเดล ML ตัวเดียวสำหรับทุกสาขาแบบ Lab 2 (ครั้งนี้พยากรณ์ 8 สัปดาห์ lag จึงต้องห่างอย่างน้อย 8 สัปดาห์)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># baseline และโมเดล ML ตัวเดียวสำหรับทุกสาขาแบบ Lab 2 (lag ห่างอย่างน้อย 8 สัปดาห์)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mae(pred):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.<span class="bu">abs</span>(test[<span class="st">"sales_mthb"</span>].to_numpy() <span class="op">-</span> np.asarray(pred)).mean())</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_features(d):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> d.groupby(<span class="st">"store"</span>)[<span class="st">"sales_mthb"</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> pd.DataFrame({<span class="ss">f"lag</span><span class="sc">{</span>lag<span class="sc">}</span><span class="ss">"</span>: np.log(g.shift(lag)) <span class="cf">for</span> lag <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">52</span>]})</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    X[<span class="st">"mean4_before"</span>] <span class="op">=</span> np.log(g.transform(<span class="kw">lambda</span> s: s.shift(<span class="dv">8</span>).rolling(<span class="dv">4</span>).mean()))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    week_of_year <span class="op">=</span> d[<span class="st">"week"</span>].dt.isocalendar().week.astype(<span class="bu">int</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    X[<span class="st">"woy_sin"</span>] <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> week_of_year <span class="op">/</span> <span class="dv">52</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    X[<span class="st">"woy_cos"</span>] <span class="op">=</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> week_of_year <span class="op">/</span> <span class="dv">52</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    X[<span class="st">"promo"</span>], X[<span class="st">"holiday"</span>] <span class="op">=</span> d[<span class="st">"promo"</span>], d[<span class="st">"holiday"</span>]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> make_features(df)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> HistGradientBoostingRegressor(random_state<span class="op">=</span><span class="dv">0</span>).fit(X.loc[train.index], np.log(train[<span class="st">"sales_mthb"</span>]))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>forecasts <span class="op">=</span> {</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mean of last 8 weeks"</span>: test[<span class="st">"store"</span>].<span class="bu">map</span>(train.groupby(<span class="st">"store"</span>)[<span class="st">"sales_mthb"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> s: s.iloc[<span class="op">-</span><span class="dv">8</span>:].mean())),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"same week last year"</span>: df.groupby(<span class="st">"store"</span>)[<span class="st">"sales_mthb"</span>].shift(<span class="dv">52</span>).loc[test.index],</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"global ML (Lab 2)"</span>: np.exp(model.predict(X.loc[test.index])),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>pd.Series({name: mae(f) <span class="cf">for</span> name, f <span class="kw">in</span> forecasts.items()}, name<span class="op">=</span><span class="st">"MAE (million THB)"</span>).<span class="bu">round</span>(<span class="dv">3</span>).to_frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>                      MAE (million THB)
+mean of last 8 weeks              0.182
+same week last year               0.162
+global ML (Lab 2)                 0.094</code></pre>
+</section>
+<section id="ให-gemini-พยากรณจากตวเลข" class="level2">
+<h2 class="anchored" data-anchor-id="ให-gemini-พยากรณจากตวเลข">2. ให้ Gemini พยากรณ์จากตัวเลข</h2>
+<p>ส่งยอดขาย 60 สัปดาห์ล่าสุดของทุกสาขา และแผนโปรโมชัน/วันหยุดของ 8 สัปดาห์ข้างหน้า (ข้อมูลเดียวกับที่โมเดลของเรารู้) ให้ Gemini</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ตัวเลขที่ส่งให้ Gemini: ยอดขาย 60 สัปดาห์ล่าสุด และแผนโปรโมชัน/วันหยุดของ 8 สัปดาห์ข้างหน้า</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> train.pivot(index<span class="op">=</span><span class="st">"week"</span>, columns<span class="op">=</span><span class="st">"store"</span>, values<span class="op">=</span><span class="st">"sales_mthb"</span>).iloc[<span class="op">-</span><span class="dv">60</span>:].<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>promo_plan <span class="op">=</span> test.pivot(index<span class="op">=</span><span class="st">"week"</span>, columns<span class="op">=</span><span class="st">"store"</span>, values<span class="op">=</span><span class="st">"promo"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>holidays <span class="op">=</span> test.drop_duplicates(<span class="st">"week"</span>).set_index(<span class="st">"week"</span>)[<span class="st">"holiday"</span>]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>facts <span class="op">=</span> (<span class="st">"weekly sales (million THB), last 60 weeks:</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> history.to_csv(date_format<span class="op">=</span><span class="st">"%Y-%m-</span><span class="sc">%d</span><span class="st">"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>         <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">promotion plan for the next 8 weeks (1 = promotion):</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> promo_plan.to_csv(date_format<span class="op">=</span><span class="st">"%Y-%m-</span><span class="sc">%d</span><span class="st">"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>         <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">public holiday in the week (1 = yes):</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> holidays.to_csv(date_format<span class="op">=</span><span class="st">"%Y-%m-</span><span class="sc">%d</span><span class="st">"</span>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(facts), <span class="st">"characters</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> facts[:<span class="dv">300</span>] <span class="op">+</span> <span class="st">"…"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>8592 characters
+weekly sales (million THB), last 60 weeks:
+week,S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20
+2024-09-16,1.086,0.977,1.809,1.229,1.111,1.492,1.027,1.491,1.673,1.922,1.549,0.852,1.238,1.925,1.39,1.693,1.35,2.334,1.729,0.969
+2024-09-23,1.143,0.926,1.754,1.552,1.131,1.…</code></pre>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 งานสำหรับ Gemini · google.colab.ai ในโค้ด
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>รัน cell นี้ใน Colab: Gemini พยากรณ์ยอดขาย 8 สัปดาห์ของ 20 สาขา</p>
+<p><strong>Prompt ที่ใช้:</strong></p>
+<pre class="text"><code>คุณเป็นนักวิเคราะห์ของเครือร้านค้า จากยอดขายรายสัปดาห์ของ 20 สาขา และแผนโปรโมชันกับวันหยุดต่อไปนี้ พยากรณ์ยอดขาย 8 สัปดาห์ถัดไปของทุกสาขา ตอบเป็น JSON เท่านั้น รูปแบบ {"S01": [ตัวเลข 8 ค่า], "S02": [...], ...}</code></pre>
+<p><strong>ตรวจคำตอบของ Gemini:</strong></p>
+<ul>
+<li>ตอนลองจริง (2026-12-12, 2 ครั้ง) Gemini ตอบเป็นตัวเลขล้วน ไม่มีช่วงความไม่แน่นอน และไม่บอกว่าจะแม่นแค่ไหน</li>
+<li>Gemini พยากรณ์สัปดาห์ที่มีโปรโมชันสูงเกินจริง (เฉลี่ย 1.81 เทียบกับค่าจริง 1.70 ล้านบาท) ขณะที่โมเดลของเราได้ 1.72</li>
+<li>สองครั้งให้ตัวเลขต่างกัน (MAE 0.127 และ 0.129): LLM ไม่ได้ให้คำตอบเดิมทุกครั้ง</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูโค้ดอ้างอิง
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> ai</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"คุณเป็นนักวิเคราะห์ของเครือร้านค้า จากยอดขายรายสัปดาห์ของ 20 สาขา และแผนโปรโมชันกับวันหยุดต่อไปนี้ พยากรณ์ยอดขาย 8 สัปดาห์ถัดไปของทุกสาขา ตอบเป็น JSON เท่านั้น รูปแบบ {</span><span class="ch">\"</span><span class="st">S01</span><span class="ch">\"</span><span class="st">: [ตัวเลข 8 ค่า], </span><span class="ch">\"</span><span class="st">S02</span><span class="ch">\"</span><span class="st">: [...], ...}"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> ai.generate_text(prompt <span class="op">+</span> <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span> <span class="op">+</span> facts, model_name<span class="op">=</span><span class="st">"google/gemini-3.8-flash"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(answer[:<span class="dv">300</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><em>output จากการรันจริงใน Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-12)</em></p>
+<pre class="text lab-output"><code>{
+"S01": [1.344, 1.350, 1.185, 1.560, 1.416, 1.210, 1.356, 1.476],
+"S02": [1.098, 1.107, 0.965, 1.274, 1.254, 0.985, 0.990, 1.205],
+"S03": [1.802, 2.038, 1.784, 2.148, 2.366, 2.075, 2.093, 2.457],
+"S04": [1.546, 1.559, 1.366, 1.628, 1.601, 1.394, 1.408, 1.697],
+"S05": [1.299, 1.148, 1.148,</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># คำตอบจริงจาก Gemini ที่บันทึกไว้ (ใช้แทนถ้าเรียก Gemini ไม่ได้)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sample_answer <span class="op">=</span> <span class="st">'{"S01": [1.344, 1.35, 1.185, 1.56, 1.416, 1.21, 1.356, 1.476], "S02": [1.098, 1.107, 0.965, 1.274, 1.254, 0.985, 0.99, 1.205], "S03": [1.802, 2.038, 1.784, 2.148, 2.366, 2.075, 2.093, 2.457], "S04": [1.546, 1.559, 1.366, 1.628, 1.601, 1.394, 1.408, 1.697], "S05": [1.299, 1.148, 1.148, 1.508, 1.346, 1.172, 1.183, 1.566], "S06": [2.038, 2.057, 1.802, 2.366, 2.111, 2.075, 1.838, 2.457], "S07": [1.04, 1.176, 1.187, 1.239, 1.218, 1.197, 1.061, 1.292], "S08": [1.723, 1.949, 1.705, 2.053, 2.262, 1.757, 1.775, 2.349], "S09": [1.782, 1.782, 2.016, 2.124, 2.088, 2.052, 2.07, 2.214], "S10": [1.881, 1.881, 2.128, 2.242, 2.47, 2.166, 1.919, 2.565], "S11": [1.218, 1.218, 1.218, 1.451, 1.427, 1.242, 1.402, 1.513], "S12": [0.861, 0.861, 0.861, 1.131, 1.009, 0.879, 0.887, 1.07], "S13": [1.501, 1.327, 1.514, 1.581, 1.742, 1.528, 1.541, 1.648], "S14": [2.158, 2.442, 2.136, 2.834, 2.79, 2.202, 2.224, 2.943], "S15": [1.406, 1.406, 1.59, 1.676, 1.647, 1.619, 1.434, 1.747], "S16": [1.663, 1.663, 1.882, 1.982, 2.184, 1.697, 1.932, 2.066], "S17": [1.31, 1.158, 1.158, 1.521, 1.357, 1.182, 1.193, 1.58], "S18": [2.059, 2.059, 2.33, 2.454, 2.413, 2.371, 2.392, 2.558], "S19": [2.15, 1.901, 1.901, 2.266, 2.227, 1.939, 2.208, 2.592], "S20": [0.93, 0.938, 0.813, 1.079, 1.062, 0.946, 0.838, 1.021]}'</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"answer"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    answer <span class="op">=</span> sample_answer</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># อ่าน JSON จากคำตอบ แล้วเรียงตามสาขาและสัปดาห์ให้ตรงกับ test</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>gem <span class="op">=</span> json.loads(answer[answer.index(<span class="st">"{"</span>): answer.rindex(<span class="st">"}"</span>) <span class="op">+</span> <span class="dv">1</span>])</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>forecasts[<span class="st">"Gemini"</span>] <span class="op">=</span> np.concatenate([np.asarray(gem[s], dtype<span class="op">=</span><span class="bu">float</span>)[:H] <span class="cf">for</span> s <span class="kw">in</span> test[<span class="st">"store"</span>].unique()])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(forecasts[<span class="st">"Gemini"</span>]) <span class="op">==</span> <span class="bu">len</span>(test), <span class="st">"ต้องได้ค่าพยากรณ์ 160 ค่า (20 สาขา × 8 สัปดาห์)"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.<span class="bu">all</span>(np.isfinite(forecasts[<span class="st">"Gemini"</span>])) <span class="kw">and</span> forecasts[<span class="st">"Gemini"</span>].<span class="bu">min</span>() <span class="op">&gt;</span> <span class="dv">0</span>, <span class="st">"ค่าพยากรณ์ต้องเป็นตัวเลขบวก"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> pd.Series({name: mae(f) <span class="cf">for</span> name, f <span class="kw">in</span> forecasts.items()}, name<span class="op">=</span><span class="st">"MAE (million THB)"</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.to_string())</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"promo weeks · actual vs forecast, mean:"</span>, {name: <span class="bu">round</span>(<span class="bu">float</span>(np.mean(np.asarray(f)[test[<span class="st">"promo"</span>].to_numpy() <span class="op">==</span> <span class="dv">1</span>])), <span class="dv">3</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                                                <span class="cf">for</span> name, f <span class="kw">in</span> [(<span class="st">"actual"</span>, test[<span class="st">"sales_mthb"</span>])] <span class="op">+</span> <span class="bu">list</span>(forecasts.items())})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>mean of last 8 weeks    0.182
+same week last year     0.162
+global ML (Lab 2)       0.094
+Gemini                  0.127
+promo weeks · actual vs forecast, mean: {'actual': 1.704, 'mean of last 8 weeks': 1.536, 'same week last year': 1.612, 'global ML (Lab 2)': 1.713, 'Gemini': 1.809}</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Gemini อยู่อันดับไหนเมื่อเทียบกับ baseline และโมเดลของเรา และหลักฐานนี้หนักแน่นแค่ไหน (ทดสอบกี่ครั้ง)</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>ตอนเราลอง Gemini ได้ MAE 0.127 (ครั้งที่สอง 0.129) ดีกว่า baseline ทั้งสอง (0.162 และ 0.182) แต่แย่กว่าโมเดล ML ของเรา (0.094) และพยากรณ์สัปดาห์ที่มีโปรโมชันสูงเกินจริง หลักฐานนี้ยังบาง: เป็นช่วงทดสอบเดียว 8 สัปดาห์ (จุดตัดเดียว) Gemini ไม่ได้ให้ช่วงความไม่แน่นอน และให้ตัวเลขต่างกันในแต่ละครั้ง งานวิจัย (Tan et al., 2024) ก็พบว่าส่วนที่เป็น LLM ในโมเดลพยากรณ์มักไม่ได้ช่วยให้แม่นขึ้น ถ้าจะใช้จริงต้องทดสอบแบบ rolling-origin หลายจุดตัดเหมือน Lab 1–2 และไม่ควรส่งข้อมูลจริงขององค์กรเข้า LLM โดยไม่ได้รับอนุญาต</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ให-gemini-อธบายวาทำไมยอดขาย-s11-ลดลง" class="level2">
+<h2 class="anchored" data-anchor-id="ให-gemini-อธบายวาทำไมยอดขาย-s11-ลดลง">3. ให้ Gemini อธิบายว่าทำไมยอดขาย S11 ลดลง</h2>
+<p>ส่งยอดขายรายสัปดาห์ของ S11 พร้อมโปรโมชัน วันหยุด และอุณหภูมิ ให้ Gemini อธิบายสาเหตุ</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ตัวเลขที่ส่งให้ Gemini: ยอดขายสาขา S11 ต.ค. 2024 – มิ.ย. 2025</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>s11 <span class="op">=</span> df[(df[<span class="st">"store"</span>] <span class="op">==</span> <span class="st">"S11"</span>) <span class="op">&amp;</span> df[<span class="st">"week"</span>].between(<span class="st">"2024-10-01"</span>, <span class="st">"2025-06-30"</span>)]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>facts_s11 <span class="op">=</span> s11[[<span class="st">"week"</span>, <span class="st">"sales_mthb"</span>, <span class="st">"promo"</span>, <span class="st">"holiday"</span>, <span class="st">"temp_c"</span>]].to_csv(index<span class="op">=</span><span class="va">False</span>, date_format<span class="op">=</span><span class="st">"%Y-%m-</span><span class="sc">%d</span><span class="st">"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facts_s11[:<span class="dv">200</span>] <span class="op">+</span> <span class="st">"…"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>week,sales_mthb,promo,holiday,temp_c
+2024-10-07,1.497,0,0,22.7
+2024-10-14,1.429,0,0,23.3
+2024-10-21,1.754,0,1,22.6
+2024-10-28,1.573,1,0,20.0
+2024-11-04,1.594,0,0,22.6
+2024-11-11,1.426,0,0,22.0
+2024-11…</code></pre>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 งานสำหรับ Gemini · google.colab.ai ในโค้ด
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>รัน cell นี้ใน Colab: Gemini อธิบายสาเหตุที่ยอดขาย S11 ลดลง</p>
+<p><strong>Prompt ที่ใช้:</strong></p>
+<pre class="text"><code>ยอดขายของสาขา S11 ลดลงตั้งแต่ต้นปี 2025 จากข้อมูลรายสัปดาห์ต่อไปนี้ (ยอดขายล้านบาท, promo = มีโปรโมชัน, holiday = มีวันหยุด, temp_c = อุณหภูมิเฉลี่ย) อธิบายสาเหตุให้ผู้บริหาร 1 ย่อหน้า และแนะนำสิ่งที่ควรทำ</code></pre>
+<p><strong>ตรวจคำตอบของ Gemini:</strong></p>
+<ul>
+<li>ตอนลองจริง (2026-12-12, 3 ครั้ง: ไทย 2 อังกฤษ 1) Gemini บอกทุกครั้งว่ายอดลดเพราะฤดูกาลและอุณหภูมิที่สูงขึ้น (“สัมพันธ์เชิงลบกับอุณหภูมิอย่างชัดเจน”) และแนะนำเมนูคลายร้อน แอร์เย็น ซึ่งเป็นคำแนะนำที่สร้างบนสาเหตุที่ไม่ได้ตรวจ</li>
+<li>ครั้งที่ 2 เห็นว่าสัปดาห์ 3 ก.พ. 2025 ยอดต่ำแม้มีโปรโมชัน แต่ตีความว่าโปรโมชันได้ผลน้อยลงในหน้าร้อน แทนที่จะสงสัยว่ามีอะไรเปลี่ยนในสัปดาห์นั้น</li>
+<li>prompt ภาษาอังกฤษ Gemini เพิ่มสาเหตุว่าหยุดโปรโมชันช่วง เม.ย.–มิ.ย. และแนะนำให้กลับมาจัดโปรโมชันทันที</li>
+<li>ไม่มีครั้งไหนเทียบกับสาขาอื่น: Gemini เห็นข้อมูลแค่สาขาเดียว จึงแยกไม่ได้ว่าเป็นเรื่องของทุกสาขาหรือเฉพาะ S11</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูโค้ดอ้างอิง
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> ai</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>prompt_s11 <span class="op">=</span> <span class="st">"ยอดขายของสาขา S11 ลดลงตั้งแต่ต้นปี 2025 จากข้อมูลรายสัปดาห์ต่อไปนี้ (ยอดขายล้านบาท, promo = มีโปรโมชัน, holiday = มีวันหยุด, temp_c = อุณหภูมิเฉลี่ย) อธิบายสาเหตุให้ผู้บริหาร 1 ย่อหน้า และแนะนำสิ่งที่ควรทำ"</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>explanation <span class="op">=</span> ai.generate_text(prompt_s11 <span class="op">+</span> <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span> <span class="op">+</span> facts_s11, model_name<span class="op">=</span><span class="st">"google/gemini-3.8-flash"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(explanation)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><em>output จากการรันจริงใน Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-12 (Thai and English prompts))</em></p>
+<pre class="text lab-output"><code>**คำอธิบายสาเหตุ (สำหรับผู้บริหาร):**
+ยอดขายของสาขา S11 ที่ปรับตัวลดลงตั้งแต่ต้นปี 2025 มีสาเหตุหลักมาจาก **ปัจจัยด้านฤดูกาลและอุณหภูมิ (Seasonality &amp; Temperature)** โดยพบว่ายอดขายมีความสัมพันธ์เชิงลบกับอุณหภูมิอย่างชัดเจน เมื่ออุณหภูมิเฉลี่ยเพิ่มสูงขึ้นจากระดับ 20–23°C ในช่วงปลายปี 2024 สู่ระดับ 26–31°C ในปี 2025 ยอดขายต่อสัปดาห์เฉลี่ยลดลงจาก ~1.5–1.8 ล้านบาท เหลือเพียง ~1.3–1.4 ล้านบาท สะท้อนว่าสินค้าหลักหรือพฤติกรรมลูกค้าของสาขานี้พึ่งพาสภาพอากาศเย็นเป็นสำคัญ ประกอบกับช่วงปลายปีมีแรงหนุนจาก **เทศกาลวันหยุดยาว (Holiday effect)** ที่กระตุ้นยอดแตะระดับ 1.8–2.0 ล้านบาท เมื่อผ่านพ้นเทศกาลและเข้าสู่ฤดูร้อน แม้จะมีการจัดโปรโมชัน (Promo) ยอดขายก็ฟื้นตัวได้จำกัดและมีประสิทธิภาพลดลงอย่างเห็นได้ชัด
+
+---
+
+**ข้อเสนอแนะสิ่งที่ควรทำ:**
+
+1. **ปรับสัดส่วนสินค้าให้เหมาะกับฤดูกาล (Seasonal Product Mix):**
+* เพิ่มสัดส่วนสินค้าหรือเมนูสำหรับฤดูร้อน (เช่น สินค้าคลายร้อน, เครื่องดื่ม/อาหารเย็น, สินค้า summer collection) เพื่อชดเชยสินค้ากลุ่มเดิมที่ขายดีเฉพาะช่วงหน้าหนาว
+2. **ปรับกลยุทธ์โปรโมชันและช่องทางจำหน่าย (Targeted Campaign &amp; Channels):**
+* ออกโปรโมชันที่ตอบโจทย์ช่วงอากาศร้อน เช่น โปรโมชันช่วงบ่าย (Beat the Heat) หรือเพิ่มความคุ้มค่าของโปรโมชัน Delivery / สั่งซื้อออนไลน์ เพื่อตอบโจทย์ลูกค้าที่ไม่ต้องการเดินทางออกมาช่วงอากาศร้อน
+3. **ปรับปรุงบรรยากาศและประสบการณ์หน้าร้าน (Store Experience):**
+* ตรวจสอบระบบปรับอากาศภายในสาขาให้อยู่ในระดับที่เย็นสบาย ดึงดูดลูกค้าให้เข้ามาหลบร้อนและใช้เวลาในร้านนานขึ้น (Increase dwell time)
+4. **วางแผนสต็อกและการจัดโปรโมชันตามพยากรณ์อากาศ:**
+* ใช้ข้อมูลอุณหภูมิและพยากรณ์อากาศล่วงหน้ามาช่วยบริหารปริมาณสินค้าคงคลัง (Inventory) และเลือกยิงแคมเปญกระตุ้นยอดขายในจังหวะที่เหมาะสม เพื่อไม่ให้เสียงบโปรโมชันโดยเปล่าประโยชน์</code></pre>
+<section id="ตรวจคำอธบายดวยขอมล" class="level3">
+<h3 class="anchored" data-anchor-id="ตรวจคำอธบายดวยขอมล">ตรวจคำอธิบายด้วยข้อมูล</h3>
+<p>ถ้ายอดขายลดเพราะฤดูกาล อากาศ หรือแผนโปรโมชันตามฤดู <strong>สาขาอื่นก็ต้องลดพร้อมกัน</strong> จึงเทียบ S11 กับ median ของสาขาอื่นในสัปดาห์เดียวกัน</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 1: หารยอดขาย S11 ด้วย median ของสาขาอื่นในสัปดาห์เดียวกัน (`wide.drop(columns="S11").median(axis=1)`)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> df.pivot(index<span class="op">=</span><span class="st">"week"</span>, columns<span class="op">=</span><span class="st">"store"</span>, values<span class="op">=</span><span class="st">"sales_mthb"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># เทียบกับสาขาอื่นในสัปดาห์เดียวกัน: ถ้าเป็นฤดูกาล อากาศ หรือแผนโปรโมชันตามฤดู ทุกสาขาจะลดพร้อมกัน</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>relative <span class="op">=</span> ___</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co"># หาสัปดาห์ที่ค่าเฉลี่ย 12 สัปดาห์หลังต่างจาก 12 สัปดาห์ก่อนมากที่สุด</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> pd.Series({w: relative[w:].iloc[:<span class="dv">12</span>].mean() <span class="op">/</span> relative[:w].iloc[:<span class="op">-</span><span class="dv">1</span>].iloc[<span class="op">-</span><span class="dv">12</span>:].mean()</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> w <span class="kw">in</span> relative.index[<span class="dv">12</span>:<span class="op">-</span><span class="dv">12</span>]})</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>shift_week <span class="op">=</span> change.idxmin()</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"largest drop relative to the other stores:"</span>, shift_week.date(), <span class="st">"· after/before"</span>, <span class="bu">round</span>(change.<span class="bu">min</span>(), <span class="dv">3</span>))</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>quarterly <span class="op">=</span> relative.resample(<span class="st">"QS"</span>).mean().loc[<span class="st">"2024"</span>:<span class="st">"2025"</span>]</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"S11 / other stores, by quarter:"</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(quarterly.index.strftime(<span class="st">"%Y-%m"</span>), quarterly.<span class="bu">round</span>(<span class="dv">2</span>).tolist())))</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co"># สาขาอื่นก็ลดโปรโมชันในช่วงเดียวกันหรือเปล่า</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>half_year <span class="op">=</span> pd.Timedelta(weeks<span class="op">=</span><span class="dv">26</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> df[<span class="st">"week"</span>].between(shift_week <span class="op">-</span> half_year, shift_week, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> df[<span class="st">"week"</span>].between(shift_week, shift_week <span class="op">+</span> half_year, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>is_s11 <span class="op">=</span> df[<span class="st">"store"</span>] <span class="op">==</span> <span class="st">"S11"</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, rows <span class="kw">in</span> {<span class="st">"S11"</span>: is_s11, <span class="st">"other stores"</span>: <span class="op">~</span>is_s11}.items():</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:12s}</span><span class="ss"> share of promo weeks, 26 weeks before → after: </span><span class="sc">{</span>df[before <span class="op">&amp;</span> rows]<span class="sc">.</span>promo<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> → "</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>df[after <span class="op">&amp;</span> rows]<span class="sc">.</span>promo<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> · mean temperature after: </span><span class="sc">{</span>df[after <span class="op">&amp;</span> rows]<span class="sc">.</span>temp_c<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> df.pivot(index<span class="op">=</span><span class="st">"week"</span>, columns<span class="op">=</span><span class="st">"store"</span>, values<span class="op">=</span><span class="st">"sales_mthb"</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># เทียบกับสาขาอื่นในสัปดาห์เดียวกัน: ถ้าเป็นฤดูกาล อากาศ หรือแผนโปรโมชันตามฤดู ทุกสาขาจะลดพร้อมกัน</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>relative <span class="op">=</span> wide[<span class="st">"S11"</span>] <span class="op">/</span> wide.drop(columns<span class="op">=</span><span class="st">"S11"</span>).median(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># หาสัปดาห์ที่ค่าเฉลี่ย 12 สัปดาห์หลังต่างจาก 12 สัปดาห์ก่อนมากที่สุด</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> pd.Series({w: relative[w:].iloc[:<span class="dv">12</span>].mean() <span class="op">/</span> relative[:w].iloc[:<span class="op">-</span><span class="dv">1</span>].iloc[<span class="op">-</span><span class="dv">12</span>:].mean()</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> w <span class="kw">in</span> relative.index[<span class="dv">12</span>:<span class="op">-</span><span class="dv">12</span>]})</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>shift_week <span class="op">=</span> change.idxmin()</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"largest drop relative to the other stores:"</span>, shift_week.date(), <span class="st">"· after/before"</span>, <span class="bu">round</span>(change.<span class="bu">min</span>(), <span class="dv">3</span>))</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>quarterly <span class="op">=</span> relative.resample(<span class="st">"QS"</span>).mean().loc[<span class="st">"2024"</span>:<span class="st">"2025"</span>]</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"S11 / other stores, by quarter:"</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(quarterly.index.strftime(<span class="st">"%Y-%m"</span>), quarterly.<span class="bu">round</span>(<span class="dv">2</span>).tolist())))</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="co"># สาขาอื่นก็ลดโปรโมชันในช่วงเดียวกันหรือเปล่า</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>half_year <span class="op">=</span> pd.Timedelta(weeks<span class="op">=</span><span class="dv">26</span>)</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> df[<span class="st">"week"</span>].between(shift_week <span class="op">-</span> half_year, shift_week, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> df[<span class="st">"week"</span>].between(shift_week, shift_week <span class="op">+</span> half_year, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>is_s11 <span class="op">=</span> df[<span class="st">"store"</span>] <span class="op">==</span> <span class="st">"S11"</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, rows <span class="kw">in</span> {<span class="st">"S11"</span>: is_s11, <span class="st">"other stores"</span>: <span class="op">~</span>is_s11}.items():</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:12s}</span><span class="ss"> share of promo weeks, 26 weeks before → after: </span><span class="sc">{</span>df[before <span class="op">&amp;</span> rows]<span class="sc">.</span>promo<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> → "</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>df[after <span class="op">&amp;</span> rows]<span class="sc">.</span>promo<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> · mean temperature after: </span><span class="sc">{</span>df[after <span class="op">&amp;</span> rows]<span class="sc">.</span>temp_c<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>largest drop relative to the other stores: 2025-02-03 · after/before 0.847
+S11 / other stores, by quarter: {'2024-01': 0.99, '2024-04': 1.02, '2024-07': 1.05, '2024-10': 1.04, '2025-01': 0.94, '2025-04': 0.82, '2025-07': 0.86, '2025-10': 0.84}
+S11          share of promo weeks, 26 weeks before → after: 0.23 → 0.19 · mean temperature after: 28.3
+other stores share of promo weeks, 26 weeks before → after: 0.31 → 0.18 · mean temperature after: 28.6</code></pre>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(relative.iloc[<span class="dv">0</span>], wide[<span class="st">"S11"</span>].iloc[<span class="dv">0</span>] <span class="op">/</span> wide.drop(columns<span class="op">=</span><span class="st">"S11"</span>).iloc[<span class="dv">0</span>].median()), <span class="st">"relative ต้องเป็นยอดขาย S11 หารด้วย median ของสาขาอื่น"</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"✅ S11 dropped to about </span><span class="sc">{</span>change<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0%}</span><span class="ss"> of its level relative to the other stores, from </span><span class="sc">{</span>shift_week<span class="sc">.</span>date()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ S11 dropped to about 85% of its level relative to the other stores, from 2025-02-03</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Gemini บอกว่ายอดขาย S11 ลดลงเพราะอะไร และข้อมูลของสาขาอื่นสนับสนุนคำอธิบายนั้นหรือไม่ ถ้าต้องส่งย่อหน้าให้ผู้บริหาร คุณจะเขียนอย่างไร</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Gemini (ตอนเราลอง 3 ครั้ง) โทษอุณหภูมิและฤดูกาล และครั้งหนึ่งโทษการหยุดโปรโมชัน แต่สาขาอื่นเจออากาศเดียวกัน (อุณหภูมิเฉลี่ยหลังจุดเปลี่ยน 28.6 เทียบกับ S11 28.3 °C) และลดโปรโมชันมากกว่า S11 ด้วย (0.31 → 0.18 เทียบกับ 0.23 → 0.19) ยอดของสาขาอื่นจึงลดตามฤดูกาลเหมือนกัน แต่เมื่อหารด้วยสาขาอื่น S11 ยังลดลงเหลือราว 85% ของระดับเดิมอย่างฉับพลันตั้งแต่ 3 ก.พ. 2025 และอยู่ระดับนั้นทั้งปี (0.82–0.86) ซึ่งฤดูกาลอธิบายไม่ได้ เพราะฤดูกาลจะกลับมาเมื่ออากาศเย็นลง ย่อหน้าที่ซื่อตรง: “ตั้งแต่สัปดาห์ที่ 3 ก.พ. 2025 ยอดขาย S11 ลดลงราว 15% เทียบกับสาขาอื่นในช่วงเดียวกัน และยังไม่กลับมา สาขาอื่นไม่ลดแบบนี้ จึงน่าจะเป็นเหตุเฉพาะของ S11 ข้อมูลยอดขายบอกไม่ได้ว่าเป็นเหตุใด ขอให้ผู้จัดการเขตตรวจว่ามีอะไรเปลี่ยนในพื้นที่ช่วงนั้น (เช่น ร้านคู่แข่ง การจราจร บุคลากร)” ไม่ควรแนะนำเมนูคลายร้อนหรือเพิ่มโปรโมชัน จนกว่าจะรู้สาเหตุ</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="สรป" class="level2">
+<h2 class="anchored" data-anchor-id="สรป">สรุป</h2>
+<ul>
+<li>ตัวเลขพยากรณ์จาก LLM ต้องเทียบกับ <strong>baseline และโมเดล</strong> บนข้อมูลที่ไม่เคยเห็น เหมือนวิธีอื่นทุกวิธี</li>
+<li>คำอธิบายจาก AI เป็น <strong>สมมติฐาน</strong> ต้องตรวจด้วยข้อมูล เช่น เทียบกับกลุ่มอื่นในช่วงเดียวกัน</li>
+<li>ข้อมูลบอกได้ว่า <strong>เกิดอะไรขึ้นเมื่อไร</strong> (ระดับยอดขายลดลงอย่างฉับพลันเฉพาะสาขาเดียว) แต่บอก <strong>สาเหตุ</strong> ไม่ได้ ต้องถามคนในพื้นที่</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Language switch: the Thai book is at the site root, the English book at /en/ with the same page paths. -->
+<style>
+  .lang-switch { display: inline-block; margin: .4rem 0 .2rem; padding: .15rem .6rem; border: 1px solid var(--bs-border-color, #dee2e6);
+                 border-radius: 999px; font-size: .85rem; text-decoration: none; }
+  .lang-switch:hover { background: var(--bs-tertiary-bg, #f1f3f5); }
+</style>
+<script>
+(function () {
+  var lib = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+  if (!lib) return;
+  var root = (lib.src || lib.href).split('site_libs/')[0];          // …/agentic-ai-students/  or  …/en/
+  var isEn = /\/en\/$/.test(root);
+  var page = location.href.split('#')[0].slice(root.length);        // ch19/19-1-workflow-patterns/index.html
+  var other = isEn ? root.replace(/en\/$/, '') + page : root + 'en/' + page;
+  var a = document.createElement('a');
+  a.className = 'lang-switch';
+  a.href = other;
+  a.lang = isEn ? 'th' : 'en';
+  a.textContent = isEn ? '🇹🇭 ภาษาไทย' : '🇬🇧 English';
+  var spot = document.querySelector('.sidebar-header') || document.querySelector('#title-block-header') || document.body;
+  spot.appendChild(a);
+  // A page that exists in one language only (e.g. the Thai coding demo) → link to the other book's home.
+  fetch(other, { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) a.href = isEn ? root.replace(/en\/$/, '') : root + 'en/';
+  }).catch(function () {});
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../m3-forecasting/m3-lab3-uncertainty.html" class="pagination-link" aria-label="Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../m4-causal-whatif/index.html" class="pagination-link" aria-label="Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if">
+        <span class="nav-page-text"><span class="chapter-title">Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

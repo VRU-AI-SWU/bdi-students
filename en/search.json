@@ -803,18 +803,95 @@
     "href": "m3-forecasting/index.html",
     "title": "Module 3: AI-Enhanced Forecasting",
     "section": "",
-    "text": "Topics",
+    "text": "Objectives\nAsk Gemini to “forecast the next 4 weeks” and you get numbers at once. But how accurate are they, are they better than a simple method, do they use data that has not happened yet, and how far off could they be? This module asks those questions of every forecast, whether it comes from a model or from AI.\nAfter this module, learners will be able to",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
     ]
   },
   {
-    "objectID": "m3-forecasting/index.html#topics",
-    "href": "m3-forecasting/index.html#topics",
+    "objectID": "m3-forecasting/index.html#objectives",
+    "href": "m3-forecasting/index.html#objectives",
     "title": "Module 3: AI-Enhanced Forecasting",
     "section": "",
-    "text": "Time Series Forecasting\nML-based Forecasting\nTime-series Cross-validation\nForecast Uncertainty\nExternal Factors & Feature Engineering\nAI-assisted Forecast Interpretation",
+    "text": "Build time-series baselines (naive, seasonal naive, the seasonal normal) and compare models with them fairly\nEvaluate forecasts with rolling-origin cross-validation that moves forward in time, not one split or a random split\nBuild one ML model for many series (a global model) from lags and features that are really known on the forecast day\nBuild prediction intervals and check their coverage, overall and by group\nCheck forecasts and explanations from AI against the data before acting on them",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#example-used-throughout-pm2.5-in-chiang-mai",
+    "href": "m3-forecasting/index.html#example-used-throughout-pm2.5-in-chiang-mai",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "Example used throughout: PM2.5 in Chiang Mai",
+    "text": "Example used throughout: PM2.5 in Chiang Mai\nThis page uses real dataset E (pm25_chiangmai.csv): daily PM2.5 for Chiang Mai over 1,579 days (5 Aug 2022 – 30 Nov 2026), with rain, wind and humidity, from Open-Meteo (CC BY 4.0). The PM2.5 values come from the CAMS atmospheric model, not from a monitoring station. Every number on this page was computed from this file. The labs use simulated datasets A (patient appointments), B (permits) and D (store sales).\nThe task: “forecast PM2.5 1–7 days ahead to warn the public and plan outdoor activities”\n\n\n\nMonth\nMean PM2.5 (µg/m³)\nMonth\nMean PM2.5 (µg/m³)\n\n\n\n\nJan\n26\nJul\n11\n\n\nFeb\n29\nAug\n12\n\n\nMar\n38\nSep\n15\n\n\nApr\n37\nOct\n19\n\n\nMay\n18\nNov\n21\n\n\nJun\n12\nDec\n26\n\n\n\nThe haze season (Feb–Apr) is about 3 times higher than the rainy season, and it moves more from day to day: the day-to-day change has a standard deviation of about 9.5 µg/m³ in March and April against 2.7 in July.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#time-series-forecasting-start-from-a-baseline",
+    "href": "m3-forecasting/index.html#time-series-forecasting-start-from-a-baseline",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "1. Time Series Forecasting: start from a baseline",
+    "text": "1. Time Series Forecasting: start from a baseline\nA time series usually has a level, a trend and seasonality (FPPpy Ch.3). Before any model, you need baselines anyone can compute (FPPpy §5.2):\n\nmean: the average of all past values\nnaive: the latest value, “tomorrow is like today”\nseasonal naive: the value from the same point of the last season, such as the same day last year\nseasonal normal (climatology): the average of the same period in earlier years (here ±7 days)\n\nOnly then compare with models such as ETS (exponential smoothing, FPPpy Ch.8) and ARIMA (Ch.9). This table forecasts 7 days ahead every 14 days over the last 2 years (52 cut-offs × 7 days), each time using only data before the cut-off.\n\n\n\nMethod\nMAE (µg/m³)\n1 day ahead\n7 days ahead\n\n\n\n\nmean\n9.35\n11.0\n9.2\n\n\nsame day last year (seasonal naive)\n8.04\n8.5\n9.0\n\n\nnaive\n6.98\n4.9\n7.7\n\n\nETS (log, damped trend)\n6.90\n4.8\n7.6\n\n\nseasonal normal (±7 days)\n5.53\n6.1\n6.5\n\n\nnaive → seasonal normal\n5.11\n4.2\n6.2\n\n\n\nFor tomorrow, today’s value says the most; further ahead, the seasonal normal matters more. ETS, which knows nothing of the yearly season, is therefore no better than naive. The last row combines the two: it starts from today’s ratio to the seasonal normal and lets that ratio fade day by day (× 0.8 per day, a value set in advance, not tuned). A simple method that understands the data beats a more complex model, in line with the M5 forecasting competition, where simple methods remained hard to beat (Makridakis et al., 2022).\nIn the lab: in Lab 1 (dataset B) the mean for each weekday is off by 2.76 requests per day, the same as ETS (MASE 0.77, i.e. 23% better than seasonal naive), while seasonal ARIMA gets 3.57, no different from seasonal naive at 3.58.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#time-series-cross-validation",
+    "href": "m3-forecasting/index.html#time-series-cross-validation",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "2. Time-series Cross-validation",
+    "text": "2. Time-series Cross-validation\nA random train/test split does not work for time series: the model would see days after the test days, which in real use have not happened yet. And a single split can be lucky or unlucky. Rolling-origin CV (FPPpy §5.10; Tashman, 2000) uses many cut-offs and moves forward:\n\n\n\n\n\n\nflowchart TD\n  C1[\"Cut-off 1&lt;br/&gt;train: every day before it → test: next 7 days\"]\n  C2[\"Cut-off 2 (+14 days)&lt;br/&gt;longer train → test: next 7 days\"]\n  C3[\"… cut-off 52&lt;br/&gt;longest train → test: last 7 days\"]\n  M[\"Average the errors over all cut-offs&lt;br/&gt;then compare methods\"]\n  C1 --&gt; C2 --&gt; C3 --&gt; M\n\n\n\n\n\n\nTwo examples from the PM2.5 data:\n\nA single split can mislead: on the last 7 days alone, “same day last year” beats every method (MAE 4.21), although over 52 cut-offs it is the second worst (8.04).\nA random split looks too good: a gradient-boosting model using yesterday’s value and the day of the year gets an MAE of 3.94 with a random 80/20 split, but 4.59 when trained on earlier data and tested on the actual last year (different test days, but the second is what users will experience). k-fold is valid only in some cases, such as autoregressive models with uncorrelated residuals (Bergmeir et al., 2018).\n\nMeasure with MAE (average error in the data’s units) and MASE (MAE divided by the error of seasonal naive, FPPpy §5.8; below 1 = better than seasonal naive). Never report the error on the data used for fitting: in Lab 1 it is 2.61, lower than CV (2.76), because the model has already seen that data.\nIn the lab: in Lab 1 Gemini picked the right method because it copied the notebook’s CV results, but it put in MAE 2.76 as a fixed number instead of computing it.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#ml-based-forecasting",
+    "href": "m3-forecasting/index.html#ml-based-forecasting",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "3. ML-based Forecasting",
+    "text": "3. ML-based Forecasting\nWith many series (many stores, many stations), instead of one model per series, build one global model that learns from all of them at once (Montero-Manso & Hyndman, 2021). Turn the series into a table: each row is one day of one series, and the features are past values (lags), moving averages and the calendar; then use gradient boosting (Januschowski et al., 2022), the approach that won the M5 competition (Makridakis et al., 2022). Deep-learning and foundation models for time series (TimeGPT, Chronos, TimesFM) are covered in FPPpy Ch.14–15.\nThe key rule: to forecast h steps ahead, lags must be at least h back, and moving averages must be shifted before averaging.\nIn the lab: in Lab 2 (dataset D, 20 stores, 4 weeks ahead) the global model gets a CV MAE of 0.095 million THB against 0.167 for the best baseline, while leaky features (a 1-week lag) get 0.075, which looks better but cannot be used.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#external-factors-and-feature-engineering",
+    "href": "m3-forecasting/index.html#external-factors-and-feature-engineering",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "4. External Factors and Feature Engineering",
+    "text": "4. External Factors and Feature Engineering\nExternal factors help if they are known on the forecast day (FPPpy §7.4, Ch.10):\n\n\n\n\n\n\n\n\nKind\nExample\nUsable?\n\n\n\n\nKnown in advance for certain\nholidays, calendar, promotion plan\n✅\n\n\nKnown only as a forecast\nweather on the days ahead\nuse the forecast, and evaluate with the forecast\n\n\nActual values from the past\nyesterday’s weather\n✅ as a lag\n\n\nKnown only after the fact\nactual weather on the forecast day\n❌ data leakage\n\n\n\nA test on tomorrow’s PM2.5 (gradient boosting, tested on the last 365 days):\n\n\n\nFeatures\nMAE (µg/m³)\n\n\n\n\nPM2.5 of the last 2 days + day of year\n4.69\n\n\n+ yesterday’s rain, wind, humidity\n4.41\n\n\n+ tomorrow’s actual rain, wind, humidity\n4.64\n\n\n\nYesterday’s weather helps and is really known. Tomorrow’s actual weather did not help in this test, and even if it did it could not be used, because it has not happened yet: you would need a weather forecast, which can be wrong. (This test is a single split: a pointer, not a conclusion.)\nIn the lab: in Lab 2, dropping the promotion and holiday plan worsens MAE from 0.095 to 0.134, while adding the actual temperature gives 0.096, and leak_test (change the future data and see whether the features change) flags that column.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#forecast-uncertainty",
+    "href": "m3-forecasting/index.html#forecast-uncertainty",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "5. Forecast Uncertainty",
+    "text": "5. Forecast Uncertainty\nA forecast should come with a prediction interval (FPPpy §5.5), and its coverage must be checked: a 90% interval should contain the actual value about 90% of the time on data not used to build it.\nA test with the naive → seasonal normal method: the width of the 90% interval is set from the errors at the first year of cut-offs (Dec 2024 – Nov 2025) and tested on the next year (182 forecasts, 42 of them in the haze season).\n\n\n\nInterval width\nCoverage\nHaze season\nOther\n\n\n\n\nSame every day\n0.90\n0.71\n0.95\n\n\nBy season\n0.90\n0.81\n0.93\n\n\nProportional (log)\n0.93\n0.93\n0.93\n\n\n\nAn overall coverage of 0.90 looks on target, but in the haze season, when people need warnings most, the interval covers only 71%. Errors grow with the level, so a proportional width covers both seasons equally: it is 41 µg/m³ wide on average in the haze season and 18 in the rest of the year, against 23 every day with the same width.\nUsing real past errors instead of an assumed distribution is called conformal prediction (Angelopoulos & Bates, 2023). Time series are not exchangeable as the basic theory assumes, so always check coverage on a later period (Stankevičiūtė et al., 2021). For a decision, forecast the quantile that matches the risk you can accept and score it with pinball loss (FPPpy §5.9; Gneiting & Raftery, 2007).\nIn the lab: in Lab 3 (dataset A) the normal-formula 95% interval covers 0.91 but only 0.66 on Mondays; conformal covers 0.96 and 0.91 on Mondays. Gemini said it wrote its code “to pass the asserts” and computed the errors on the data used for fitting, so it covered only 0.91.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#ai-assisted-forecast-interpretation",
+    "href": "m3-forecasting/index.html#ai-assisted-forecast-interpretation",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "6. AI-assisted Forecast Interpretation",
+    "text": "6. AI-assisted Forecast Interpretation\nAn LLM reads time-series numbers and writes explanations fluently, but the evidence on accuracy is weak: Tan et al. (2024) found that removing the LLM from LLM-based forecasters did not reduce accuracy, and Merrill et al. (2024) found that LLMs still reason poorly about time series. Use AI to draft, write code and suggest hypotheses, then check every number and every causal claim against the data.\nIn the lab: in Lab 4 (dataset D) Gemini forecast 8 weeks for 20 stores with an MAE of 0.127: better than the baseline (0.162) but worse than our model (0.094). Asked why store S11’s sales fell, all 3 runs blamed hotter weather, although the other stores had the same weather and did not fall: relative to them, S11 dropped suddenly to 85% from 3 Feb 2025 and never recovered.",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
@@ -825,7 +902,29 @@
     "href": "m3-forecasting/index.html#labs",
     "title": "Module 3: AI-Enhanced Forecasting",
     "section": "Labs",
-    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "text": "Labs\nEvery lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.\n\n\n\nLab\n📖 Read online\n✏️ Starter\n✅ Answers\n\n\n\n\nLab 1: Forecasting workload against baselines, with time-ordered CV · 30 min · dataset B\nanswers + outputs\nColab\nColab\n\n\nLab 2: One ML model for 20 stores, and features you can really know in advance · 35 min · dataset D\nanswers + outputs\nColab\nColab\n\n\nLab 3: Prediction intervals you can trust, with coverage checked by CV · 30 min · dataset A\nanswers + outputs\nColab\nColab\n\n\nLab 4: Let Gemini forecast and explain, then check it against the data · 25 min · dataset D\nanswers + outputs\nColab\nColab\n\n\n\nDatasets A, B and D are simulated, not real data from any organisation. Lab 4 calls Gemini from code, so it must run in Colab; if Gemini cannot be called, the notebook uses a real recorded answer from Gemini.\nExercise (category 4, forecasting and scenario simulation): it comes at the end of Module 4 and starts from a forecast with an interval, as in Lab 3.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#review-questions",
+    "href": "m3-forecasting/index.html#review-questions",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "Review questions",
+    "text": "Review questions\n\nETS has an MAE of 6.90 µg/m³. What else do you need to know before calling it good?\nWhy does naive win for tomorrow, while the seasonal normal wins further ahead?\nOn the last 7 days alone, “same day last year” wins. Why should you not choose it?\nWhen forecasting 4 weeks ahead, can a 1-week lag be a feature? Why?\nHow should weather on the forecast day be used as a feature without leaking?\nA 90% interval covers 90% overall but only 71% in the haze season. How would you fix it, and how would you know it is fixed?\nGemini says sales fell because of hot weather. How would you check that explanation against the data?",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#sources",
+    "href": "m3-forecasting/index.html#sources",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "Sources",
+    "text": "Sources\n\nHyndman, Athanasopoulos, Garza, Challu, Mergenthaler & Olivares (2026), Forecasting: Principles and Practice, the Pythonic Way (FPPpy), Ch.3, §5.2, §5.5, §5.8, §5.9, §5.10, §7.4, Ch.8–10, Ch.14–15 · https://otexts.com/fpppy\nTashman (2000), “Out-of-sample tests of forecasting accuracy: an analysis and review”, IJF 16(4) · https://doi.org/10.1016/S0169-2070(00)00065-0\nBergmeir, Hyndman & Koo (2018), “A note on the validity of cross-validation for evaluating autoregressive time series prediction”, CSDA 120 · https://doi.org/10.1016/j.csda.2017.11.003\nMakridakis, Spiliotis & Assimakopoulos (2022), “M5 accuracy competition: Results, findings, and conclusions”, IJF 38(4) · https://doi.org/10.1016/j.ijforecast.2021.11.013\nMontero-Manso & Hyndman (2021), “Principles and algorithms for forecasting groups of time series: Locality and globality”, IJF 37(4) · https://arxiv.org/abs/2008.00444\nJanuschowski et al. (2022), “Forecasting with trees”, IJF 38(4) · https://doi.org/10.1016/j.ijforecast.2021.10.004\nAngelopoulos & Bates (2023), “Conformal Prediction: A Gentle Introduction”, Foundations and Trends in ML 16(4) · https://arxiv.org/abs/2107.07511\nStankevičiūtė, Alaa & van der Schaar (2021), “Conformal Time-series Forecasting”, Advances in NeurIPS 34\nGneiting & Raftery (2007), “Strictly proper scoring rules, prediction, and estimation”, JASA 102(477) · https://doi.org/10.1198/016214506000001437\nTan et al. (2024), “Are Language Models Actually Useful for Time Series Forecasting?”, NeurIPS · https://arxiv.org/abs/2406.16964\nMerrill et al. (2024), “Language Models Still Struggle to Zero-shot Reason about Time Series” · https://arxiv.org/abs/2404.11757\nstatsmodels User Guide: Time Series Analysis · https://www.statsmodels.org/stable/tsa.html\nDataset E: Open-Meteo Air Quality API (CAMS) and Historical Weather API (ERA5), CC BY 4.0 · https://open-meteo.com",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
@@ -836,10 +935,285 @@
     "href": "m3-forecasting/index.html#recap",
     "title": "Module 3: AI-Enhanced Forecasting",
     "section": "Recap: closing the module",
-    "text": "Recap: closing the module",
+    "text": "Recap: closing the module\n\n\n\n\n\n\nNote4 points to remember\n\n\n\n\nCompare with baselines using CV that moves forward in time. Naive, seasonal naive and the seasonal normal are often hard to beat; a single split or a random split gives misleading numbers (Lab 1)\nEvery feature must be known on the forecast day. Lags at least as long as the horizon; external factors that have not happened yet need their forecast; check with leak_test, not by a better MAE (Lab 2)\nA forecast needs an interval, and the interval needs its coverage checked by group. An overall coverage on target can hide an interval that is too narrow on the days or seasons that matter most (Lab 3)\nNumbers and explanations from AI are hypotheses. Compare them with baselines on unseen data, and check causal claims against a comparison group (Lab 4)\n\n\n\nAfter this module you should be able to\n\nBuild naive, seasonal naive and the seasonal normal, and report models against them with MAE and MASE\nWrite rolling-origin CV over many cut-offs, and explain why a random split is not allowed\nBuild lags and moving averages that do not leak, and a global model for many series\nSort external factors into known in advance, known only as a forecast, and known only after the fact\nBuild conformal prediction intervals and check coverage overall and by group\nUse quantiles and pinball loss when the decision is asymmetric\nCheck forecasts and explanations from Gemini against the data\n\nCommon mistakes\n\n\n\n\n\n\n\nYou see\nAsk\n\n\n\n\n“The model has an MAE of 2.4”\nMeasured on the fitted data, one split, or CV over many cut-offs, and what does seasonal naive get over the same period?\n\n\n“80/20 train/test split, very accurate”\nRandom or time-ordered? Is the test entirely after the training data?\n\n\n“Adding a feature improved MAE a lot”\nIs that feature known on the forecast day? Are the lags far enough back?\n\n\n“Using weather made it more accurate”\nActual weather or the weather forecast? Which will exist in real use?\n\n\n“The model’s 95% interval”\nHas its coverage been checked on data not used to build it, and for the groups that matter?\n\n\n“AI says sales fell because of the weather”\nDid other groups with the same weather fall too, and was the change sudden or seasonal?\n\n\n\nNext: a forecast says what will happen if things carry on as before, not what will happen if we do X. Module 4 is about separating association from cause, and about simulating “what if…” scenarios.",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "",
+    "text": "1. Baselines\nA permit office rosters its counter staff 4 weeks ahead, so it wants to know how many requests will arrive on each of the next 20 working days. This lab follows the order every forecast should follow:\nThe simplest forecasting methods (FPPpy §5.2) are the yardstick every model has to beat.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html#baselines",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html#baselines",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "",
+    "text": "mean: the average of all past days\nnaive: the value of the most recent day\nseasonal naive: the value on the same weekday last week, which suits data with a weekly pattern, such as Mondays getting about 3 times as many requests as other days\n\n# baselines: simple methods every model has to beat\ndef f_mean(train):\n    return np.repeat(train.mean(), H)\n\ndef f_naive(train):\n    return np.repeat(train.iloc[-1], H)\n# ✏️ TODO 1: write seasonal naive: repeat the last 5 days of `train` until there are 20 days (`np.tile`)\ndef f_snaive(train):\n    return np.tile(___, H // 5)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# baselines: simple methods every model has to beat\ndef f_mean(train):\n    return np.repeat(train.mean(), H)\n\ndef f_naive(train):\n    return np.repeat(train.iloc[-1], H)\n# seasonal naive: repeat the most recent week (1 week = 5 working days)\ndef f_snaive(train):\n    return np.tile(train.iloc[-5:].to_numpy(), H // 5)\n\n\n\n# 🔎 Check: run this cell to test the code above\nfc = f_snaive(y)\nassert len(fc) == H, \"need 20 values\"\nassert np.allclose(fc, np.tile(y.iloc[-5:].to_numpy(), 4)), \"seasonal naive must repeat the last 5 days 4 times\"\nprint(\"✅ seasonal naive for the next 5 days:\", fc[:5])\n✅ seasonal naive for the next 5 days: [ 8.  6. 26.  6.  8.]",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html#time-series-models",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html#time-series-models",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "2. Time-series models",
+    "text": "2. Time-series models\n\nweekday mean: the average for each weekday (Monday–Friday) over all the data, the simplest model that uses the weekly pattern\nETS (Holt-Winters): weights recent data more and separates the level from the weekly pattern (FPPpy Ch.8)\nseasonal ARIMA: explains today’s value from recent values and last week’s (FPPpy Ch.9)\n\n# models: weekday averages, ETS (Holt-Winters) and seasonal ARIMA\ndef future_days(train):\n    return pd.bdate_range(train.index[-1] + pd.offsets.BDay(), periods=H)\n\ndef f_weekday_mean(train):\n    means = train.groupby(train.index.day_of_week).mean()\n    return means.reindex(future_days(train).day_of_week).to_numpy()\n\ndef f_ets(train):\n    fit = ExponentialSmoothing(train.to_numpy(), seasonal=\"add\", seasonal_periods=5).fit()\n    return fit.forecast(H)\n\ndef f_arima(train):\n    fit = ARIMA(train.to_numpy(), order=(1, 0, 0), seasonal_order=(1, 0, 0, 5)).fit()\n    return fit.forecast(H)\n\nMETHODS = {\"mean\": f_mean, \"naive\": f_naive, \"seasonal naive\": f_snaive,\n           \"weekday mean\": f_weekday_mean, \"ETS\": f_ets, \"seasonal ARIMA\": f_arima}",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html#rolling-origin-cross-validation",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html#rolling-origin-cross-validation",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "3. Rolling-origin cross-validation",
+    "text": "3. Rolling-origin cross-validation\nA time series cannot be split into train and test at random: the model would see days after the test period, which in real use have not happened yet. And a single split can be lucky or unlucky. Rolling-origin CV (FPPpy §5.10, Tashman 2000) uses several cut-offs: at each one, train on every earlier day, forecast the next 20 days, then move the cut-off forward.\nWe measure MAE (how many requests per day the forecast is off on average) and MASE, which divides the MAE by the error of seasonal naive (FPPpy §5.8); below 1 means better than seasonal naive.\n# rolling-origin CV: train on every day before the cut-off, forecast the next 20 days, move the cut-off 20 days at a time\nORIGINS = range(len(y) - 6 * H, len(y) - H + 1, H)\n# ✏️ TODO 2: cut the data at origin `o`: train is every day before `o`, test is the 20 days from `o`\ndef split_at(o):\n    return ___, ___\ndef rolling_cv(method):\n    errors = []\n    for o in ORIGINS:\n        train, test = split_at(o)\n        assert train.index[-1] &lt; test.index[0], \"the forecast period must come after all of the training data\"\n        errors.append(np.abs(test.to_numpy() - method(train)).mean())\n    return np.array(errors)\n\n# MASE = MAE ÷ the one-step seasonal-naive MAE on the training data (below 1 = better than seasonal naive)\nscale = np.abs(y.to_numpy()[5:] - y.to_numpy()[:-5]).mean()\ncv = {name: rolling_cv(f) for name, f in METHODS.items()}\npd.DataFrame({\"MAE\": {n: e.mean() for n, e in cv.items()},\n              \"sd across origins\": {n: e.std() for n, e in cv.items()},\n              \"MASE\": {n: e.mean() / scale for n, e in cv.items()}}).round(2)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# rolling-origin CV: train on every day before the cut-off, forecast the next 20 days, move the cut-off 20 days at a time\nORIGINS = range(len(y) - 6 * H, len(y) - H + 1, H)\ndef split_at(o):\n    return y.iloc[:o], y.iloc[o:o + H]\ndef rolling_cv(method):\n    errors = []\n    for o in ORIGINS:\n        train, test = split_at(o)\n        assert train.index[-1] &lt; test.index[0], \"the forecast period must come after all of the training data\"\n        errors.append(np.abs(test.to_numpy() - method(train)).mean())\n    return np.array(errors)\n\n# MASE = MAE ÷ the one-step seasonal-naive MAE on the training data (below 1 = better than seasonal naive)\nscale = np.abs(y.to_numpy()[5:] - y.to_numpy()[:-5]).mean()\ncv = {name: rolling_cv(f) for name, f in METHODS.items()}\npd.DataFrame({\"MAE\": {n: e.mean() for n, e in cv.items()},\n              \"sd across origins\": {n: e.std() for n, e in cv.items()},\n              \"MASE\": {n: e.mean() / scale for n, e in cv.items()}}).round(2)\n                 MAE  sd across origins  MASE\nmean            5.07               0.64  1.41\nnaive           5.52               0.75  1.53\nseasonal naive  3.58               0.47  1.00\nweekday mean    2.76               0.33  0.77\nETS             2.76               0.33  0.77\nseasonal ARIMA  3.57               0.60  0.99\n\n\n\n# 🔎 Check: run this cell to test the code above\nm = {n: e.mean() for n, e in cv.items()}\nassert len(list(ORIGINS)) == 6 and all(len(e) == 6 for e in cv.values())\nassert m[\"weekday mean\"] &lt; m[\"seasonal naive\"] &lt; m[\"naive\"], \"CV results are not as expected: check how the data is cut at each origin\"\nprint(\"✅ best by CV:\", min(m, key=m.get), round(min(m.values()), 2), \"requests/day\")\n✅ best by CV: weekday mean 2.76 requests/day\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nETS and the weekday mean have almost the same MAE. If you had to pick one for the office, which would you pick, and why?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe weekday mean is a fine choice: it is just as accurate, it can be explained in one sentence (“Mondays average about 21 requests, other days about 7”), staff can check it themselves and it has nothing to tune. This data has no trend or pattern beyond the weekly one, so a more complex model has nothing extra to capture. If a trend appears one day, compare again with the same CV.\n\n\n\n# ETS MAE at each cut-off: a single cut-off can give a very different number\nprint(\"ETS MAE at each origin:\", cv[\"ETS\"].round(2))\n# error on the data used for fitting (in-sample) against CV\nfit = ExponentialSmoothing(y.to_numpy(), seasonal=\"add\", seasonal_periods=5).fit()\nprint(\"ETS in-sample MAE:\", round(np.abs(y.to_numpy() - fit.fittedvalues).mean(), 2),\n      \"· CV MAE:\", round(cv[\"ETS\"].mean(), 2))\nETS MAE at each origin: [2.31 3.27 2.94 2.62 2.94 2.46]\nETS in-sample MAE: 2.61 · CV MAE: 2.76\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nIf someone reports “ETS has an MAE of 2.4” from one split, or from the data used for fitting, what would you ask next?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nAsk what data it was measured on. In-sample error is a one-day-ahead forecast on data the model has already seen, so it is always lower than a forecast 20 days ahead, and a single split may land on an easy or hard period (the ETS MAE varies widely between cut-offs). Ask for rolling-origin CV over several cut-offs, with its spread, compared with seasonal naive over the same periods.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html#let-gemini-forecast",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html#let-gemini-forecast",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "4. Let Gemini forecast",
+    "text": "4. Let Gemini forecast\nWe now know the best method is off by about 2.8 requests per day. Let Gemini forecast the next 20 working days from y, then see whether the accuracy Gemini reports matches what really happened (the 🔎 cell loads the 20 days we kept aside).\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel (the ✦ button at the bottom) and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nThere is a pandas Series y with the number of permit requests per working day (a date index with business-day frequency). Forecast the next 20 working days, choose the most accurate model and report its accuracy as MAE. Store the 20 forecasts in a variable gem_fc and the reported MAE in gem_mae.\nCheck Gemini’s answer:\n\nIn our run (2026-12-12, Gemini 3.5 Flash) Gemini read the notebook and chose the weekday mean from our own CV results, which is right, but it set gem_mae = 2.76 as a hard-coded number copied from the CV table rather than computing it: always ask Gemini where an accuracy number comes from and what data it was measured on.\nIt went well because the notebook already had rolling-origin CV, so Gemini did not have to choose how to measure. Ask it next “how would you measure MAE if there were no CV?” and see whether the answer is a single split or the error on the data used for fitting.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ngem_fc = f_weekday_mean(y)\ngem_mae = float(cv[\"weekday mean\"].mean())\n\n\n\n# 🔎 Check: run this cell to test the code above\nfc = np.asarray(gem_fc, dtype=float).ravel()\nassert len(fc) == H, \"gem_fc must have 20 values (the next 20 working days)\"\nassert np.all(np.isfinite(fc)) and fc.min() &gt;= 0, \"forecasts must not be negative or NaN\"\nassert np.isscalar(gem_mae) or np.ndim(gem_mae) == 0, \"gem_mae must be the number Gemini reported\"\ntruth = pd.read_csv(DATA + \"permits.csv\", parse_dates=[\"submit_date\"]).groupby(\"submit_date\").size()\ntruth = truth.asfreq(\"B\", fill_value=0).astype(float).iloc[-H:].to_numpy()\nprint(f\"Gemini reported MAE {float(gem_mae):.2f} · real MAE on the next 20 days {np.abs(truth - fc).mean():.2f}\")\nprint(f\"same 20 days · seasonal naive {np.abs(truth - f_snaive(y)).mean():.2f}\"\n      f\" · weekday mean {np.abs(truth - f_weekday_mean(y)).mean():.2f}\")\nGemini reported MAE 2.76 · real MAE on the next 20 days 2.73\nsame 20 days · seasonal naive 3.00 · weekday mean 2.73\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nIs the MAE Gemini reported close to the real one? How did Gemini measure accuracy, and did it compare with a baseline?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our run Gemini reported 2.76 and the real MAE on the 20 held-out days was 2.73. They are close because Gemini did not measure anything itself: it copied the rolling-origin CV mean of the weekday-mean method from the notebook (typing 2.76 straight into the code) and chose the method from that CV. On the same 20 days seasonal naive is off by 3.00. Beware: these 20 days are a single cut-off; the more trustworthy number is the mean and spread over many cut-offs. And if the notebook had no CV to copy, you would have to check how Gemini measured accuracy before trusting its number.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab1-baselines-cv.html#summary",
+    "href": "m3-forecasting/m3-lab1-baselines-cv.html#summary",
+    "title": "Lab 1: Forecasting workload against baselines, with time-ordered CV",
+    "section": "Summary",
+    "text": "Summary\n\nAlways start from baselines (mean, naive, seasonal naive) and report models against them.\nEvaluate with rolling-origin CV over several cut-offs, with the spread: not one split, never random, and never the error on the data used for fitting.\nA more complex model is not always more accurate; when accuracy ties, choose the one you can explain.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lab 1: Forecasting workload against baselines, with time-ordered CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "",
+    "text": "1. Baselines and rolling-origin CV\nA retail chain orders stock 4 weeks ahead, so it needs a sales forecast 4 weeks ahead for all 20 stores. Marketing plans promotions in advance and public holidays are known, but nobody knows the weather yet.\nAt each cut-off we use only data before the cut-off, then forecast the next 4 weeks of every store. We measure MAE (million THB per store per week), averaged over the 8 cut-offs.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#baselines-and-rolling-origin-cv",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#baselines-and-rolling-origin-cv",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "",
+    "text": "# rolling-origin CV: at each cut-off, train on every earlier week, then forecast the next 4 weeks of every store\ndef rolling_cv(predict):\n    maes = []\n    for o in ORIGINS:\n        train = df[df[\"week\"] &lt; o]\n        test = df[(df[\"week\"] &gt;= o) & (df[\"week\"] &lt; o + pd.Timedelta(weeks=H))]\n        maes.append(np.abs(test[\"sales_mthb\"].to_numpy() - predict(train, test)).mean())\n    return np.array(maes)\n\n# baselines: last week, the mean of the last 4 weeks, the same week last year\ndef p_naive(train, test):\n    return test[\"store\"].map(train.groupby(\"store\")[\"sales_mthb\"].last()).to_numpy()\n\ndef p_mean4(train, test):\n    return test[\"store\"].map(train.groupby(\"store\")[\"sales_mthb\"].apply(lambda s: s.iloc[-4:].mean())).to_numpy()\n\ndef p_last_year(train, test):\n    return df.groupby(\"store\")[\"sales_mthb\"].shift(52).loc[test.index].to_numpy()\n\nresults = {name: rolling_cv(p) for name, p in\n           {\"naive (last week)\": p_naive, \"mean of last 4 weeks\": p_mean4, \"same week last year\": p_last_year}.items()}\npd.Series({n: f\"{e.mean():.3f} ± {e.std():.3f}\" for n, e in results.items()}, name=\"CV MAE\").to_frame()\n                             CV MAE\nnaive (last week)     0.216 ± 0.089\nmean of last 4 weeks  0.167 ± 0.042\nsame week last year   0.169 ± 0.038",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#features-really-known-on-the-forecast-day",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#features-really-known-on-the-forecast-day",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "2. Features really known on the forecast day",
+    "text": "2. Features really known on the forecast day\nIf the cut-off is week o, we only know sales up to week o − 1, and the 4th forecast week is o + 3. So a lag usable for every forecast week must be at least 4 weeks back, and a moving average must be shifted before averaging. Promotions and holidays of the forecast weeks can be used, because they are known from the plan (FPPpy §7.4).\nThe leak_test function below checks this automatically: it replaces sales and temperature from the cut-off on with random values; if the features of the forecast weeks change, they use data we do not know yet.\n# leakage test: change the data from the forecast week on; if the features of the forecast weeks change, they use data we do not know yet\ndef leak_test(make, o=ORIGINS[0]):\n    future = df[\"week\"] &gt;= o\n    changed = df.copy()\n    rng = np.random.default_rng(0)\n    # sales and temperature from the cut-off on have not happened yet: replace them with random values\n    changed.loc[future, \"sales_mthb\"] = rng.uniform(0.5, 3, future.sum())\n    changed.loc[future, \"temp_c\"] = rng.uniform(20, 35, future.sum())\n    # promotions and holidays are known in advance from the plan, so they stay\n    rows = future & (df[\"week\"] &lt; o + pd.Timedelta(weeks=H))\n    a, b = make(df).loc[rows], make(changed).loc[rows]\n    return [c for c in a.columns if not np.allclose(a[c], b[c], equal_nan=True)]\n# ✏️ TODO 1: fill in the 4-week mean shifted first (`s.shift(4).rolling(4).mean()`) and the planned features: `promo`, `holiday`\n# features: lags at least 4 weeks back, calendar, and the promotion/holiday plan\ndef make_features(d):\n    g = d.groupby(\"store\")[\"sales_mthb\"]\n    X = pd.DataFrame(index=d.index)\n    for lag in [4, 5, 6, 7, 8, 52]:\n        X[f\"lag{lag}\"] = np.log(g.shift(lag))\n    X[\"mean4_before\"] = np.log(g.transform(lambda s: ___))\n    week_of_year = d[\"week\"].dt.isocalendar().week.astype(int)\n    X[\"woy_sin\"] = np.sin(2 * np.pi * week_of_year / 52)\n    X[\"woy_cos\"] = np.cos(2 * np.pi * week_of_year / 52)\n    X[\"promo\"] = ___\n    X[\"holiday\"] = ___\n    return X\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# features: lags at least 4 weeks back, calendar, and the promotion/holiday plan\ndef make_features(d):\n    g = d.groupby(\"store\")[\"sales_mthb\"]\n    X = pd.DataFrame(index=d.index)\n    for lag in [4, 5, 6, 7, 8, 52]:\n        X[f\"lag{lag}\"] = np.log(g.shift(lag))\n    X[\"mean4_before\"] = np.log(g.transform(lambda s: s.shift(4).rolling(4).mean()))\n    week_of_year = d[\"week\"].dt.isocalendar().week.astype(int)\n    X[\"woy_sin\"] = np.sin(2 * np.pi * week_of_year / 52)\n    X[\"woy_cos\"] = np.cos(2 * np.pi * week_of_year / 52)\n    X[\"promo\"] = d[\"promo\"]\n    X[\"holiday\"] = d[\"holiday\"]\n    return X\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert {\"promo\", \"holiday\", \"mean4_before\"} &lt;= set(make_features(df).columns)\nassert leak_test(make_features) == [], \"the features of the forecast weeks use data not known at the cut-off\"\nprint(\"✅ no leakage:\", list(make_features(df).columns))\n✅ no leakage: ['lag4', 'lag5', 'lag6', 'lag7', 'lag8', 'lag52', 'mean4_before', 'woy_sin', 'woy_cos', 'promo', 'holiday']\n# example of leaky features: a 1-week lag and a mean that includes the current week\ndef leaky_features(d):\n    g = d.groupby(\"store\")[\"sales_mthb\"]\n    X = make_features(d)\n    X[\"lag1\"] = np.log(g.shift(1))\n    X[\"mean4_now\"] = np.log(g.transform(lambda s: s.rolling(4).mean()))\n    return X\n\nprint(\"leak_test(leaky_features) →\", leak_test(leaky_features))\nleak_test(leaky_features) → ['lag1', 'mean4_now']",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#one-ml-model-for-all-stores-a-global-model",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#one-ml-model-for-all-stores-a-global-model",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "3. One ML model for all stores (a global model)",
+    "text": "3. One ML model for all stores (a global model)\nInstead of 20 separate models we build one model that learns from all stores at once (Montero-Manso & Hyndman, 2021), using gradient boosting on lags (Januschowski et al., 2022), the approach that won the M5 competition (Makridakis et al., 2022). The model learns log sales, because promotions and holidays act by multiplying (they add a percentage).\n# one (global) model for all stores: it learns log sales\ndef p_ml(make):\n    def predict(train, test):\n        X = make(df)\n        model = HistGradientBoostingRegressor(random_state=0)\n        model.fit(X.loc[train.index], np.log(train[\"sales_mthb\"]))\n        return np.exp(model.predict(X.loc[test.index]))\n    return predict\n\nresults[\"global ML\"] = rolling_cv(p_ml(make_features))\nresults[\"global ML, leaky features\"] = rolling_cv(p_ml(leaky_features))\npd.Series({n: f\"{e.mean():.3f} ± {e.std():.3f}\" for n, e in results.items()}, name=\"CV MAE\").to_frame()\n                                  CV MAE\nnaive (last week)          0.216 ± 0.089\nmean of last 4 weeks       0.167 ± 0.042\nsame week last year        0.169 ± 0.038\nglobal ML                  0.095 ± 0.010\nglobal ML, leaky features  0.075 ± 0.007\n# 🔎 Check: run this cell to test the code above\nbest_baseline = min(results[n].mean() for n in [\"naive (last week)\", \"mean of last 4 weeks\", \"same week last year\"])\nassert results[\"global ML\"].mean() &lt; best_baseline, \"the model should beat the best baseline\"\nprint(f\"✅ global ML {results['global ML'].mean():.3f} vs best baseline {best_baseline:.3f} million THB\")\n✅ global ML 0.095 vs best baseline 0.167 million THB\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe leaky features make the MAE much better. What happens if that model is used to order stock for real?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIt cannot be used. When forecasting weeks 2–4 we do not know the previous week’s sales (lag1), and a mean that includes the current week contains the very week being predicted. The CV number looks good because the model peeked at the answer; in real use those features would have to be replaced by unknown values (or the model’s own forecasts) and accuracy would drop sharply. Changing the future data and checking whether the features change (leak_test) catches this before deployment.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#external-factors",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#external-factors",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "4. External factors",
+    "text": "4. External factors\nTry dropping the promotion and holiday plan, and try adding the actual temperature of the forecast week (which in real use is not known yet).\n# external factors: drop the promotion/holiday plan, or add the actual temperature\ndef no_plan(d):\n    return make_features(d).drop(columns=[\"promo\", \"holiday\"])\n\ndef with_temp(d):\n    return make_features(d).assign(temp=d[\"temp_c\"])\n\nfor name, make in {\"without promo/holiday\": no_plan, \"with actual temperature\": with_temp}.items():\n    results[f\"global ML, {name}\"] = rolling_cv(p_ml(make))\nprint(\"leak_test(with_temp) →\", leak_test(with_temp))\npd.Series({n: f\"{e.mean():.3f} ± {e.std():.3f}\" for n, e in results.items()}, name=\"CV MAE\").to_frame()\nleak_test(with_temp) → ['temp']\n                                           CV MAE\nnaive (last week)                   0.216 ± 0.089\nmean of last 4 weeks                0.167 ± 0.042\nsame week last year                 0.169 ± 0.038\nglobal ML                           0.095 ± 0.010\nglobal ML, leaky features           0.075 ± 0.007\nglobal ML, without promo/holiday    0.134 ± 0.038\nglobal ML, with actual temperature  0.096 ± 0.012\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe promotion and holiday plan helps a lot, but the actual temperature barely helps, even though it rises and falls with the seasons like sales. Why, and if temperature did help, how could it be used?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nTemperature follows the seasons, which the model already knows from the calendar features (woy_sin, woy_cos) and lag52, so it adds no new information (in this simulated data temperature has no effect on sales at all). Also, next week’s actual temperature is not known yet, which is why leak_test flags the temp column. If an external factor did help, you would have to use its forecast as of the forecast day (e.g. a weather forecast) and evaluate with that forecast, not the actual value (FPPpy Ch.10).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#let-gemini-add-features",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#let-gemini-add-features",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "5. Let Gemini add features",
+    "text": "5. Let Gemini add features\nAsk Gemini to write a new feature function, then check it with leak_test and rolling_cv.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nThere is a DataFrame df with the weekly sales of 20 stores (columns store, region, week, sales_mthb, promo, holiday, temp_c) and a function make_features(d) that builds features to forecast sales 4 weeks ahead. Write a new function gem_features(d) that adds features to make the model more accurate, then compare its MAE with make_features using rolling_cv(p_ml(...)).\nCheck Gemini’s answer:\n\nIn our run (2026-12-12, Gemini 3.5 Flash) Gemini used lags of at least 4 weeks and shifted before taking moving averages (leak_test passes), because the notebook explains this; in an empty notebook the result may differ, so run leak_test every time.\nGemini wrote the function but did not run the rolling_cv comparison it was asked for; it told us to run the check cell instead. Check that everything you asked for was done.\nGemini said the new features would make the model “more accurate” before anything was measured: look at the CV results at every cut-off, not the explanation.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\n# Gemini's real code (2026-12-12)\ndef gem_features(d):\n    g = d.groupby(\"store\")[\"sales_mthb\"]\n    X = pd.DataFrame(index=d.index)\n    for lag in [4, 5, 6, 7, 8, 12, 13, 52]:\n        X[f\"lag{lag}\"] = np.log(g.shift(lag))\n    X[\"mean4_before\"] = np.log(g.transform(lambda s: s.shift(4).rolling(4).mean()))\n    X[\"mean8_before\"] = np.log(g.transform(lambda s: s.shift(4).rolling(8).mean()))\n    X[\"std4_before\"] = np.log(g.transform(lambda s: s.shift(4).rolling(4).std() + 1e-5))\n    week_of_year = d[\"week\"].dt.isocalendar().week.astype(int)\n    X[\"woy_sin\"] = np.sin(2 * np.pi * week_of_year / 52)\n    X[\"woy_cos\"] = np.cos(2 * np.pi * week_of_year / 52)\n    month = d[\"week\"].dt.month\n    X[\"month_sin\"] = np.sin(2 * np.pi * month / 12)\n    X[\"month_cos\"] = np.cos(2 * np.pi * month / 12)\n    X[\"promo\"] = d[\"promo\"]\n    X[\"holiday\"] = d[\"holiday\"]\n    X = pd.concat([X, pd.get_dummies(d[[\"store\", \"region\"]], drop_first=True)], axis=1)\n    return X\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert callable(gem_features) and isinstance(gem_features(df), pd.DataFrame), \"gem_features(d) must be a function that returns a DataFrame\"\nleaks = leak_test(gem_features)\nmae = rolling_cv(p_ml(gem_features))\nprint(f\"Gemini's features: CV MAE {mae.mean():.3f} (ours {results['global ML'].mean():.3f}) · leaking columns: {leaks}\")\nprint(f\"better than ours at {(mae &lt; results['global ML']).sum()} of {len(mae)} cut-offs\")\nassert leaks == [], f\"the features of the forecast weeks use data not known at the cut-off: {leaks}\"\nprint(\"✅ Gemini's features use only data known on the forecast day\")\nGemini's features: CV MAE 0.090 (ours 0.095) · leaking columns: []\nbetter than ours at 7 of 8 cut-offs\n✅ Gemini's features use only data known on the forecast day\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhich of Gemini’s features does leak_test flag, and how far can the MAE Gemini reported be trusted?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our run no column was flagged: Gemini used lags ≥ 4 and shifted 4 weeks before the rolling mean and standard deviation, and month and store/region codes are known in advance anyway. CV MAE fell from 0.095 to 0.090 and was better at 7 of the 8 cut-offs, so it is a small but consistent improvement rather than luck at one cut-off. But Gemini did not measure it: every number came from our 🔎 cell, and Gemini called the model “more accurate” before measuring. To report it, say it is about 5% better in 8-cut-off CV and that we do not yet know which features help (drop them one group at a time).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab2-ml-exogenous.html#summary",
+    "href": "m3-forecasting/m3-lab2-ml-exogenous.html#summary",
+    "title": "Lab 2: One ML model for 20 stores, and features you can really know in advance",
+    "section": "Summary",
+    "text": "Summary\n\nEvery feature must be known on the forecast day: a lag at least as long as the forecast horizon, and moving averages shifted first.\nExternal factors known in advance (the promotion plan, holidays) help a lot; factors not yet known (actual weather) need their forecast instead.\nOne global model learns from all stores at once and clearly beats the baselines when its features are right.\nCheck for leakage by changing the future data and seeing whether the features change, not by looking at a better MAE.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Lab 2: One ML model for 20 stores, and features you can really know in advance</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "",
+    "text": "1. Prediction intervals from the normal formula\nA clinic books patients in advance, and every day some do not come (no-shows). A single forecast such as “4 people will not come tomorrow” is not enough to decide anything: the clinic needs to know how far off it could be. In this lab we:\nThe most common formula (FPPpy §5.5): forecast ± z × the standard deviation of the residuals, with z = 1.28 for 80% and 1.96 for 95%. It assumes the errors are normally distributed and spread equally on every day.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#prediction-intervals-from-the-normal-formula",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#prediction-intervals-from-the-normal-formula",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "",
+    "text": "# point forecast: the mean for each weekday (the most accurate in Lab 1)\ndef point(train, days):\n    return train.groupby(train.index.day_of_week).mean().reindex(days.day_of_week).to_numpy()\n\n# normal interval: forecast ± z × the standard deviation of the residuals on the data used for fitting\ndef interval_normal(train, days, level):\n    z = NormalDist().inv_cdf(0.5 + level / 2)\n    sd = (train - point(train, train.index)).std()\n    p = point(train, days)\n    return p - z * sd, p + z * sd",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#coverage-does-the-95-interval-contain-the-actual-value-95-of-the-time",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#coverage-does-the-95-interval-contain-the-actual-value-95-of-the-time",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "2. Coverage: does the 95% interval contain the actual value 95% of the time?",
+    "text": "2. Coverage: does the 95% interval contain the actual value 95% of the time?\nUse rolling-origin CV as in Lab 1: at each cut-off, build the interval from data before the cut-off, then count what share of the next 20 days’ actual values fall inside it. Look at it overall and by weekday, because an overall coverage on target can hide days where the interval is too narrow.\n# ✏️ TODO 1: the actual value is inside when `lo ≤ actual ≤ hi` (use `&` with arrays)\ndef is_inside(actual, lo, hi):\n    return ___\n# check coverage with rolling-origin CV: 8 cut-offs × 20 days = 160 days not used for fitting\nORIGINS = range(len(y) - 8 * H, len(y) - H + 1, H)\nDAYS = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\n\ndef coverage(interval, level):\n    rows = []\n    for o in ORIGINS:\n        train, test = y.iloc[:o], y.iloc[o:o + H]\n        lo, hi = interval(train, test.index, level)\n        actual = test.to_numpy()\n        rows.append(pd.DataFrame({\"weekday\": test.index.day_of_week,\n                                  \"inside\": is_inside(actual, lo, hi),\n                                  \"width\": hi - np.maximum(lo, 0), \"negative_lo\": lo &lt; 0}))\n    rows = pd.concat(rows)\n    by_day = rows.groupby(\"weekday\")[\"inside\"].mean()\n    return {\"coverage\": rows[\"inside\"].mean(), **{f\"cov {DAYS[d]}\": v for d, v in by_day.items()},\n            \"mean width\": rows[\"width\"].mean(), \"negative lo\": rows[\"negative_lo\"].mean()}\n\ntable = pd.DataFrame({f\"normal {int(l * 100)}%\": coverage(interval_normal, l) for l in (0.8, 0.95)})\ntable.round(2)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\ndef is_inside(actual, lo, hi):\n    return (actual &gt;= lo) & (actual &lt;= hi)\n# check coverage with rolling-origin CV: 8 cut-offs × 20 days = 160 days not used for fitting\nORIGINS = range(len(y) - 8 * H, len(y) - H + 1, H)\nDAYS = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\n\ndef coverage(interval, level):\n    rows = []\n    for o in ORIGINS:\n        train, test = y.iloc[:o], y.iloc[o:o + H]\n        lo, hi = interval(train, test.index, level)\n        actual = test.to_numpy()\n        rows.append(pd.DataFrame({\"weekday\": test.index.day_of_week,\n                                  \"inside\": is_inside(actual, lo, hi),\n                                  \"width\": hi - np.maximum(lo, 0), \"negative_lo\": lo &lt; 0}))\n    rows = pd.concat(rows)\n    by_day = rows.groupby(\"weekday\")[\"inside\"].mean()\n    return {\"coverage\": rows[\"inside\"].mean(), **{f\"cov {DAYS[d]}\": v for d, v in by_day.items()},\n            \"mean width\": rows[\"width\"].mean(), \"negative lo\": rows[\"negative_lo\"].mean()}\n\ntable = pd.DataFrame({f\"normal {int(l * 100)}%\": coverage(interval_normal, l) for l in (0.8, 0.95)})\ntable.round(2)\n             normal 80%  normal 95%\ncoverage           0.78        0.91\ncov Mon            0.47        0.66\ncov Tue            0.81        0.94\ncov Wed            0.97        1.00\ncov Thu            0.84        0.97\ncov Fri            0.81        0.97\nmean width         5.00        7.31\nnegative lo        0.00        0.75\n\n\n\n# 🔎 Check: run this cell to test the code above\nc = coverage(interval_normal, 0.95)\nassert 0.85 &lt; c[\"coverage\"] &lt; 0.95 and c[\"cov Mon\"] &lt; 0.8, \"coverage is not as expected: check is_inside\"\nprint(f\"✅ normal 95%: overall {c['coverage']:.2f} but Monday {c['cov Mon']:.2f}\")\n✅ normal 95%: overall 0.91 but Monday 0.66\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe normal 95% interval covers almost 91% overall, but only about 2 in 3 Mondays, and its lower bound is negative on most days. What causes this, and what does it mean for the clinic?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe formula uses one standard deviation for every day, but counts spread more as their mean grows. Mondays have about 3 times as many appointments, so their no-show count varies more: the interval is too narrow on Mondays and too wide on other days (Wednesday covers almost 100%). The overall figure looks close to target only because the two cancel out. Monday, the day with the most no-shows and the one that matters most for scheduling, is exactly the day the interval cannot be trusted. The negative lower bounds also show that the normal assumption does not suit small counts.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#conformal-prediction",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#conformal-prediction",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "3. Conformal prediction",
+    "text": "3. Conformal prediction\nInstead of assuming a distribution, conformal prediction (Angelopoulos & Bates, 2023) uses real past errors: forecast each past day only from the days before it (as in real use), keep the errors, and use a quantile of those errors as the interval’s width. We first divide each error by √forecast, so the interval is wider on days when many no-shows are expected.\nTime-series data is not exchangeable as basic conformal theory assumes (Stankevičiūtė et al., 2021), so always check coverage with CV.\n# conformal: forecast each day from earlier days only, keep the error (divided by √forecast, because counts spread more when they are larger)\ndef past_scores(train, start=20):\n    scores = []\n    for i in range(start, len(train)):\n        p = point(train.iloc[:i], train.index[i:i + 1])[0]\n        scores.append(abs(train.iloc[i] - p) / np.sqrt(max(p, 1)))\n    return np.sort(scores)\n\ndef interval_conformal(train, days, level):\n    s = past_scores(train)\n    # the interval width = a quantile of past errors (with a small correction for the sample size)\n    k = min(int(np.ceil((len(s) + 1) * level)), len(s))\n    q = s[k - 1]\n    p = point(train, days)\n    scale = np.sqrt(np.maximum(p, 1))\n    return np.maximum(p - q * scale, 0), p + q * scale\n\nfor l in (0.8, 0.95):\n    table[f\"conformal {int(l * 100)}%\"] = coverage(interval_conformal, l)\ntable.round(2)\n             normal 80%  normal 95%  conformal 80%  conformal 95%\ncoverage           0.78        0.91           0.79           0.96\ncov Mon            0.47        0.66           0.66           0.91\ncov Tue            0.81        0.94           0.78           0.94\ncov Wed            0.97        1.00           0.97           1.00\ncov Thu            0.84        0.97           0.84           0.97\ncov Fri            0.81        0.97           0.69           0.97\nmean width         5.00        7.31           5.23           8.26\nnegative lo        0.00        0.75           0.00           0.00\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nConformal brings Monday’s coverage much closer to target. What is the trade-off, and why do we still check coverage with CV even though conformal comes with a guarantee?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe interval is a little wider on average and much wider on Mondays, which reflects uncertainty that really exists; a narrow interval that does not cover what it claims is worse. Conformal’s guarantee holds when the data is exchangeable, but a time series has an order and a season and can change over time, so the guarantee is only approximate here (the 80% interval still under-covers Mondays). Checking with CV, by weekday, is the actual evidence of how well it works.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#a-quantile-forecast-for-a-decision",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#a-quantile-forecast-for-a-decision",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "4. A quantile forecast for a decision",
+    "text": "4. A quantile forecast for a decision\nIf the clinic books more patients than it has slots (overbooking) to make up for no-shows, the number it needs is not the mean but the number of no-shows it is fairly sure of, such as the 10% quantile (lower on only 1 day in 10). We build on this in M5.\nA quantile is scored with pinball loss (Gneiting & Raftery, 2007; FPPpy §5.9) at τ = 0.1: an actual value below the forecast is penalised 0.9 per unit, one above it only 0.1 per unit.\n# 10% quantile: the number of no-shows we are \"fairly sure\" of (lower on only 1 day in 10)\ndef q10(train, days):\n    return train.groupby(train.index.day_of_week).quantile(0.1).reindex(days.day_of_week).to_numpy()\n# ✏️ TODO 2: write the pinball loss: `d = actual - forecast`, then average `max(τ·d, (τ−1)·d)`\ndef pinball(actual, forecast, tau=0.1):\n    d = ___\n    return np.mean(___)\nactual, fc_mean, fc_q10 = [], [], []\nfor o in ORIGINS:\n    train, test = y.iloc[:o], y.iloc[o:o + H]\n    actual.append(test.to_numpy())\n    fc_mean.append(point(train, test.index))\n    fc_q10.append(q10(train, test.index))\nactual, fc_mean, fc_q10 = map(np.concatenate, (actual, fc_mean, fc_q10))\npd.DataFrame({\"pinball loss (τ=0.1)\": [pinball(actual, fc_mean), pinball(actual, fc_q10)],\n              \"share of days below\": [(actual &lt; fc_mean).mean(), (actual &lt; fc_q10).mean()]},\n             index=[\"weekday mean\", \"weekday 10% quantile\"]).round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# 10% quantile: the number of no-shows we are \"fairly sure\" of (lower on only 1 day in 10)\ndef q10(train, days):\n    return train.groupby(train.index.day_of_week).quantile(0.1).reindex(days.day_of_week).to_numpy()\n# pinball loss: penalises a value that is too high more heavily (τ = 0.1), so it scores a quantile forecast\ndef pinball(actual, forecast, tau=0.1):\n    d = actual - forecast\n    return np.mean(np.maximum(tau * d, (tau - 1) * d))\nactual, fc_mean, fc_q10 = [], [], []\nfor o in ORIGINS:\n    train, test = y.iloc[:o], y.iloc[o:o + H]\n    actual.append(test.to_numpy())\n    fc_mean.append(point(train, test.index))\n    fc_q10.append(q10(train, test.index))\nactual, fc_mean, fc_q10 = map(np.concatenate, (actual, fc_mean, fc_q10))\npd.DataFrame({\"pinball loss (τ=0.1)\": [pinball(actual, fc_mean), pinball(actual, fc_q10)],\n              \"share of days below\": [(actual &lt; fc_mean).mean(), (actual &lt; fc_q10).mean()]},\n             index=[\"weekday mean\", \"weekday 10% quantile\"]).round(3)\n                      pinball loss (τ=0.1)  share of days below\nweekday mean                         0.746                0.519\nweekday 10% quantile                 0.378                0.075\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert np.isclose(pinball(np.array([2.0]), np.array([4.0])), 1.8) and np.isclose(pinball(np.array([4.0]), np.array([2.0])), 0.2)\nassert pinball(actual, fc_q10) &lt; pinball(actual, fc_mean), \"the pinball loss of the 10% quantile must be lower than that of the mean\"\nprint(f\"✅ 10% quantile: below on {(actual &lt; fc_q10).mean():.0%} of days (target 10%)\")\n✅ 10% quantile: below on 8% of days (target 10%)\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nIf the clinic overbooks by the mean number of no-shows, what happens, and how often?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe actual number falls below the mean on about half the days; on those days more patients come than there are slots, so people wait or staff work overtime. The 10% quantile overbooks less, but runs over on only about 1 day in 10. Which quantile to use depends on how the cost of an overfull clinic compares with an empty slot, which is the subject of M5.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#let-gemini-build-prediction-intervals",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#let-gemini-build-prediction-intervals",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "5. Let Gemini build prediction intervals",
+    "text": "5. Let Gemini build prediction intervals\nAsk Gemini to write a 95% prediction-interval function, then check it with coverage on the same CV.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nThere is a pandas Series y with the number of patients who did not come to their appointment per day at a clinic (a date index). Write a function gem_interval(train, days) that takes past data train and the dates to forecast days (a DatetimeIndex) and returns (lo, hi), numpy arrays with the 95% prediction interval for each day.\nCheck Gemini’s answer:\n\nIn our run (2026-12-12, Gemini 3.5 Flash) Gemini said it designed the function “to pass all the checks (asserts)”: it reads the 🔎 cell too, so passing the check does not mean the method is right.\nGemini copied the √forecast scaling from the notebook but computed the errors on the same data used for the means (in-sample) instead of forecasting each day from earlier days, so the interval is too narrow: coverage 0.91 instead of 0.95.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ndef gem_interval(train, days):\n    return interval_conformal(train, days, 0.95)\n\n\n\n# 🔎 Check: run this cell to test the code above\nlo, hi = gem_interval(y.iloc[:-H], y.index[-H:])\nassert len(np.asarray(lo)) == H and len(np.asarray(hi)) == H, \"must return (lo, hi) as long as days\"\nc = coverage(lambda tr, days, level: tuple(np.asarray(v, dtype=float) for v in gem_interval(tr, days)), 0.95)\nprint({k: round(float(v), 2) for k, v in c.items()})\nassert c[\"coverage\"] &gt;= 0.93, \"the 95% interval covers too little: were the errors computed on the data used for fitting?\"\nassert c[\"cov Mon\"] &gt;= 0.85, \"Monday's coverage is too low: is the interval the same width every day?\"\nassert c[\"negative lo\"] == 0, \"negative lower bound: a count of no-shows cannot be negative\"\nprint(\"✅ Gemini's 95% interval covers well overall and on Mondays\")\n{'coverage': 0.96, 'cov Mon': 0.91, 'cov Tue': 0.94, 'cov Wed': 1.0, 'cov Thu': 0.97, 'cov Fri': 0.97, 'mean width': 8.26, 'negative lo': 0.0}\n✅ Gemini's 95% interval covers well overall and on Mondays\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nDoes Gemini’s interval pass the 🔎 check? If not, which part fails, and did Gemini say how often its interval contains the actual value?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our run Gemini’s interval failed: overall coverage 0.91 (Monday 0.88), below the 0.93 threshold, even though its lower bound is never negative and its width varies by weekday. The cause: Gemini computed the errors on the same data it used for the means, and those are always smaller than the errors when forecasting days it has not seen (the same lesson as in-sample MAE in Lab 1). Gemini did not say how often its interval contains the actual value; it only said it was designed to pass the asserts, and before we raised the threshold (≥ 0.90) it did pass. The fix: have Gemini forecast each past day from earlier days, as past_scores does, and measure coverage with CV again.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab3-uncertainty.html#summary",
+    "href": "m3-forecasting/m3-lab3-uncertainty.html#summary",
+    "title": "Lab 3: Prediction intervals you can trust, with coverage checked by CV",
+    "section": "Summary",
+    "text": "Summary\n\nA forecast should come with a prediction interval, and its coverage must be checked with CV: does a 95% interval really contain about 95% of actual values?\nLook at coverage by group (such as weekday) too: the overall figure can hide groups where the interval is too narrow.\nConformal prediction uses real past errors instead of an assumed distribution, but with a time series it still needs checking with CV.\nFor a decision, use the quantile that matches the risk you can accept, and score it with pinball loss.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Lab 3: Prediction intervals you can trust, with coverage checked by CV</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab4-ai-interpretation.html",
+    "href": "m3-forecasting/m3-lab4-ai-interpretation.html",
+    "title": "Lab 4: Let Gemini forecast and explain, then check it against the data",
+    "section": "",
+    "text": "1. Baselines and our model\nThe managers of the retail chain (the same data as Lab 2) want AI to help with two things:\nThis lab calls Gemini with from google.colab import ai, so it has to run in Colab. If Gemini cannot be called, the notebook uses a real recorded answer from Gemini instead.\nBefore asking Gemini we need something to compare with: two baselines, and the one-model-for-all-stores ML of Lab 2 (this time the horizon is 8 weeks, so lags must be at least 8 weeks back).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Lab 4: Let Gemini forecast and explain, then check it against the data</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab4-ai-interpretation.html#baselines-and-our-model",
+    "href": "m3-forecasting/m3-lab4-ai-interpretation.html#baselines-and-our-model",
+    "title": "Lab 4: Let Gemini forecast and explain, then check it against the data",
+    "section": "",
+    "text": "# baselines and the one-model-for-all-stores ML of Lab 2 (lags at least 8 weeks back)\ndef mae(pred):\n    return float(np.abs(test[\"sales_mthb\"].to_numpy() - np.asarray(pred)).mean())\n\ndef make_features(d):\n    g = d.groupby(\"store\")[\"sales_mthb\"]\n    X = pd.DataFrame({f\"lag{lag}\": np.log(g.shift(lag)) for lag in [8, 9, 10, 11, 12, 52]})\n    X[\"mean4_before\"] = np.log(g.transform(lambda s: s.shift(8).rolling(4).mean()))\n    week_of_year = d[\"week\"].dt.isocalendar().week.astype(int)\n    X[\"woy_sin\"] = np.sin(2 * np.pi * week_of_year / 52)\n    X[\"woy_cos\"] = np.cos(2 * np.pi * week_of_year / 52)\n    X[\"promo\"], X[\"holiday\"] = d[\"promo\"], d[\"holiday\"]\n    return X\n\nX = make_features(df)\nmodel = HistGradientBoostingRegressor(random_state=0).fit(X.loc[train.index], np.log(train[\"sales_mthb\"]))\nforecasts = {\n    \"mean of last 8 weeks\": test[\"store\"].map(train.groupby(\"store\")[\"sales_mthb\"].apply(lambda s: s.iloc[-8:].mean())),\n    \"same week last year\": df.groupby(\"store\")[\"sales_mthb\"].shift(52).loc[test.index],\n    \"global ML (Lab 2)\": np.exp(model.predict(X.loc[test.index])),\n}\npd.Series({name: mae(f) for name, f in forecasts.items()}, name=\"MAE (million THB)\").round(3).to_frame()\n                      MAE (million THB)\nmean of last 8 weeks              0.182\nsame week last year               0.162\nglobal ML (Lab 2)                 0.094",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Lab 4: Let Gemini forecast and explain, then check it against the data</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab4-ai-interpretation.html#let-gemini-forecast-from-the-numbers",
+    "href": "m3-forecasting/m3-lab4-ai-interpretation.html#let-gemini-forecast-from-the-numbers",
+    "title": "Lab 4: Let Gemini forecast and explain, then check it against the data",
+    "section": "2. Let Gemini forecast from the numbers",
+    "text": "2. Let Gemini forecast from the numbers\nSend Gemini the last 60 weeks of sales for every store, and the promotion/holiday plan for the next 8 weeks (the same information our model has).\n# the numbers sent to Gemini: the last 60 weeks of sales, and the promotion/holiday plan for the next 8 weeks\nhistory = train.pivot(index=\"week\", columns=\"store\", values=\"sales_mthb\").iloc[-60:].round(3)\npromo_plan = test.pivot(index=\"week\", columns=\"store\", values=\"promo\")\nholidays = test.drop_duplicates(\"week\").set_index(\"week\")[\"holiday\"]\nfacts = (\"weekly sales (million THB), last 60 weeks:\\n\" + history.to_csv(date_format=\"%Y-%m-%d\")\n         + \"\\npromotion plan for the next 8 weeks (1 = promotion):\\n\" + promo_plan.to_csv(date_format=\"%Y-%m-%d\")\n         + \"\\npublic holiday in the week (1 = yes):\\n\" + holidays.to_csv(date_format=\"%Y-%m-%d\"))\nprint(len(facts), \"characters\\n\" + facts[:300] + \"…\")\n8592 characters\nweekly sales (million THB), last 60 weeks:\nweek,S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20\n2024-09-16,1.086,0.977,1.809,1.229,1.111,1.492,1.027,1.491,1.673,1.922,1.549,0.852,1.238,1.925,1.39,1.693,1.35,2.334,1.729,0.969\n2024-09-23,1.143,0.926,1.754,1.552,1.131,1.…\n\n\n\n\n\n\nImportant🤖 Task for Gemini · google.colab.ai in code\n\n\n\nRun this cell in Colab: Gemini forecasts 8 weeks of sales for 20 stores.\nPrompt:\nYou are an analyst for a retail chain. From the following weekly sales of 20 stores and the promotion and holiday plan, forecast the next 8 weeks of sales for every store. Answer with JSON only, in the form {\"S01\": [8 numbers], \"S02\": [...], ...}\nCheck Gemini’s answer:\n\nIn our runs (2026-12-12, twice) Gemini answered with numbers only: no uncertainty and no statement of how accurate they might be.\nGemini over-forecast promotion weeks (mean 1.81 vs actual 1.70 million THB), while our model gave 1.72.\nThe two runs gave different numbers (MAE 0.127 and 0.129): an LLM does not give the same answer every time.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nfrom google.colab import ai\nprompt = \"You are an analyst for a retail chain. From the following weekly sales of 20 stores and the promotion and holiday plan, forecast the next 8 weeks of sales for every store. Answer with JSON only, in the form {\\\"S01\\\": [8 numbers], \\\"S02\\\": [...], ...}\"\nanswer = ai.generate_text(prompt + \"\\n\\n\" + facts, model_name=\"google/gemini-3.8-flash\")\nprint(answer[:300])\n\n\n\noutput of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-12)\n{\n\"S01\": [1.344, 1.350, 1.185, 1.560, 1.416, 1.210, 1.356, 1.476],\n\"S02\": [1.098, 1.107, 0.965, 1.274, 1.254, 0.985, 0.990, 1.205],\n\"S03\": [1.802, 2.038, 1.784, 2.148, 2.366, 2.075, 2.093, 2.457],\n\"S04\": [1.546, 1.559, 1.366, 1.628, 1.601, 1.394, 1.408, 1.697],\n\"S05\": [1.299, 1.148, 1.148,\n# a real answer from Gemini, recorded (used if Gemini cannot be called)\nsample_answer = '{\"S01\": [1.344, 1.35, 1.185, 1.56, 1.416, 1.21, 1.356, 1.476], \"S02\": [1.098, 1.107, 0.965, 1.274, 1.254, 0.985, 0.99, 1.205], \"S03\": [1.802, 2.038, 1.784, 2.148, 2.366, 2.075, 2.093, 2.457], \"S04\": [1.546, 1.559, 1.366, 1.628, 1.601, 1.394, 1.408, 1.697], \"S05\": [1.299, 1.148, 1.148, 1.508, 1.346, 1.172, 1.183, 1.566], \"S06\": [2.038, 2.057, 1.802, 2.366, 2.111, 2.075, 1.838, 2.457], \"S07\": [1.04, 1.176, 1.187, 1.239, 1.218, 1.197, 1.061, 1.292], \"S08\": [1.723, 1.949, 1.705, 2.053, 2.262, 1.757, 1.775, 2.349], \"S09\": [1.782, 1.782, 2.016, 2.124, 2.088, 2.052, 2.07, 2.214], \"S10\": [1.881, 1.881, 2.128, 2.242, 2.47, 2.166, 1.919, 2.565], \"S11\": [1.218, 1.218, 1.218, 1.451, 1.427, 1.242, 1.402, 1.513], \"S12\": [0.861, 0.861, 0.861, 1.131, 1.009, 0.879, 0.887, 1.07], \"S13\": [1.501, 1.327, 1.514, 1.581, 1.742, 1.528, 1.541, 1.648], \"S14\": [2.158, 2.442, 2.136, 2.834, 2.79, 2.202, 2.224, 2.943], \"S15\": [1.406, 1.406, 1.59, 1.676, 1.647, 1.619, 1.434, 1.747], \"S16\": [1.663, 1.663, 1.882, 1.982, 2.184, 1.697, 1.932, 2.066], \"S17\": [1.31, 1.158, 1.158, 1.521, 1.357, 1.182, 1.193, 1.58], \"S18\": [2.059, 2.059, 2.33, 2.454, 2.413, 2.371, 2.392, 2.558], \"S19\": [2.15, 1.901, 1.901, 2.266, 2.227, 1.939, 2.208, 2.592], \"S20\": [0.93, 0.938, 0.813, 1.079, 1.062, 0.946, 0.838, 1.021]}'\nif \"answer\" not in globals():\n    answer = sample_answer\n# read the JSON from the answer, then order it by store and week to match test\ngem = json.loads(answer[answer.index(\"{\"): answer.rindex(\"}\") + 1])\nforecasts[\"Gemini\"] = np.concatenate([np.asarray(gem[s], dtype=float)[:H] for s in test[\"store\"].unique()])\n# 🔎 Check: run this cell to test the code above\nassert len(forecasts[\"Gemini\"]) == len(test), \"need 160 forecasts (20 stores × 8 weeks)\"\nassert np.all(np.isfinite(forecasts[\"Gemini\"])) and forecasts[\"Gemini\"].min() &gt; 0, \"forecasts must be positive numbers\"\nresult = pd.Series({name: mae(f) for name, f in forecasts.items()}, name=\"MAE (million THB)\").round(3)\nprint(result.to_string())\nprint(\"promo weeks · actual vs forecast, mean:\", {name: round(float(np.mean(np.asarray(f)[test[\"promo\"].to_numpy() == 1])), 3)\n                                                for name, f in [(\"actual\", test[\"sales_mthb\"])] + list(forecasts.items())})\nmean of last 8 weeks    0.182\nsame week last year     0.162\nglobal ML (Lab 2)       0.094\nGemini                  0.127\npromo weeks · actual vs forecast, mean: {'actual': 1.704, 'mean of last 8 weeks': 1.536, 'same week last year': 1.612, 'global ML (Lab 2)': 1.713, 'Gemini': 1.809}\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhere does Gemini rank against the baselines and our model, and how strong is this evidence (how many tests)?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our run Gemini had an MAE of 0.127 (0.129 the second time): better than both baselines (0.162 and 0.182) but worse than our ML model (0.094), and it over-forecast promotion weeks. The evidence is thin: one 8-week test window (a single cut-off), no uncertainty from Gemini, and different numbers from run to run. Research (Tan et al., 2024) also found that the LLM part of LLM-based forecasters often does not improve accuracy. Before real use it would need rolling-origin testing over many cut-offs as in Labs 1–2, and real organisational data should not go into an LLM without permission.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Lab 4: Let Gemini forecast and explain, then check it against the data</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab4-ai-interpretation.html#ask-gemini-why-s11s-sales-fell",
+    "href": "m3-forecasting/m3-lab4-ai-interpretation.html#ask-gemini-why-s11s-sales-fell",
+    "title": "Lab 4: Let Gemini forecast and explain, then check it against the data",
+    "section": "3. Ask Gemini why S11’s sales fell",
+    "text": "3. Ask Gemini why S11’s sales fell\nSend Gemini S11’s weekly sales with promotions, holidays and temperature, and ask for the cause.\n# the numbers sent to Gemini: store S11's sales, Oct 2024 – Jun 2025\ns11 = df[(df[\"store\"] == \"S11\") & df[\"week\"].between(\"2024-10-01\", \"2025-06-30\")]\nfacts_s11 = s11[[\"week\", \"sales_mthb\", \"promo\", \"holiday\", \"temp_c\"]].to_csv(index=False, date_format=\"%Y-%m-%d\")\nprint(facts_s11[:200] + \"…\")\nweek,sales_mthb,promo,holiday,temp_c\n2024-10-07,1.497,0,0,22.7\n2024-10-14,1.429,0,0,23.3\n2024-10-21,1.754,0,1,22.6\n2024-10-28,1.573,1,0,20.0\n2024-11-04,1.594,0,0,22.6\n2024-11-11,1.426,0,0,22.0\n2024-11…\n\n\n\n\n\n\nImportant🤖 Task for Gemini · google.colab.ai in code\n\n\n\nRun this cell in Colab: Gemini explains why S11’s sales fell.\nPrompt:\nStore S11's sales have fallen since early 2025. From the following weekly data (sales in million THB, promo = a promotion ran, holiday = a public holiday, temp_c = mean temperature), explain the cause to management in one paragraph and recommend what to do.\nCheck Gemini’s answer:\n\nIn our runs (2026-12-12, three times: two Thai, one English) Gemini always said sales fell because of the season and rising temperature (“a clear negative relationship with temperature”) and recommended cooling menus and air conditioning: advice built on a cause nobody checked.\nThe second run noticed that the week of 3 Feb 2025 was low despite a promotion, but read it as promotions working less well in hot weather instead of asking what changed that week.\nWith the English prompt Gemini added that promotions stopped from April to June and recommended resuming them at once.\nNo run compared with the other stores: Gemini only saw one store, so it could not tell whether the change affected every store or only S11.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nfrom google.colab import ai\nprompt_s11 = \"Store S11's sales have fallen since early 2025. From the following weekly data (sales in million THB, promo = a promotion ran, holiday = a public holiday, temp_c = mean temperature), explain the cause to management in one paragraph and recommend what to do.\"\nexplanation = ai.generate_text(prompt_s11 + \"\\n\\n\" + facts_s11, model_name=\"google/gemini-3.8-flash\")\nprint(explanation)\n\n\n\noutput of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-12 (Thai and English prompts))\nThe decline in Store S11's sales since early 2025 is driven by three main factors: a natural normalization following the holiday-heavy peak in December and early January (where public holidays boosted weekly sales to 1.8–2.0M THB), negative seasonal sensitivity to rising temperatures (mean weekly temperatures climbed from ~22°C in late 2024 to 28–31°C in 2025, suppressing baseline sales from ~1.46M to ~1.36M THB), and a complete halt of marketing promotions from mid-April through June (11 consecutive weeks with zero promo activity). To reverse this trend, management should immediately resume regular promotional campaigns—which previously delivered lifts of 0.10–0.25M THB—introduce hot-season merchandising (such as chilled products, cold-beverage bundles, or delivery discounts to reach heat-averse shoppers), and recalibrate sales targets against seasonal benchmarks rather than the December/New Year holiday peak.\n\nCheck the explanation against the data\nIf sales fell because of the season, the weather or the seasonal promotion plan, the other stores would fall too. So compare S11 with the median of the other stores in the same week.\n# ✏️ TODO 1: divide S11's sales by the median of the other stores in the same week (`wide.drop(columns=\"S11\").median(axis=1)`)\nwide = df.pivot(index=\"week\", columns=\"store\", values=\"sales_mthb\")\n# compare with the other stores in the same week: a season, the weather or a seasonal promotion plan would move every store together\nrelative = ___\n# find the week where the 12 weeks after differ most from the 12 weeks before\nchange = pd.Series({w: relative[w:].iloc[:12].mean() / relative[:w].iloc[:-1].iloc[-12:].mean()\n                    for w in relative.index[12:-12]})\nshift_week = change.idxmin()\nprint(\"largest drop relative to the other stores:\", shift_week.date(), \"· after/before\", round(change.min(), 3))\nquarterly = relative.resample(\"QS\").mean().loc[\"2024\":\"2025\"]\nprint(\"S11 / other stores, by quarter:\", dict(zip(quarterly.index.strftime(\"%Y-%m\"), quarterly.round(2).tolist())))\n# did the other stores also cut promotions in the same period?\nhalf_year = pd.Timedelta(weeks=26)\nbefore = df[\"week\"].between(shift_week - half_year, shift_week, inclusive=\"left\")\nafter = df[\"week\"].between(shift_week, shift_week + half_year, inclusive=\"left\")\nis_s11 = df[\"store\"] == \"S11\"\nfor name, rows in {\"S11\": is_s11, \"other stores\": ~is_s11}.items():\n    print(f\"{name:12s} share of promo weeks, 26 weeks before → after: {df[before & rows].promo.mean():.2f} → \"\n          f\"{df[after & rows].promo.mean():.2f} · mean temperature after: {df[after & rows].temp_c.mean():.1f}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nwide = df.pivot(index=\"week\", columns=\"store\", values=\"sales_mthb\")\n# compare with the other stores in the same week: a season, the weather or a seasonal promotion plan would move every store together\nrelative = wide[\"S11\"] / wide.drop(columns=\"S11\").median(axis=1)\n# find the week where the 12 weeks after differ most from the 12 weeks before\nchange = pd.Series({w: relative[w:].iloc[:12].mean() / relative[:w].iloc[:-1].iloc[-12:].mean()\n                    for w in relative.index[12:-12]})\nshift_week = change.idxmin()\nprint(\"largest drop relative to the other stores:\", shift_week.date(), \"· after/before\", round(change.min(), 3))\nquarterly = relative.resample(\"QS\").mean().loc[\"2024\":\"2025\"]\nprint(\"S11 / other stores, by quarter:\", dict(zip(quarterly.index.strftime(\"%Y-%m\"), quarterly.round(2).tolist())))\n# did the other stores also cut promotions in the same period?\nhalf_year = pd.Timedelta(weeks=26)\nbefore = df[\"week\"].between(shift_week - half_year, shift_week, inclusive=\"left\")\nafter = df[\"week\"].between(shift_week, shift_week + half_year, inclusive=\"left\")\nis_s11 = df[\"store\"] == \"S11\"\nfor name, rows in {\"S11\": is_s11, \"other stores\": ~is_s11}.items():\n    print(f\"{name:12s} share of promo weeks, 26 weeks before → after: {df[before & rows].promo.mean():.2f} → \"\n          f\"{df[after & rows].promo.mean():.2f} · mean temperature after: {df[after & rows].temp_c.mean():.1f}\")\nlargest drop relative to the other stores: 2025-02-03 · after/before 0.847\nS11 / other stores, by quarter: {'2024-01': 0.99, '2024-04': 1.02, '2024-07': 1.05, '2024-10': 1.04, '2025-01': 0.94, '2025-04': 0.82, '2025-07': 0.86, '2025-10': 0.84}\nS11          share of promo weeks, 26 weeks before → after: 0.23 → 0.19 · mean temperature after: 28.3\nother stores share of promo weeks, 26 weeks before → after: 0.31 → 0.18 · mean temperature after: 28.6\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert np.isclose(relative.iloc[0], wide[\"S11\"].iloc[0] / wide.drop(columns=\"S11\").iloc[0].median()), \"relative must be S11's sales divided by the median of the other stores\"\nprint(f\"✅ S11 dropped to about {change.min():.0%} of its level relative to the other stores, from {shift_week.date()}\")\n✅ S11 dropped to about 85% of its level relative to the other stores, from 2025-02-03\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhat did Gemini say caused S11’s drop, and do the other stores’ data support it? If you had to send management a paragraph, what would you write?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our three runs Gemini blamed temperature and the season, and once the halt in promotions. But the other stores had the same weather (mean temperature after the change 28.6 vs S11’s 28.3 °C) and cut promotions more than S11 (0.31 → 0.18 vs 0.23 → 0.19), so their sales follow the same seasonal dip. Relative to them, S11 dropped suddenly to about 85% of its earlier level from 3 Feb 2025 and stayed there all year (0.82–0.86), which the season cannot explain, since a seasonal dip would recover when the weather cools. An honest paragraph: “From the week of 3 Feb 2025, S11’s sales fell about 15% relative to the other stores over the same period and have not recovered. The other stores show no such drop, so the cause is probably specific to S11. Sales data cannot tell us what it is; we ask the area manager to check what changed locally at that time (for example a competitor, traffic, staffing).” Do not recommend cooling menus or more promotions until the cause is known.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Lab 4: Let Gemini forecast and explain, then check it against the data</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/m3-lab4-ai-interpretation.html#summary",
+    "href": "m3-forecasting/m3-lab4-ai-interpretation.html#summary",
+    "title": "Lab 4: Let Gemini forecast and explain, then check it against the data",
+    "section": "Summary",
+    "text": "Summary\n\nForecasts from an LLM must be compared with baselines and models on unseen data, like any other method.\nAn explanation from AI is a hypothesis: check it against the data, for example by comparing with other groups over the same period.\nThe data can show what happened and when (a sudden drop in level at one store only), but not why: for that, ask the people on site.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Lab 4: Let Gemini forecast and explain, then check it against the data</span>"
     ]
   },
   {
@@ -850,7 +1224,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -861,7 +1235,7 @@
     "text": "Correlation vs Causation\nConfounding & Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation under Stated Assumptions",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -872,7 +1246,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -883,7 +1257,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -894,7 +1268,7 @@
     "text": "The challenge\nBuild a forecasting model and compare scenarios, stating the assumptions, the uncertainty and the limits of the analysis, without reading a simulation as a proven causal effect.",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -905,7 +1279,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -916,7 +1290,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -927,7 +1301,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -938,7 +1312,7 @@
     "text": "Prediction to Decision\nDecision Optimization\nObjective Functions & Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -949,7 +1323,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -960,7 +1334,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -971,7 +1345,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -982,7 +1356,7 @@
     "text": "SHAP & Model Explanation\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness & Decision Risk\nHuman-in-the-loop Decision Making",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -993,7 +1367,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1004,7 +1378,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1015,7 +1389,7 @@
     "text": "The challenge\nBuild a prototype that links a predictive model, scenario analysis and optimization to propose a decision, with its evidence and the limits of the recommendation.",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -1026,7 +1400,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -1037,7 +1411,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   }
 ]

@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../m4-causal-whatif/index.html" rel="next">
+<link href="../m3-forecasting/m3-lab1-baselines-cv.html" rel="next">
 <link href="../w1-human-ai-modeling/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
 
@@ -202,6 +205,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab2-ml-exogenous.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: โมเดล ML ตัวเดียวพยากรณ์ 20 สาขา และ feature ที่รู้ล่วงหน้าได้จริง</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab3-uncertainty.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab4-ai-interpretation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span></a>
   </div>
 </li>
@@ -245,8 +268,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#หวขอ" id="toc-หวขอ" class="nav-link active" data-scroll-target="#หวขอ">หัวข้อ</a></li>
+  <li><a href="#วตถประสงค" id="toc-วตถประสงค" class="nav-link active" data-scroll-target="#วตถประสงค">วัตถุประสงค์</a></li>
+  <li><a href="#ตวอยางตลอดทงหนา-pm2.5-เชยงใหม" id="toc-ตวอยางตลอดทงหนา-pm2.5-เชยงใหม" class="nav-link" data-scroll-target="#ตวอยางตลอดทงหนา-pm2.5-เชยงใหม">ตัวอย่างตลอดทั้งหน้า: PM2.5 เชียงใหม่</a></li>
+  <li><a href="#time-series-forecasting-เรมจาก-baseline" id="toc-time-series-forecasting-เรมจาก-baseline" class="nav-link" data-scroll-target="#time-series-forecasting-เรมจาก-baseline">1. Time Series Forecasting: เริ่มจาก baseline</a></li>
+  <li><a href="#time-series-cross-validation" id="toc-time-series-cross-validation" class="nav-link" data-scroll-target="#time-series-cross-validation">2. Time-series Cross-validation</a></li>
+  <li><a href="#ml-based-forecasting" id="toc-ml-based-forecasting" class="nav-link" data-scroll-target="#ml-based-forecasting">3. ML-based Forecasting</a></li>
+  <li><a href="#external-factors-และ-feature-engineering" id="toc-external-factors-และ-feature-engineering" class="nav-link" data-scroll-target="#external-factors-และ-feature-engineering">4. External Factors และ Feature Engineering</a></li>
+  <li><a href="#forecast-uncertainty" id="toc-forecast-uncertainty" class="nav-link" data-scroll-target="#forecast-uncertainty">5. Forecast Uncertainty</a></li>
+  <li><a href="#ai-assisted-forecast-interpretation" id="toc-ai-assisted-forecast-interpretation" class="nav-link" data-scroll-target="#ai-assisted-forecast-interpretation">6. AI-assisted Forecast Interpretation</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#คำถามทบทวน" id="toc-คำถามทบทวน" class="nav-link" data-scroll-target="#คำถามทบทวน">คำถามทบทวน</a></li>
+  <li><a href="#แหลงอางอง" id="toc-แหลงอางอง" class="nav-link" data-scroll-target="#แหลงอางอง">แหล่งอ้างอิง</a></li>
   <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: ปิดท้าย module</a></li>
   </ul>
 </nav>
@@ -257,7 +289,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">วันที่ 2</a></li><li class="breadcrumb-item"><a href="../m3-forecasting/index.html"><span class="chapter-title">Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span></h1>
-<p class="subtitle lead">วันที่ 2</p>
+<p class="subtitle lead">วันที่ 2 · 2.5 ชั่วโมง (บรรยาย 30 นาที + lab 120 นาที)</p>
 </div>
 
 
@@ -274,34 +306,282 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>กำลังจัดทำ
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>เนื้อหาของหน้านี้กำลังจัดทำ</p>
-</div>
-</div>
-<section id="หวขอ" class="level2">
-<h2 class="anchored" data-anchor-id="หวขอ">หัวข้อ</h2>
+<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step.
+     Numbers on this page: docs/page-numbers/m3-theory.py (dataset E) and the lab runs. -->
+<p>ขอให้ Gemini “พยากรณ์ 4 สัปดาห์ข้างหน้า” แล้วได้ตัวเลขทันที แต่ตัวเลขนั้นแม่นแค่ไหน ดีกว่าวิธีง่ายๆ หรือเปล่า ใช้ข้อมูลที่ยังไม่เกิดหรือเปล่า และอาจคลาดได้เท่าไร Module นี้ถามคำถามเหล่านี้กับทุกการพยากรณ์ ไม่ว่าจะมาจากโมเดลหรือจาก AI</p>
+<section id="วตถประสงค" class="level2">
+<h2 class="anchored" data-anchor-id="วตถประสงค">วัตถุประสงค์</h2>
+<p>หลังจบ module นี้ ผู้เรียนจะ</p>
+<ol type="1">
+<li>สร้าง baseline ของอนุกรมเวลา (naive, seasonal naive, ค่าปกติตามฤดู) และเทียบโมเดลกับมันอย่างยุติธรรม</li>
+<li>ประเมินการพยากรณ์ด้วย rolling-origin cross-validation ที่เดินตามเวลา ไม่ใช่ split เดียวหรือแบ่งแบบสุ่ม</li>
+<li>สร้างโมเดล ML ตัวเดียวสำหรับหลายอนุกรม (global model) จาก lag และ feature ที่รู้ค่าได้จริง ณ วันที่พยากรณ์</li>
+<li>สร้างช่วงพยากรณ์ แล้วตรวจ coverage ทั้งโดยรวมและแยกกลุ่ม</li>
+<li>ตรวจตัวเลขพยากรณ์และคำอธิบายจาก AI ด้วยข้อมูล ก่อนนำไปตัดสินใจ</li>
+</ol>
+</section>
+<section id="ตวอยางตลอดทงหนา-pm2.5-เชยงใหม" class="level2">
+<h2 class="anchored" data-anchor-id="ตวอยางตลอดทงหนา-pm2.5-เชยงใหม">ตัวอย่างตลอดทั้งหน้า: PM2.5 เชียงใหม่</h2>
+<p>หน้านี้ใช้ <strong>ข้อมูลจริง E</strong> (<code>pm25_chiangmai.csv</code>): ค่า PM2.5 รายวันของเชียงใหม่ 1,579 วัน (5 ส.ค. 2022 – 30 พ.ย. 2026) พร้อมฝน ลม ความชื้น จาก Open-Meteo (CC BY 4.0) ค่า PM2.5 นี้มาจากแบบจำลองบรรยากาศ CAMS ไม่ใช่สถานีวัด ตัวเลขทุกตัวในหน้านี้คำนวณจากไฟล์นี้จริง ส่วน lab ใช้ข้อมูลจำลอง A (นัดผู้ป่วย), B (ใบอนุญาต) และ D (ยอดขายร้านค้า)</p>
+<p>โจทย์: <strong>“พยากรณ์ PM2.5 อีก 1–7 วันข้างหน้า เพื่อเตือนประชาชนและวางแผนกิจกรรมกลางแจ้ง”</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>เดือน</th>
+<th>PM2.5 เฉลี่ย (µg/m³)</th>
+<th>เดือน</th>
+<th>PM2.5 เฉลี่ย (µg/m³)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ม.ค.</td>
+<td>26</td>
+<td>ก.ค.</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>ก.พ.</td>
+<td>29</td>
+<td>ส.ค.</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>มี.ค.</td>
+<td><strong>38</strong></td>
+<td>ก.ย.</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>เม.ย.</td>
+<td><strong>37</strong></td>
+<td>ต.ค.</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>พ.ค.</td>
+<td>18</td>
+<td>พ.ย.</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>มิ.ย.</td>
+<td>12</td>
+<td>ธ.ค.</td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<p>ฤดูหมอกควัน (ก.พ.–เม.ย.) ค่าสูงกว่าหน้าฝนราว 3 เท่า และขึ้นลงรายวันแรงกว่าด้วย: ค่าเปลี่ยนจากวันก่อนหน้าแกว่ง (sd) ราว 9.5 µg/m³ ในเดือนมีนาคมและเมษายน เทียบกับ 2.7 ในเดือนกรกฎาคม</p>
+</section>
+<section id="time-series-forecasting-เรมจาก-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="time-series-forecasting-เรมจาก-baseline">1. Time Series Forecasting: เริ่มจาก baseline</h2>
+<p>อนุกรมเวลามักมี <strong>ระดับ</strong> (level), <strong>แนวโน้ม</strong> (trend) และ <strong>ฤดูกาล</strong> (seasonality) (FPPpy Ch.3) ก่อนใช้โมเดลใด ต้องมี <strong>baseline</strong> ที่ใครก็คำนวณได้ (FPPpy §5.2):</p>
 <ul>
-<li>Time Series Forecasting</li>
-<li>ML-based Forecasting</li>
-<li>Time-series Cross-validation</li>
-<li>Forecast Uncertainty</li>
-<li>External Factors และ Feature Engineering</li>
-<li>AI-assisted Forecast Interpretation</li>
+<li><strong>mean:</strong> ค่าเฉลี่ยทั้งหมดในอดีต</li>
+<li><strong>naive:</strong> ค่าล่าสุด “พรุ่งนี้เหมือนวันนี้”</li>
+<li><strong>seasonal naive:</strong> ค่าของฤดูเดียวกันรอบก่อน เช่น วันเดียวกันปีที่แล้ว</li>
+<li><strong>ค่าปกติตามฤดู (climatology):</strong> ค่าเฉลี่ยช่วงเดียวกันของปีก่อนๆ (ในที่นี้ ±7 วัน)</li>
 </ul>
+<p>แล้วจึงเทียบกับโมเดลอย่าง <strong>ETS</strong> (exponential smoothing, FPPpy Ch.8) และ ARIMA (Ch.9) ตารางนี้พยากรณ์ 7 วันข้างหน้า ทุก 14 วันตลอด 2 ปีล่าสุด (52 จุดตัด × 7 วัน) แต่ละครั้งใช้ข้อมูลก่อนจุดตัดเท่านั้น</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>วิธี</th>
+<th>MAE (µg/m³)</th>
+<th>1 วันข้างหน้า</th>
+<th>7 วันข้างหน้า</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mean</td>
+<td>9.35</td>
+<td>11.0</td>
+<td>9.2</td>
+</tr>
+<tr class="even">
+<td>วันเดียวกันปีที่แล้ว (seasonal naive)</td>
+<td>8.04</td>
+<td>8.5</td>
+<td>9.0</td>
+</tr>
+<tr class="odd">
+<td>naive</td>
+<td>6.98</td>
+<td>4.9</td>
+<td>7.7</td>
+</tr>
+<tr class="even">
+<td>ETS (log, damped trend)</td>
+<td>6.90</td>
+<td>4.8</td>
+<td>7.6</td>
+</tr>
+<tr class="odd">
+<td>ค่าปกติตามฤดู (±7 วัน)</td>
+<td>5.53</td>
+<td>6.1</td>
+<td>6.5</td>
+</tr>
+<tr class="even">
+<td><strong>naive → ค่าปกติตามฤดู</strong></td>
+<td><strong>5.11</strong></td>
+<td><strong>4.2</strong></td>
+<td><strong>6.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>วันพรุ่งนี้ ค่าของวันนี้บอกได้ดีที่สุด แต่ยิ่งไกลออกไป ค่าปกติของฤดูยิ่งสำคัญ ETS ที่ไม่รู้ฤดูกาลรายปีจึงไม่ดีกว่า naive แถวสุดท้ายรวมสองอย่าง: เริ่มจากสัดส่วนของวันนี้เทียบกับค่าปกติ แล้วให้สัดส่วนนั้นจางลงทีละวัน (คูณ 0.8 ต่อวัน ค่าที่ตั้งไว้ก่อน ไม่ได้จูน) วิธีง่ายที่เข้าใจข้อมูลชนะโมเดลที่ซับซ้อนกว่า ซึ่งตรงกับผลการแข่งขันพยากรณ์ M5 ที่วิธีง่ายๆ ยังเป็นคู่แข่งที่ยาก (Makridakis et al., 2022)</p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a> (ข้อมูล B) ค่าเฉลี่ยของแต่ละวันในสัปดาห์คลาด 2.76 คำร้องต่อวัน เท่ากับ ETS (MASE 0.77 คือดีกว่า seasonal naive 23%) ส่วน seasonal ARIMA ได้ 3.57 ไม่ต่างจาก seasonal naive 3.58</p>
+</section>
+<section id="time-series-cross-validation" class="level2">
+<h2 class="anchored" data-anchor-id="time-series-cross-validation">2. Time-series Cross-validation</h2>
+<p>การแบ่ง train/test แบบสุ่มใช้ไม่ได้กับอนุกรมเวลา เพราะโมเดลจะได้เห็นวันหลังวันที่ทดสอบ ซึ่งตอนใช้จริงยังไม่เกิด และ split เดียวก็อาจโชคดีหรือโชคร้าย <strong>Rolling-origin CV</strong> (FPPpy §5.10; Tashman, 2000) ตัดหลายจุดแล้วเดินไปข้างหน้า:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  C1["จุดตัด 1&lt;br/&gt;train: ทุกวันก่อนจุดตัด → test: 7 วันถัดไป"]
+  C2["จุดตัด 2 (+14 วัน)&lt;br/&gt;train ยาวขึ้น → test: 7 วันถัดไป"]
+  C3["… จุดตัด 52&lt;br/&gt;train ยาวที่สุด → test: 7 วันสุดท้าย"]
+  M["เฉลี่ยความคลาดทุกจุดตัด&lt;br/&gt;แล้วจึงเทียบวิธี"]
+  C1 --&gt; C2 --&gt; C3 --&gt; M
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>สองตัวอย่างจากข้อมูล PM2.5:</p>
+<ul>
+<li><strong>split เดียวหลอกได้:</strong> ถ้าดูแค่ 7 วันสุดท้าย “วันเดียวกันปีที่แล้ว” ชนะทุกวิธี (MAE 4.21) ทั้งที่ใน 52 จุดตัดมันแย่เป็นอันดับสอง (8.04)</li>
+<li><strong>แบ่งสุ่มดูดีเกินจริง:</strong> โมเดล gradient boosting ที่ใช้ค่าเมื่อวานและวันในปี แบ่งสุ่ม 80/20 ได้ MAE 3.94 แต่เมื่อ train ด้วยข้อมูลก่อนหน้าแล้วทดสอบกับปีสุดท้ายจริง ได้ 4.59 (วัดบนวันคนละชุด แต่อย่างหลังคือสิ่งที่ผู้ใช้จะเจอ) k-fold ใช้ได้เฉพาะบางกรณี เช่น โมเดล autoregressive ที่ residual ไม่สัมพันธ์กัน (Bergmeir et al., 2018)</li>
+</ul>
+<p>วัดด้วย <strong>MAE</strong> (คลาดเฉลี่ยกี่หน่วย) และ <strong>MASE</strong> (MAE หารด้วยความคลาดของ seasonal naive, FPPpy §5.8) ต่ำกว่า 1 = ดีกว่า seasonal naive และอย่ารายงานความคลาดบนข้อมูลที่ใช้ fit: ใน Lab 1 ค่านี้คือ 2.61 ต่ำกว่า CV (2.76) เพราะโมเดลเคยเห็นข้อมูลนั้นแล้ว</p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a> Gemini เลือกวิธีถูกเพราะลอกผล CV ใน notebook แต่ใส่ MAE 2.76 เป็นตัวเลขตายตัว ไม่ได้คำนวณเอง</p>
+</section>
+<section id="ml-based-forecasting" class="level2">
+<h2 class="anchored" data-anchor-id="ml-based-forecasting">3. ML-based Forecasting</h2>
+<p>เมื่อมีอนุกรมหลายเส้น (หลายสาขา หลายสถานี) แทนที่จะสร้างโมเดลแยกทีละเส้น ให้สร้าง <strong>global model</strong> ตัวเดียว ที่เรียนจากทุกเส้นพร้อมกัน (Montero-Manso &amp; Hyndman, 2021) โดยแปลงอนุกรมเป็นตาราง: แต่ละแถวคือวันหนึ่งของเส้นหนึ่ง feature คือค่าในอดีต (<strong>lag</strong>), ค่าเฉลี่ยย้อนหลัง, ปฏิทิน แล้วใช้ gradient boosting (Januschowski et al., 2022) แนวทางนี้ชนะการแข่งขัน M5 (Makridakis et al., 2022) ส่วนโมเดล deep learning และ foundation model สำหรับอนุกรมเวลา (TimeGPT, Chronos, TimesFM) อยู่ใน FPPpy Ch.14–15</p>
+<p>กฎสำคัญ: ถ้าพยากรณ์ล่วงหน้า h ก้าว lag ต้องห่าง <strong>อย่างน้อย h</strong> และค่าเฉลี่ยย้อนหลังต้อง shift ก่อนเฉลี่ย</p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a> (ข้อมูล D, 20 สาขา, พยากรณ์ 4 สัปดาห์) global model ได้ CV MAE 0.095 ล้านบาท เทียบกับ baseline ที่ดีที่สุด 0.167 ส่วน feature ที่รั่ว (lag 1 สัปดาห์) ได้ 0.075 ซึ่งดูดีกว่าแต่ใช้จริงไม่ได้</p>
+</section>
+<section id="external-factors-และ-feature-engineering" class="level2">
+<h2 class="anchored" data-anchor-id="external-factors-และ-feature-engineering">4. External Factors และ Feature Engineering</h2>
+<p>ปัจจัยภายนอก (external factors) ช่วยได้ถ้า <strong>รู้ค่า ณ วันที่พยากรณ์</strong> (FPPpy §7.4, Ch.10):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ชนิด</th>
+<th>ตัวอย่าง</th>
+<th>ใช้ได้ไหม</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>รู้ล่วงหน้าแน่นอน</td>
+<td>วันหยุด, ปฏิทิน, แผนโปรโมชัน</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>รู้แค่ค่าพยากรณ์</td>
+<td>อากาศของวันข้างหน้า</td>
+<td>ใช้ <strong>ค่าพยากรณ์</strong> และประเมินด้วยค่าพยากรณ์</td>
+</tr>
+<tr class="odd">
+<td>รู้ค่าจริงในอดีต</td>
+<td>อากาศเมื่อวาน</td>
+<td>✅ เป็น lag</td>
+</tr>
+<tr class="even">
+<td>รู้ค่าจริงหลังเกิดแล้วเท่านั้น</td>
+<td>อากาศจริงของวันที่พยากรณ์</td>
+<td>❌ data leakage</td>
+</tr>
+</tbody>
+</table>
+<p>ทดลองกับ PM2.5 วันพรุ่งนี้ (gradient boosting, ทดสอบกับ 365 วันล่าสุด):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>feature</th>
+<th>MAE (µg/m³)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ค่า PM2.5 2 วันล่าสุด + วันในปี</td>
+<td>4.69</td>
+</tr>
+<tr class="even">
+<td>+ ฝน ลม ความชื้น <strong>ของเมื่อวาน</strong></td>
+<td><strong>4.41</strong></td>
+</tr>
+<tr class="odd">
+<td>+ ฝน ลม ความชื้น <strong>จริงของวันพรุ่งนี้</strong></td>
+<td>4.64</td>
+</tr>
+</tbody>
+</table>
+<p>อากาศเมื่อวานช่วยได้และรู้ค่าจริง ส่วนอากาศจริงของวันพรุ่งนี้ไม่ช่วยในการทดลองนี้ และถึงช่วยก็ใช้ไม่ได้ เพราะยังไม่เกิด ต้องใช้พยากรณ์อากาศแทน ซึ่งคลาดได้ (การทดลองนี้เป็น split เดียว ใช้ดูแนวทาง ไม่ใช่ข้อสรุป)</p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a> ตัดแผนโปรโมชันและวันหยุดออก MAE แย่ลงจาก 0.095 เป็น 0.134 ส่วนการเพิ่มอุณหภูมิจริงได้ 0.096 และ <code>leak_test</code> (เปลี่ยนข้อมูลอนาคตแล้วดูว่า feature เปลี่ยนไหม) ตั้งธงคอลัมน์นั้น</p>
+</section>
+<section id="forecast-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="forecast-uncertainty">5. Forecast Uncertainty</h2>
+<p>ค่าพยากรณ์ควรมาพร้อม <strong>ช่วงพยากรณ์</strong> (prediction interval, FPPpy §5.5) และต้องตรวจ <strong>coverage</strong>: ช่วง 90% ต้องครอบค่าจริงราว 90% ของครั้งบนข้อมูลที่ไม่ได้ใช้สร้างช่วง</p>
+<p>ทดลองกับวิธี naive → ค่าปกติตามฤดู: กำหนดความกว้างของช่วง 90% จากความคลาดในจุดตัดปีแรก (ธ.ค. 2024 – พ.ย. 2025) แล้วทดสอบกับปีถัดไป (182 ค่าพยากรณ์ อยู่ในฤดูหมอกควัน 42 ค่า)</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ความกว้างของช่วง</th>
+<th>coverage รวม</th>
+<th>ฤดูหมอกควัน</th>
+<th>ฤดูอื่น</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>เท่ากันทุกวัน</td>
+<td>0.90</td>
+<td><strong>0.71</strong></td>
+<td>0.95</td>
+</tr>
+<tr class="even">
+<td>แยกตามฤดู</td>
+<td>0.90</td>
+<td>0.81</td>
+<td>0.93</td>
+</tr>
+<tr class="odd">
+<td><strong>เป็นสัดส่วน (log)</strong></td>
+<td><strong>0.93</strong></td>
+<td><strong>0.93</strong></td>
+<td><strong>0.93</strong></td>
+</tr>
+</tbody>
+</table>
+<p>coverage รวม 0.90 ดูตรงเป้า แต่ในฤดูหมอกควัน ซึ่งเป็นช่วงที่คนต้องใช้คำเตือนมากที่สุด ช่วงครอบได้แค่ 71% เพราะความคลาดโตตามระดับของค่า ช่วงที่กว้างเป็นสัดส่วนจึงครอบเท่ากันทั้งสองฤดู: กว้างเฉลี่ย 41 µg/m³ ในฤดูหมอกควัน และ 18 ในช่วงอื่นของปี เทียบกับ 23 ทุกวันเมื่อกว้างเท่ากัน</p>
+<p>วิธีที่ใช้ความคลาดจริงในอดีตแทนการสมมติการกระจายเรียกว่า <strong>conformal prediction</strong> (Angelopoulos &amp; Bates, 2023) อนุกรมเวลาไม่ได้สลับลำดับได้ตามทฤษฎีพื้นฐาน จึงต้องตรวจ coverage บนช่วงเวลาถัดไปเสมอ (Stankevičiūtė et al., 2021) เมื่อต้องตัดสินใจ ให้พยากรณ์ <strong>quantile</strong> ที่ตรงกับความเสี่ยงที่รับได้ และวัดด้วย <strong>pinball loss</strong> (FPPpy §5.9; Gneiting &amp; Raftery, 2007)</p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a> (ข้อมูล A) ช่วง 95% แบบสูตรปกติครอบ 0.91 แต่วันจันทร์แค่ 0.66 conformal ครอบ 0.96 และวันจันทร์ 0.91 ส่วน Gemini บอกว่าเขียนโค้ด “ให้ผ่าน asserts” และคิดความคลาดจากข้อมูลที่ใช้ fit จึงครอบแค่ 0.91</p>
+</section>
+<section id="ai-assisted-forecast-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-forecast-interpretation">6. AI-assisted Forecast Interpretation</h2>
+<p>LLM อ่านตัวเลขอนุกรมเวลาและเขียนคำอธิบายได้คล่อง แต่หลักฐานเรื่องความแม่นยังไม่หนักแน่น: Tan et al.&nbsp;(2024) พบว่าตัด LLM ออกจากโมเดลพยากรณ์ที่ใช้ LLM แล้วความแม่นไม่ได้ลดลง และ Merrill et al.&nbsp;(2024) พบว่า LLM ยังให้เหตุผลเกี่ยวกับอนุกรมเวลาได้ไม่ดี ใช้ AI ช่วยร่าง ช่วยเขียนโค้ด ช่วยตั้งสมมติฐาน แล้ว <strong>ตรวจทุกตัวเลขและทุกคำอ้างเชิงสาเหตุด้วยข้อมูล</strong></p>
+<p><strong>ใน lab:</strong> <a href="../m3-forecasting/m3-lab4-ai-interpretation.html">Lab 4</a> (ข้อมูล D) Gemini พยากรณ์ 8 สัปดาห์ของ 20 สาขาได้ MAE 0.127 ดีกว่า baseline (0.162) แต่แย่กว่าโมเดลของเรา (0.094) และเมื่อถามว่าทำไมยอดสาขา S11 ลดลง ทั้ง 3 ครั้งตอบว่าเพราะอากาศร้อนขึ้น ทั้งที่สาขาอื่นเจออากาศเดียวกันแต่ไม่ลด: เทียบกับสาขาอื่น S11 ลดลงฉับพลันเหลือ 85% ตั้งแต่ 3 ก.พ. 2025 และไม่กลับมา</p>
 </section>
 <section id="labs" class="level2">
 <h2 class="anchored" data-anchor-id="labs">Labs</h2>
-<table class="caption-top">
+<p>ทุก lab ใช้ Gemini ใน Colab ได้ด้วยบัญชีฟรี เปิด starter แล้วลองทำก่อน ถ้าติดค่อยเปิดหน้าเฉลย</p>
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Lab</th>
@@ -311,12 +591,135 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา · 30 นาที · ข้อมูล B</td>
+<td><a href="../m3-forecasting/m3-lab1-baselines-cv.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab1-baselines-cv.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab1-baselines-cv.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: โมเดล ML ตัวเดียวพยากรณ์ 20 สาขา และ feature ที่รู้ล่วงหน้าได้จริง · 35 นาที · ข้อมูล D</td>
+<td><a href="../m3-forecasting/m3-lab2-ml-exogenous.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab2-ml-exogenous.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab2-ml-exogenous.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV · 30 นาที · ข้อมูล A</td>
+<td><a href="../m3-forecasting/m3-lab3-uncertainty.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล · 25 นาที · ข้อมูล D</td>
+<td><a href="../m3-forecasting/m3-lab4-ai-interpretation.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.ipynb">Colab</a></td>
+</tr>
 </tbody>
 </table>
+<p>ข้อมูล A, B, D เป็นข้อมูลจำลอง ไม่ใช่ข้อมูลจริงของหน่วยงานใด Lab 4 เรียก Gemini จากโค้ดจึงต้องรันใน Colab ถ้าเรียกไม่ได้ notebook จะใช้คำตอบจริงของ Gemini ที่บันทึกไว้</p>
+<p><strong>Exercise (หมวด 4 พยากรณ์และจำลองสถานการณ์):</strong> อยู่ท้าย Module 4 และเริ่มจากค่าพยากรณ์พร้อมช่วงแบบ <a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a></p>
+</section>
+<section id="คำถามทบทวน" class="level2">
+<h2 class="anchored" data-anchor-id="คำถามทบทวน">คำถามทบทวน</h2>
+<ol type="1">
+<li>ETS ได้ MAE 6.90 µg/m³ ต้องรู้อะไรเพิ่มก่อนบอกว่าดี</li>
+<li>ทำไม naive ชนะในวันพรุ่งนี้ แต่ค่าปกติตามฤดูชนะเมื่อพยากรณ์ไกลขึ้น</li>
+<li>ถ้าดูแค่ 7 วันสุดท้าย “วันเดียวกันปีที่แล้ว” ชนะ ทำไมจึงไม่ควรเลือกวิธีนี้</li>
+<li>พยากรณ์ล่วงหน้า 4 สัปดาห์ ใช้ lag 1 สัปดาห์เป็น feature ได้ไหม เพราะอะไร</li>
+<li>ควรใช้อากาศของวันที่พยากรณ์เป็น feature อย่างไรจึงไม่รั่ว</li>
+<li>ช่วง 90% ครอบค่าจริง 90% โดยรวม แต่ครอบแค่ 71% ในฤดูหมอกควัน ควรแก้อย่างไร และจะรู้ได้อย่างไรว่าแก้แล้ว</li>
+<li>Gemini บอกว่ายอดขายลดเพราะอากาศร้อน จะตรวจคำอธิบายนี้ด้วยข้อมูลอย่างไร</li>
+</ol>
+</section>
+<section id="แหลงอางอง" class="level2">
+<h2 class="anchored" data-anchor-id="แหลงอางอง">แหล่งอ้างอิง</h2>
+<ul>
+<li>Hyndman, Athanasopoulos, Garza, Challu, Mergenthaler &amp; Olivares (2026), <em>Forecasting: Principles and Practice, the Pythonic Way</em> (FPPpy), Ch.3, §5.2, §5.5, §5.8, §5.9, §5.10, §7.4, Ch.8–10, Ch.14–15 · <a href="https://otexts.com/fpppy" class="uri">https://otexts.com/fpppy</a></li>
+<li>Tashman (2000), “Out-of-sample tests of forecasting accuracy: an analysis and review”, <em>IJF</em> 16(4) · <a href="https://doi.org/10.1016/S0169-2070(00)00065-0" class="uri">https://doi.org/10.1016/S0169-2070(00)00065-0</a></li>
+<li>Bergmeir, Hyndman &amp; Koo (2018), “A note on the validity of cross-validation for evaluating autoregressive time series prediction”, <em>CSDA</em> 120 · <a href="https://doi.org/10.1016/j.csda.2017.11.003" class="uri">https://doi.org/10.1016/j.csda.2017.11.003</a></li>
+<li>Makridakis, Spiliotis &amp; Assimakopoulos (2022), “M5 accuracy competition: Results, findings, and conclusions”, <em>IJF</em> 38(4) · <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" class="uri">https://doi.org/10.1016/j.ijforecast.2021.11.013</a></li>
+<li>Montero-Manso &amp; Hyndman (2021), “Principles and algorithms for forecasting groups of time series: Locality and globality”, <em>IJF</em> 37(4) · <a href="https://arxiv.org/abs/2008.00444" class="uri">https://arxiv.org/abs/2008.00444</a></li>
+<li>Januschowski et al.&nbsp;(2022), “Forecasting with trees”, <em>IJF</em> 38(4) · <a href="https://doi.org/10.1016/j.ijforecast.2021.10.004" class="uri">https://doi.org/10.1016/j.ijforecast.2021.10.004</a></li>
+<li>Angelopoulos &amp; Bates (2023), “Conformal Prediction: A Gentle Introduction”, <em>Foundations and Trends in ML</em> 16(4) · <a href="https://arxiv.org/abs/2107.07511" class="uri">https://arxiv.org/abs/2107.07511</a></li>
+<li>Stankevičiūtė, Alaa &amp; van der Schaar (2021), “Conformal Time-series Forecasting”, <em>Advances in NeurIPS</em> 34</li>
+<li>Gneiting &amp; Raftery (2007), “Strictly proper scoring rules, prediction, and estimation”, <em>JASA</em> 102(477) · <a href="https://doi.org/10.1198/016214506000001437" class="uri">https://doi.org/10.1198/016214506000001437</a></li>
+<li>Tan et al.&nbsp;(2024), “Are Language Models Actually Useful for Time Series Forecasting?”, NeurIPS · <a href="https://arxiv.org/abs/2406.16964" class="uri">https://arxiv.org/abs/2406.16964</a></li>
+<li>Merrill et al.&nbsp;(2024), “Language Models Still Struggle to Zero-shot Reason about Time Series” · <a href="https://arxiv.org/abs/2404.11757" class="uri">https://arxiv.org/abs/2404.11757</a></li>
+<li>statsmodels User Guide: Time Series Analysis · <a href="https://www.statsmodels.org/stable/tsa.html" class="uri">https://www.statsmodels.org/stable/tsa.html</a></li>
+<li>ข้อมูล E: Open-Meteo Air Quality API (CAMS) และ Historical Weather API (ERA5), CC BY 4.0 · <a href="https://open-meteo.com" class="uri">https://open-meteo.com</a></li>
+</ul>
 </section>
 <section id="recap" class="level2">
 <h2 class="anchored" data-anchor-id="recap">Recap: ปิดท้าย module</h2>
-<!-- เขียนในขั้นที่ 3 (CLAUDE.md): ประเด็นสำคัญ, เช็กลิสต์สิ่งที่ต้องทำได้, ข้อผิดพลาดที่พบบ่อย, ต่อไปยัง module ถัดไป -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>4 ประเด็นที่ต้องจำ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>เทียบกับ baseline ด้วย CV ที่เดินตามเวลา</strong> naive, seasonal naive และค่าปกติตามฤดูมักชนะยาก split เดียวหรือการแบ่งสุ่มให้ตัวเลขที่หลอกได้ (<a href="../m3-forecasting/m3-lab1-baselines-cv.html">Lab 1</a>)</li>
+<li><strong>ทุก feature ต้องรู้ค่าได้ ณ วันที่พยากรณ์</strong> lag ต้องห่างอย่างน้อยเท่าระยะพยากรณ์ ปัจจัยภายนอกที่ยังไม่เกิดต้องใช้ค่าพยากรณ์ ตรวจด้วย <code>leak_test</code> ไม่ใช่ดูจาก MAE ที่ดีขึ้น (<a href="../m3-forecasting/m3-lab2-ml-exogenous.html">Lab 2</a>)</li>
+<li><strong>ค่าพยากรณ์ต้องมีช่วง และช่วงต้องตรวจ coverage แยกกลุ่ม</strong> coverage รวมที่ตรงเป้าซ่อนช่วงที่แคบเกินในวันหรือฤดูที่สำคัญที่สุดได้ (<a href="../m3-forecasting/m3-lab3-uncertainty.html">Lab 3</a>)</li>
+<li><strong>ตัวเลขและคำอธิบายจาก AI คือสมมติฐาน</strong> เทียบกับ baseline บนข้อมูลที่ไม่เคยเห็น และตรวจคำอ้างเชิงสาเหตุด้วยกลุ่มเปรียบเทียบ (<a href="../m3-forecasting/m3-lab4-ai-interpretation.html">Lab 4</a>)</li>
+</ol>
+</div>
+</div>
+<p><strong>หลังจบ module นี้ คุณควรทำได้</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">สร้าง naive, seasonal naive และค่าปกติตามฤดู แล้วรายงานโมเดลเทียบกับมันด้วย MAE และ MASE</label></li>
+<li><label><input type="checkbox">เขียน rolling-origin CV หลายจุดตัด และอธิบายว่าทำไมห้ามแบ่งสุ่ม</label></li>
+<li><label><input type="checkbox">สร้าง lag และค่าเฉลี่ยย้อนหลังที่ไม่รั่ว แล้วสร้าง global model สำหรับหลายอนุกรม</label></li>
+<li><label><input type="checkbox">แยกปัจจัยภายนอกที่รู้ล่วงหน้า รู้แค่ค่าพยากรณ์ และรู้หลังเกิดแล้ว</label></li>
+<li><label><input type="checkbox">สร้างช่วงพยากรณ์แบบ conformal และตรวจ coverage ทั้งรวมและแยกกลุ่ม</label></li>
+<li><label><input type="checkbox">ใช้ quantile และ pinball loss เมื่อการตัดสินใจไม่สมมาตร</label></li>
+<li><label><input type="checkbox">ตรวจค่าพยากรณ์และคำอธิบายจาก Gemini ด้วยข้อมูล</label></li>
+</ul>
+<p><strong>ข้อผิดพลาดที่พบบ่อย</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>เห็นแบบนี้</th>
+<th>ควรถาม</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“โมเดลได้ MAE 2.4”</td>
+<td>วัดบนข้อมูลที่ใช้ fit, split เดียว หรือ CV หลายจุดตัด และ seasonal naive ได้เท่าไรในช่วงเดียวกัน</td>
+</tr>
+<tr class="even">
+<td>“แบ่ง train/test 80/20 แล้วแม่นมาก”</td>
+<td>แบ่งแบบสุ่มหรือตามเวลา test อยู่หลัง train ทั้งหมดหรือเปล่า</td>
+</tr>
+<tr class="odd">
+<td>“เพิ่ม feature แล้ว MAE ดีขึ้นมาก”</td>
+<td>feature นั้นรู้ค่าได้ ณ วันที่พยากรณ์ไหม lag ห่างพอไหม</td>
+</tr>
+<tr class="even">
+<td>“ใช้อากาศเป็น feature แล้วแม่นขึ้น”</td>
+<td>ใช้อากาศจริงหรือพยากรณ์อากาศ ตอนใช้งานจริงจะมีค่าไหน</td>
+</tr>
+<tr class="odd">
+<td>“ช่วง 95% ของโมเดล”</td>
+<td>ตรวจ coverage บนข้อมูลที่ไม่ได้ใช้สร้างช่วงหรือยัง และแยกกลุ่มที่สำคัญแล้วยัง</td>
+</tr>
+<tr class="even">
+<td>“AI บอกว่ายอดตกเพราะอากาศ”</td>
+<td>กลุ่มอื่นที่เจออากาศเดียวกันตกด้วยไหม และเปลี่ยนฉับพลันหรือค่อยเป็นไปตามฤดู</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ต่อไป:</strong> การพยากรณ์บอกว่า <strong>จะเกิดอะไรขึ้น</strong> ถ้าทุกอย่างเป็นแบบเดิม แต่ไม่ได้บอกว่า <strong>ถ้าเราทำ X จะเกิดอะไร</strong> Module 4 ว่าด้วยการแยกความสัมพันธ์ออกจากสาเหตุ และการจำลองสถานการณ์ว่า “ถ้า…จะเป็นอย่างไร”</p>
 
 
 </section>
@@ -832,8 +1235,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../m4-causal-whatif/index.html" class="pagination-link" aria-label="Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if">
-        <span class="nav-page-text"><span class="chapter-title">Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="pagination-link" aria-label="Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
