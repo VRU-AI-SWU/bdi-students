@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise) – วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../w2-forecast-scenario/index.html" rel="next">
+<link href="../m4-causal-whatif/m4-lab3-promo-scenario.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f027947b9a1ac2c728fc5f45bfe14c04.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">วันที่ 2</a></li><li class="breadcrumb-item"><a href="../m4-causal-whatif/m4-lab4-simulation.html"><span class="chapter-title">Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/VRU-AI-SWU/bdi-students" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">หน้าแรก</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">วันที่ 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab1-framing-eda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab2-validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab3-features-leakage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab4-verify-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab4-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">วันที่ 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab1-baselines-cv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: พยากรณ์ภาระงาน เทียบ baseline ด้วย CV ที่เดินตามเวลา</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab2-ml-exogenous.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: โมเดล ML ตัวเดียวพยากรณ์ 20 สาขา และ feature ที่รู้ล่วงหน้าได้จริง</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab3-uncertainty.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/m3-lab4-ai-interpretation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab1-confounding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: SMS เตือนนัดทำให้คนไม่มามากขึ้นจริงหรือ (Confounding)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: วาด causal diagram แล้วเลือกตัวแปรที่ต้องปรับ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab3-promo-scenario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab4-simulation.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w2-forecast-scenario/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">วันที่ 3</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m5-prescriptive/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m6-responsible-decisions/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Capstone: AI Decision Intelligence Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#พยากรณดวยการแบงขอมลตามเวลา" id="toc-พยากรณดวยการแบงขอมลตามเวลา" class="nav-link active" data-scroll-target="#พยากรณดวยการแบงขอมลตามเวลา">1. พยากรณ์ด้วยการแบ่งข้อมูลตามเวลา</a></li>
+  <li><a href="#monte-carlo-simulation-เดอนธนวาคมแบบเดมเทยบกบนโยบาย" id="toc-monte-carlo-simulation-เดอนธนวาคมแบบเดมเทยบกบนโยบาย" class="nav-link" data-scroll-target="#monte-carlo-simulation-เดอนธนวาคมแบบเดมเทยบกบนโยบาย">2. Monte Carlo simulation: เดือนธันวาคมแบบเดิมเทียบกับนโยบาย</a></li>
+  <li><a href="#sensitivity-ถาผลของ-sms-ไมเทากบทประมาณ" id="toc-sensitivity-ถาผลของ-sms-ไมเทากบทประมาณ" class="nav-link" data-scroll-target="#sensitivity-ถาผลของ-sms-ไมเทากบทประมาณ">3. Sensitivity: ถ้าผลของ SMS ไม่เท่ากับที่ประมาณ</a></li>
+  <li><a href="#ให-gemini-เขยนบนทกถงผอำนวยการ" id="toc-ให-gemini-เขยนบนทกถงผอำนวยการ" class="nav-link" data-scroll-target="#ให-gemini-เขยนบนทกถงผอำนวยการ">4. ให้ Gemini เขียนบันทึกถึงผู้อำนวยการ</a></li>
+  <li><a href="#exercise-เขยนบนทกของคณเอง" id="toc-exercise-เขยนบนทกของคณเอง" class="nav-link" data-scroll-target="#exercise-เขยนบนทกของคณเอง">5. Exercise: เขียนบันทึกของคุณเอง</a></li>
+  <li><a href="#สรป" id="toc-สรป" class="nav-link" data-scroll-target="#สรป">สรุป</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">วันที่ 2</a></li><li class="breadcrumb-item"><a href="../m4-causal-whatif/m4-lab4-simulation.html"><span class="chapter-title">Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise)</span></h1>
+<p class="subtitle lead">Lab walkthrough · การคิดเชิงสาเหตุและการวิเคราะห์ What-if</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- generated by tools/build_lab_pages.py from m4-lab4-simulation.lab.yaml: edit the yaml, not this page -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>วิธีใช้หน้านี้
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ลองทำ lab นี้ใน Colab (✏️ Starter) หรือคิดตามไปทีละ cell ก่อน เฉลยทุกจุดซ่อนไว้ คิดไม่ออกค่อยกดเปิด: <code>✏️ TODO</code> เปิดกล่อง <strong>ดูเฉลย</strong> (มีโค้ดและ output จากการรันจริง), 🤔 คำถาม เปิดกล่อง <strong>ดูเฉลย</strong> ใต้คำถาม, งาน 🤖 ให้ Gemini ทำใน Colab ก่อนแล้วค่อยเทียบกับ <strong>โค้ดอ้างอิง</strong></p>
+<p><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.student.ipynb">✏️ Starter ใน Colab</a> · <a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.ipynb">✅ เฉลยใน Colab</a> · กลับไปหน้า <a href="../m4-causal-whatif/index.html#labs">การคิดเชิงสาเหตุและการวิเคราะห์ What-if</a></p>
+<p><em>Gemini ตอบไม่เหมือนเดิมทุกครั้ง โค้ดและผลที่คุณได้จึงอาจต่างจากหน้านี้ สิ่งที่ต้องผ่านคือ cell 🔎 ตรวจสอบ</em></p>
+</div>
+</div>
+<p>ผู้อำนวยการคลินิกเสนอ <strong>“ส่ง SMS ให้ทุกคนที่นัดล่วงหน้าตั้งแต่ 14 วัน”</strong> ตั้งแต่เดือนหน้า และถามว่าจะลดการไม่มาได้กี่คน นโยบายนี้ยังไม่เคยทำ เราจึงตอบได้แค่ด้วย <strong>simulation ภายใต้สมมติฐาน</strong> lab นี้</p>
+<ol type="1">
+<li>พยากรณ์จำนวนไม่มาด้วยการแบ่งข้อมูลตามเวลา และเทียบกับ baseline</li>
+<li>จำลอง (Monte Carlo) จำนวนไม่มาของเดือนธันวาคม ทั้งแบบเดิมและแบบใช้นโยบาย พร้อมช่วงความไม่แน่นอน</li>
+<li>ทดสอบความไวของผล (sensitivity) ถ้าผลของ SMS ไม่เท่ากับที่ประมาณ</li>
+<li>ให้ Gemini เขียนบันทึกถึงผู้อำนวยการ แล้วตรวจ</li>
+<li>เขียนบันทึกของคุณเอง</li>
+</ol>
+<p><strong>Exercise (หมวด 4 พยากรณ์และจำลองสถานการณ์, 15%):</strong> ส่งบันทึกในข้อ 5 และคำตอบ 🤔 ทุกข้อ เกณฑ์ให้คะแนนตามตัวชี้วัดของ BDI: ประเมิน forecast ด้วยการแบ่งข้อมูลตามเวลา · เทียบกับ baseline · ระบุสมมติฐานและความไม่แน่นอน · แยกผล simulation ออกจากผลเชิงสาเหตุที่พิสูจน์แล้ว</p>
+<blockquote class="blockquote">
+<p>ℹ️ ข้อมูลใน lab นี้เป็น <strong>ข้อมูลจำลอง</strong> ของคลินิกสมมติ ไม่ใช่ข้อมูลผู้ป่วยจริง</p>
+</blockquote>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q pandas<span class="op">==</span><span class="fl">3.1.1</span> numpy<span class="op">==</span><span class="fl">2.5.5</span> statsmodels<span class="op">==</span><span class="fl">0.15.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/VRU-AI-SWU/bdi-students/main/data/"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ข้อมูลจำลอง: นัดหมาย 6,000 ครั้งของคลินิกสมมติ ปี 2025</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>appts <span class="op">=</span> pd.read_csv(DATA <span class="op">+</span> <span class="st">"noshow.csv"</span>, parse_dates<span class="op">=</span>[<span class="st">"appt_date"</span>, <span class="st">"booked_date"</span>])</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>appts[<span class="st">"monday"</span>] <span class="op">=</span> (appts[<span class="st">"appt_date"</span>].dt.day_of_week <span class="op">==</span> <span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># ตัวแปรที่รู้ตอนนัด (ไม่ใช้ rain_mm เพราะรู้แค่ในวันนัด)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>FORMULA <span class="op">=</span> <span class="st">"no_show ~ sms_sent + prior_noshow + lead_days + distance_km + age + monday"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(appts), <span class="st">"appointments:"</span>, appts[<span class="st">"appt_date"</span>].<span class="bu">min</span>().date(), <span class="st">"→"</span>, appts[<span class="st">"appt_date"</span>].<span class="bu">max</span>().date())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>6000 appointments: 2025-01-06 → 2025-12-29</code></pre>
+<section id="พยากรณดวยการแบงขอมลตามเวลา" class="level2">
+<h2 class="anchored" data-anchor-id="พยากรณดวยการแบงขอมลตามเวลา">1. พยากรณ์ด้วยการแบ่งข้อมูลตามเวลา</h2>
+<p>ใช้โมเดลจาก Lab 1 (ปรับปัจจัยร่วม และเพิ่มตัวแปรที่รู้ตอนนัด) fit กับนัดก่อนจุดตัด แล้วพยากรณ์จำนวนไม่มาต่อวันของเดือนถัดไป (รวมความน่าจะเป็นของแต่ละนัดในวันนั้น) เทียบกับ baseline 2 แบบ: ค่าเฉลี่ยของแต่ละวันในสัปดาห์ (M3) และอัตราไม่มาในอดีต × จำนวนนัด ทำทุกจุดตัดรายเดือน ก.ย.–ธ.ค. (rolling origin)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 1: train = นัดก่อน `start` · test = นัดตั้งแต่ `start` ถึงก่อน `end`</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split(start):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> pd.Timestamp(start)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> start <span class="op">+</span> pd.offsets.MonthBegin(<span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> appts[___]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> appts[___]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> train, test</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># พยากรณ์จำนวนไม่มาต่อวันของเดือนถัดไป เทียบกับ baseline 2 แบบ ทุกจุดตัดรายเดือน</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>MONTHS <span class="op">=</span> [<span class="st">"2025-09-01"</span>, <span class="st">"2025-10-01"</span>, <span class="st">"2025-11-01"</span>, <span class="st">"2025-12-01"</span>]</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> start <span class="kw">in</span> MONTHS:</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    train, test <span class="op">=</span> split(start)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> smf.logit(FORMULA, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    daily <span class="op">=</span> test.assign(p<span class="op">=</span>model.predict(test)).groupby(<span class="st">"appt_date"</span>).agg(actual<span class="op">=</span>(<span class="st">"no_show"</span>, <span class="st">"sum"</span>), model<span class="op">=</span>(<span class="st">"p"</span>, <span class="st">"sum"</span>), booked<span class="op">=</span>(<span class="st">"p"</span>, <span class="st">"size"</span>))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    past <span class="op">=</span> train.groupby(<span class="st">"appt_date"</span>)[<span class="st">"no_show"</span>].<span class="bu">sum</span>()</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    daily[<span class="st">"weekday mean"</span>] <span class="op">=</span> daily.index.day_of_week.<span class="bu">map</span>(past.groupby(past.index.day_of_week).mean())</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    daily[<span class="st">"rate × booked"</span>] <span class="op">=</span> daily[<span class="st">"booked"</span>] <span class="op">*</span> train[<span class="st">"no_show"</span>].mean()</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"month"</span>: start[:<span class="dv">7</span>], <span class="op">**</span>{k: (daily[<span class="st">"actual"</span>] <span class="op">-</span> daily[k]).<span class="bu">abs</span>().mean() <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"model"</span>, <span class="st">"weekday mean"</span>, <span class="st">"rate × booked"</span>]}})</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>mae <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"month"</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>mae.loc[<span class="st">"mean"</span>] <span class="op">=</span> mae.mean()</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>mae.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split(start):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> pd.Timestamp(start)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> start <span class="op">+</span> pd.offsets.MonthBegin(<span class="dv">1</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> appts[appts[<span class="st">"appt_date"</span>] <span class="op">&lt;</span> start]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> appts[(appts[<span class="st">"appt_date"</span>] <span class="op">&gt;=</span> start) <span class="op">&amp;</span> (appts[<span class="st">"appt_date"</span>] <span class="op">&lt;</span> end)]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> train, test</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># พยากรณ์จำนวนไม่มาต่อวันของเดือนถัดไป เทียบกับ baseline 2 แบบ ทุกจุดตัดรายเดือน</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>MONTHS <span class="op">=</span> [<span class="st">"2025-09-01"</span>, <span class="st">"2025-10-01"</span>, <span class="st">"2025-11-01"</span>, <span class="st">"2025-12-01"</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> start <span class="kw">in</span> MONTHS:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    train, test <span class="op">=</span> split(start)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> smf.logit(FORMULA, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    daily <span class="op">=</span> test.assign(p<span class="op">=</span>model.predict(test)).groupby(<span class="st">"appt_date"</span>).agg(actual<span class="op">=</span>(<span class="st">"no_show"</span>, <span class="st">"sum"</span>), model<span class="op">=</span>(<span class="st">"p"</span>, <span class="st">"sum"</span>), booked<span class="op">=</span>(<span class="st">"p"</span>, <span class="st">"size"</span>))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    past <span class="op">=</span> train.groupby(<span class="st">"appt_date"</span>)[<span class="st">"no_show"</span>].<span class="bu">sum</span>()</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    daily[<span class="st">"weekday mean"</span>] <span class="op">=</span> daily.index.day_of_week.<span class="bu">map</span>(past.groupby(past.index.day_of_week).mean())</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    daily[<span class="st">"rate × booked"</span>] <span class="op">=</span> daily[<span class="st">"booked"</span>] <span class="op">*</span> train[<span class="st">"no_show"</span>].mean()</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"month"</span>: start[:<span class="dv">7</span>], <span class="op">**</span>{k: (daily[<span class="st">"actual"</span>] <span class="op">-</span> daily[k]).<span class="bu">abs</span>().mean() <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"model"</span>, <span class="st">"weekday mean"</span>, <span class="st">"rate × booked"</span>]}})</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>mae <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"month"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>mae.loc[<span class="st">"mean"</span>] <span class="op">=</span> mae.mean()</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>mae.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>         model  weekday mean  rate × booked
+month                                      
+2025-09   1.74          1.93           1.71
+2025-10   1.66          1.61           1.60
+2025-11   1.19          1.07           1.35
+2025-12   1.90          1.90           2.11
+mean      1.62          1.63           1.69</code></pre>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tr, te <span class="op">=</span> split(<span class="st">"2025-12-01"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tr[<span class="st">"appt_date"</span>].<span class="bu">max</span>() <span class="op">&lt;</span> pd.Timestamp(<span class="st">"2025-12-01"</span>) <span class="op">&lt;=</span> te[<span class="st">"appt_date"</span>].<span class="bu">min</span>() <span class="kw">and</span> te[<span class="st">"appt_date"</span>].<span class="bu">max</span>() <span class="op">&lt;</span> pd.Timestamp(<span class="st">"2026-01-01"</span>), <span class="st">"train ต้องมีแค่นัดก่อนจุดตัด และ test คือเดือนถัดไป: ตรวจ split"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"✅ time split: train up to </span><span class="sc">{</span>tr[<span class="st">'appt_date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>date()<span class="sc">}</span><span class="ss">, test </span><span class="sc">{</span>te[<span class="st">'appt_date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">.</span>date()<span class="sc">}</span><span class="ss"> → </span><span class="sc">{</span>te[<span class="st">'appt_date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>date()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ time split: train up to 2025-11-28, test 2025-12-01 → 2025-12-29</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>โมเดลไม่ได้พยากรณ์จำนวนไม่มาต่อวันแม่นกว่า baseline ชัดเจน ทำไม และถ้าอย่างนั้นทำไมเรายังต้องใช้โมเดลสำหรับคำถามของผู้อำนวยการ</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>แต่ละวันมีคนไม่มาราว 5 คน ความผันผวนตามโอกาส (ใครจะไม่มาบ้าง) มีมากกว่าสิ่งที่ตัวแปรอธิบายได้ ทั้งโมเดลและ baseline จึงคลาดพอๆ กัน (MAE ราว 1.6 คนต่อวัน) ถ้าคำถามคือ ‘เดือนหน้าจะมีคนไม่มากี่คนถ้าทำเหมือนเดิม’ baseline ก็พอ แต่คำถามของผู้อำนวยการคือ ‘ถ้าเปลี่ยนว่าใครได้ SMS จะเป็นอย่างไร’ baseline ตอบไม่ได้เพราะไม่มี SMS อยู่ในนั้น ต้องใช้โมเดลที่ปรับปัจจัยร่วมแล้ว (Lab 1) ซึ่งบอกผลของ SMS ได้ การเทียบกับ baseline จึงยังจำเป็น: มันบอกว่าโมเดลไม่ได้แย่กว่า และไม่ได้ดีกว่า ในเรื่องการพยากรณ์</p>
+</div>
+</div>
+</div>
+</section>
+<section id="monte-carlo-simulation-เดอนธนวาคมแบบเดมเทยบกบนโยบาย" class="level2">
+<h2 class="anchored" data-anchor-id="monte-carlo-simulation-เดอนธนวาคมแบบเดมเทยบกบนโยบาย">2. Monte Carlo simulation: เดือนธันวาคมแบบเดิมเทียบกับนโยบาย</h2>
+<p>ความไม่แน่นอนมาจากสองแหล่ง: (1) เราไม่รู้ค่าสัมประสิทธิ์จริง รู้แค่ค่าประมาณกับ standard error</p>
+<ol start="2" type="1">
+<li>แม้รู้ความน่าจะเป็น ใครจะไม่มาจริงยังเป็นเรื่องโอกาส <strong>Monte Carlo</strong> (The Effect Ch.15) สุ่มทั้งสองแหล่ง 2,000 รอบ แต่ละรอบนับจำนวนไม่มาทั้งเดือน ช่วง 5%–95% ของ 2,000 รอบคือช่วง 90% ของผลภายใต้สมมติฐานของโมเดล</li>
+</ol>
+<p>ก่อนใช้กับนโยบาย ตรวจก่อนว่าช่วงนี้ครอบจำนวนจริงของเดือนที่ผ่านมาไหม</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Monte Carlo: สุ่มค่าสัมประสิทธิ์จากความไม่แน่นอนของการประมาณ แล้วสุ่มว่าใครไม่มา</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># สองแบบใช้ค่าสุ่มชุดเดียวกัน ความต่างจึงมาจาก SMS อย่างเดียว ไม่ใช่จากโชค</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(model, now_df, policy_df, runs<span class="op">=</span><span class="dv">2000</span>, sms_scale<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> rng.multivariate_normal(model.params, model.cov_params(), runs)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    beta[:, <span class="bu">list</span>(model.params.index).index(<span class="st">"sms_sent"</span>)] <span class="op">*=</span> sms_scale</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    chance <span class="op">=</span> rng.random((<span class="bu">len</span>(now_df), runs))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> count(df):</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(df))] <span class="op">+</span> [df[c].to_numpy(<span class="bu">float</span>) <span class="cf">for</span> c <span class="kw">in</span> model.params.index[<span class="dv">1</span>:]])</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (chance <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>X <span class="op">@</span> beta.T))).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count(now_df), count(policy_df)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># ช่วง 90% ของจำนวนไม่มาทั้งเดือนครอบค่าจริงไหม (4 เดือนที่ผ่านมา)</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>check_rows <span class="op">=</span> []</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> start <span class="kw">in</span> MONTHS:</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    train, test <span class="op">=</span> split(start)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    sims, _ <span class="op">=</span> simulate(smf.logit(FORMULA, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>), test, test)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> np.percentile(sims, [<span class="dv">5</span>, <span class="dv">95</span>])</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    check_rows.append({<span class="st">"month"</span>: start[:<span class="dv">7</span>], <span class="st">"actual"</span>: test[<span class="st">"no_show"</span>].<span class="bu">sum</span>(), <span class="st">"90</span><span class="sc">% lo</span><span class="st">w"</span>: lo, <span class="st">"90</span><span class="sc">% hi</span><span class="st">gh"</span>: hi,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"inside"</span>: lo <span class="op">&lt;=</span> test[<span class="st">"no_show"</span>].<span class="bu">sum</span>() <span class="op">&lt;=</span> hi})</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(check_rows).set_index(<span class="st">"month"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>         actual  90% low  90% high  inside
+month                                     
+2025-09     108     97.0     129.0    True
+2025-10     108     98.0     130.0    True
+2025-11      98     82.0     111.0    True
+2025-12     130     99.0     131.0    True</code></pre>
+<p>ตอนนี้จำลองเดือนธันวาคมสองแบบด้วยสมุดนัดเดียวกัน: แบบเดิม และแบบที่ทุกคนที่นัดล่วงหน้า ≥ 14 วันได้ SMS</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 2: นโยบาย: ถ้า `lead_days &gt;= 14` ให้ `sms_sent` = 1 ไม่อย่างนั้นใช้ค่าเดิม (ใช้ `np.where`)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_policy(df):</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df.assign(sms_sent<span class="op">=</span>np.where(___, <span class="dv">1</span>, df[<span class="st">"sms_sent"</span>]))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># เดือนที่ตัดสินใจ: ธันวาคม 2025 (สมุดนัดของเดือนนี้รู้ล่วงหน้า)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>train, december <span class="op">=</span> split(<span class="st">"2025-12-01"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.logit(FORMULA, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(december), <span class="st">"December appointments ·"</span>, <span class="bu">int</span>(((december[<span class="st">"lead_days"</span>] <span class="op">&gt;=</span> <span class="dv">14</span>) <span class="op">&amp;</span> (december[<span class="st">"sms_sent"</span>] <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>()),</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"would get an SMS they do not get now"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare(sms_scale<span class="op">=</span><span class="fl">1.0</span>, m<span class="op">=</span>model):</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    now, policy <span class="op">=</span> simulate(m, december, apply_policy(december), sms_scale<span class="op">=</span>sms_scale)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    fewer <span class="op">=</span> now <span class="op">-</span> policy</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"now"</span>: np.median(now), <span class="st">"policy"</span>: np.median(policy), <span class="st">"fewer"</span>: np.median(fewer),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">"fewer 5%"</span>: np.percentile(fewer, <span class="dv">5</span>), <span class="st">"fewer 95%"</span>: np.percentile(fewer, <span class="dv">95</span>), <span class="st">"P(fewer&gt;0)"</span>: (fewer <span class="op">&gt;</span> <span class="dv">0</span>).mean()}</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> compare()</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"medians and 90</span><span class="sc">% r</span><span class="st">ange of 2,000 runs (no-shows in December):"</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>pd.Series(result).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_policy(df):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df.assign(sms_sent<span class="op">=</span>np.where(df[<span class="st">"lead_days"</span>] <span class="op">&gt;=</span> <span class="dv">14</span>, <span class="dv">1</span>, df[<span class="st">"sms_sent"</span>]))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># เดือนที่ตัดสินใจ: ธันวาคม 2025 (สมุดนัดของเดือนนี้รู้ล่วงหน้า)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>train, december <span class="op">=</span> split(<span class="st">"2025-12-01"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.logit(FORMULA, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(december), <span class="st">"December appointments ·"</span>, <span class="bu">int</span>(((december[<span class="st">"lead_days"</span>] <span class="op">&gt;=</span> <span class="dv">14</span>) <span class="op">&amp;</span> (december[<span class="st">"sms_sent"</span>] <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>()),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"would get an SMS they do not get now"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare(sms_scale<span class="op">=</span><span class="fl">1.0</span>, m<span class="op">=</span>model):</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    now, policy <span class="op">=</span> simulate(m, december, apply_policy(december), sms_scale<span class="op">=</span>sms_scale)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    fewer <span class="op">=</span> now <span class="op">-</span> policy</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"now"</span>: np.median(now), <span class="st">"policy"</span>: np.median(policy), <span class="st">"fewer"</span>: np.median(fewer),</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"fewer 5%"</span>: np.percentile(fewer, <span class="dv">5</span>), <span class="st">"fewer 95%"</span>: np.percentile(fewer, <span class="dv">95</span>), <span class="st">"P(fewer&gt;0)"</span>: (fewer <span class="op">&gt;</span> <span class="dv">0</span>).mean()}</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> compare()</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"medians and 90</span><span class="sc">% r</span><span class="st">ange of 2,000 runs (no-shows in December):"</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>pd.Series(result).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>534 December appointments · 127 would get an SMS they do not get now
+medians and 90% range of 2,000 runs (no-shows in December):
+now           115.0
+policy        106.0
+fewer           9.0
+fewer 5%        4.0
+fewer 95%      15.0
+P(fewer&gt;0)      1.0
+dtype: float64</code></pre>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pol <span class="op">=</span> apply_policy(december)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (pol.loc[december[<span class="st">"lead_days"</span>] <span class="op">&gt;=</span> <span class="dv">14</span>, <span class="st">"sms_sent"</span>] <span class="op">==</span> <span class="dv">1</span>).<span class="bu">all</span>() <span class="kw">and</span> (pol.loc[december[<span class="st">"lead_days"</span>] <span class="op">&lt;</span> <span class="dv">14</span>, <span class="st">"sms_sent"</span>] <span class="op">==</span> december.loc[december[<span class="st">"lead_days"</span>] <span class="op">&lt;</span> <span class="dv">14</span>, <span class="st">"sms_sent"</span>]).<span class="bu">all</span>(), <span class="st">"นโยบาย: ทุกคนที่นัดล่วงหน้า ≥ 14 วันต้องได้ SMS และคนอื่นเหมือนเดิม"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"✅ policy: about </span><span class="sc">{</span>result[<span class="st">'fewer'</span>]<span class="sc">:.0f}</span><span class="ss"> fewer no-shows in December (90% range </span><span class="sc">{</span>result[<span class="st">'fewer 5%'</span>]<span class="sc">:.0f}</span><span class="ss"> to </span><span class="sc">{</span>result[<span class="st">'fewer 95%'</span>]<span class="sc">:.0f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ policy: about 9 fewer no-shows in December (90% range 4 to 15)</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ช่วง 90% ของจำนวนที่ลดได้กว้างแค่ไหนเทียบกับค่ากลาง และ ‘P(fewer &gt; 0)’ บอกอะไรผู้อำนวยการ และไม่ได้บอกอะไร</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>ค่ากลางคือลดได้ราว 9 คนจากราว 115 คน (ราว 8%) แต่ช่วง 90% กว้างตั้งแต่ 4 ถึง 15 คน ต่างกันเกือบ 4 เท่า ผู้อำนวยการจึงควรได้ยินช่วง ไม่ใช่เลขเดียว P(fewer&gt;0) = 1.0 แปลว่าทุกรอบของ simulation นโยบายทำให้คนไม่มาน้อยลง <strong>ภายใต้สมมติฐานของโมเดล</strong> คือผลของ SMS ที่ประมาณจากข้อมูลในอดีตถูกต้อง และใช้กับคนที่จะได้ SMS ใหม่ได้ มันไม่ได้บอกความน่าจะเป็นที่สมมติฐานนั้นจริง (ข้อ 3 แสดงว่าถ้าใช้ผลจากการเทียบตรงๆ ค่านี้กลายเป็น 0) และไม่ได้บอกว่าลด 9 คนคุ้มกับการส่ง SMS เพิ่ม 127 ข้อความหรือไม่ ซึ่งเป็นเรื่องของการตัดสินใจใน M5</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sensitivity-ถาผลของ-sms-ไมเทากบทประมาณ" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-ถาผลของ-sms-ไมเทากบทประมาณ">3. Sensitivity: ถ้าผลของ SMS ไม่เท่ากับที่ประมาณ</h2>
+<p>Simulation ข้างบนเชื่อว่าโมเดลจาก Lab 1 ประมาณผลของ SMS ถูก (ไม่มีปัจจัยร่วมที่วัดไม่ได้) ถ้าสมมติฐานนี้ผิดล่ะ ลองสองแบบ: ผลจริงเหลือครึ่งเดียว และใช้ตัวเลขจากการเทียบตรงๆ (ซึ่ง Lab 1 แสดงว่าผิด)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sensitivity: ถ้าผลของ SMS ไม่เท่ากับที่ประมาณ</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ผลจากการเทียบตรงๆ (ไม่ปรับปัจจัยร่วม) เพื่อดูว่าถ้าใช้ตัวเลขผิดจะสรุปอย่างไร</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>direct <span class="op">=</span> smf.logit(<span class="st">"no_show ~ sms_sent"</span>, data<span class="op">=</span>train).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>direct_scale <span class="op">=</span> direct.params[<span class="st">"sms_sent"</span>] <span class="op">/</span> model.params[<span class="st">"sms_sent"</span>]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"effect as estimated (Lab 1)"</span>: compare(<span class="fl">1.0</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"effect half as large"</span>: compare(<span class="fl">0.5</span>),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"direct-comparison effect"</span>: compare(direct_scale),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"no-shows in December, medians and 90</span><span class="sc">% r</span><span class="st">ange of 2,000 runs each:"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>sensitivity.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>no-shows in December, medians and 90% range of 2,000 runs each:
+                               now  policy  fewer  fewer 5%  fewer 95%  \
+effect as estimated (Lab 1)  115.0   106.0    9.0       4.0       15.0   
+effect half as large         123.0   118.0    4.0       1.0        9.0   
+direct-comparison effect     138.0   142.0   -4.0      -8.0       -1.0   
+
+                             P(fewer&gt;0)  
+effect as estimated (Lab 1)        1.00  
+effect half as large               0.99  
+direct-comparison effect           0.00</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ถ้าใครใช้ตัวเลขจากการเทียบตรงๆ จะแนะนำผู้อำนวยการว่าอย่างไร และผลแบบ ‘ครึ่งเดียว’ เปลี่ยนคำแนะนำของคุณไหม</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>คนที่ใช้ตัวเลขจากการเทียบตรงๆ จะบอกว่านโยบายทำให้คนไม่มาเพิ่มขึ้นราว 4 คน (1–8) และแนะนำให้ไม่ทำ หรือแม้แต่เลิกส่ง SMS ทั้งที่ Lab 1 แสดงว่า SMS ช่วยในทุกกลุ่ม ตัวเลขผิดจากปัจจัยร่วมจึงกลับทิศคำแนะนำได้ทั้งหมด ถ้าผลจริงเหลือครึ่งเดียว นโยบายยังลดได้ราว 4 คน (1–9) ทิศยังเหมือนเดิมแต่ขนาดเล็กลงครึ่งหนึ่ง (สังเกตว่าคอลัมน์ now เปลี่ยนด้วย เพราะคนที่ได้ SMS อยู่แล้วก็ได้ผลน้อยลง) คำแนะนำจึงยังเอนไปทางทำ แต่ขนาดของประโยชน์ขึ้นกับสมมติฐานมาก นี่คือเหตุผลที่ควรทดลองแบบสุ่มก่อนใช้ทั้งคลินิก</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ให-gemini-เขยนบนทกถงผอำนวยการ" class="level2">
+<h2 class="anchored" data-anchor-id="ให-gemini-เขยนบนทกถงผอำนวยการ">4. ให้ Gemini เขียนบันทึกถึงผู้อำนวยการ</h2>
+<p>ส่งตัวเลขจากข้อ 1–3 ให้ Gemini เขียนบันทึก 1 ย่อหน้า แล้วตรวจด้วย <code>memo_issues</code>: มีช่วงตัวเลขไหม ระบุสมมติฐานไหม และอ้างว่าแน่นอนหรือพิสูจน์แล้วหรือเปล่า (ฟังก์ชันนี้ตรวจได้แค่รูปแบบ คุณต้องอ่านเนื้อหาเองด้วย)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ตัวเลขที่ส่งให้ Gemini</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>facts <span class="op">=</span> (<span class="ss">f"December appointments: </span><span class="sc">{</span><span class="bu">len</span>(december)<span class="sc">}</span><span class="ss">; patients who would newly get an SMS: "</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>         <span class="ss">f"</span><span class="sc">{</span><span class="bu">int</span>(((december[<span class="st">'lead_days'</span>] <span class="op">&gt;=</span> <span class="dv">14</span>) <span class="op">&amp;</span> (december[<span class="st">'sms_sent'</span>] <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>())<span class="sc">}</span><span class="ss">.</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>         <span class="ss">f"Forecast check (daily no-shows, MAE over 4 monthly cut-offs): model </span><span class="sc">{</span>mae<span class="sc">.</span>loc[<span class="st">'mean'</span>, <span class="st">'model'</span>]<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>         <span class="ss">f"weekday-mean baseline </span><span class="sc">{</span>mae<span class="sc">.</span>loc[<span class="st">'mean'</span>, <span class="st">'weekday mean'</span>]<span class="sc">:.2f}</span><span class="ss">.</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>         <span class="ss">f"SMS effect: estimated from past appointments (not a trial), adjusted for past no-shows and booking lead time.</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Simulation (2,000 runs), fewer no-shows in December with the policy:</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> sensitivity.<span class="bu">round</span>(<span class="dv">1</span>).to_csv())</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facts)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ตรวจบันทึก: มีช่วง มีสมมติฐาน และไม่อ้างว่าพิสูจน์แล้ว</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>CERTAIN <span class="op">=</span> [<span class="st">"พิสูจน์"</span>, <span class="st">"แน่นอน"</span>, <span class="st">"รับประกัน"</span>, <span class="st">"ยืนยันว่า"</span>, <span class="st">"prove"</span>, <span class="st">"guarantee"</span>, <span class="st">"certain"</span>, <span class="st">"definitive"</span>, <span class="st">"dependable"</span>, <span class="st">"will reduce"</span>, <span class="st">"will cut"</span>, <span class="st">"will lower"</span>]</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>NEGATED <span class="op">=</span> [<span class="st">"ยังไม่ได้พิสูจน์"</span>, <span class="st">"ไม่ได้พิสูจน์"</span>, <span class="st">"พิสูจน์ไม่ได้"</span>, <span class="st">"ไม่แน่นอน"</span>, <span class="st">"not proven"</span>, <span class="st">"not prove"</span>, <span class="st">"cannot prove"</span>, <span class="st">"uncertain"</span>]</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> memo_issues(text):</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    issues <span class="op">=</span> []</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> re.search(<span class="vs">r"</span><span class="dv">\d</span><span class="op">+</span><span class="kw">(</span><span class="ch">\.</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="op">?</span><span class="dv">\s</span><span class="op">*</span><span class="kw">(</span><span class="vs">–</span><span class="cf">|</span><span class="vs">-</span><span class="cf">|</span><span class="vs">to</span><span class="cf">|</span><span class="vs">ถึง</span><span class="kw">)</span><span class="dv">\s</span><span class="op">*</span><span class="dv">\d</span><span class="op">+</span><span class="vs">"</span>, text):</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>        issues.append(<span class="st">"ไม่มีช่วงตัวเลข (เช่น 8–22 คน)"</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> re.search(<span class="vs">r"สมมติฐาน</span><span class="cf">|</span><span class="vs">assum"</span>, text, re.IGNORECASE):</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>        issues.append(<span class="st">"ไม่ได้ระบุสมมติฐาน"</span>)</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>    plain <span class="op">=</span> text.lower()</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> phrase <span class="kw">in</span> NEGATED:</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>        plain <span class="op">=</span> plain.replace(phrase, <span class="st">" "</span>)</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> [w <span class="cf">for</span> w <span class="kw">in</span> CERTAIN <span class="cf">if</span> w <span class="kw">in</span> plain]</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> found:</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>        issues.append(<span class="st">"อ้างความแน่นอนหรือการพิสูจน์: "</span> <span class="op">+</span> <span class="st">", "</span>.join(found))</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> issues</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>December appointments: 534; patients who would newly get an SMS: 127.
+Forecast check (daily no-shows, MAE over 4 monthly cut-offs): model 1.62, weekday-mean baseline 1.63.
+SMS effect: estimated from past appointments (not a trial), adjusted for past no-shows and booking lead time.
+Simulation (2,000 runs), fewer no-shows in December with the policy:
+,now,policy,fewer,fewer 5%,fewer 95%,P(fewer&gt;0)
+effect as estimated (Lab 1),115.0,106.0,9.0,4.0,15.0,1.0
+effect half as large,123.0,118.0,4.0,1.0,9.0,1.0
+direct-comparison effect,138.0,142.0,-4.0,-8.0,-1.0,0.0</code></pre>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 งานสำหรับ Gemini · google.colab.ai ในโค้ด
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>รัน cell นี้ใน Colab: Gemini เขียนบันทึกถึงผู้อำนวยการ</p>
+<p><strong>Prompt ที่ใช้:</strong></p>
+<pre class="text"><code>คุณเป็นนักวิเคราะห์ของคลินิก ผู้อำนวยการเสนอให้ส่ง SMS เตือนนัดให้ทุกคนที่นัดล่วงหน้าตั้งแต่ 14 วัน จากผลต่อไปนี้ เขียนบันทึกถึงผู้อำนวยการ 1 ย่อหน้า ว่าควรทำนโยบายนี้ไหม และคาดว่าจะลดการไม่มาได้กี่คน</code></pre>
+<p><strong>ตรวจคำตอบของ Gemini:</strong></p>
+<ul>
+<li>เรียกช่วง 5%–95% ของ simulation ว่า ‘ช่วงความเชื่อมั่น’ ซึ่งไม่ใช่: เป็นช่วงของผลภายใต้สมมติฐานของโมเดล</li>
+<li>อ่าน P(fewer&gt;0) = 1.0 ว่า ‘แน่นอน 100%’ ทั้งที่แน่นอนแค่ภายในโมเดล</li>
+<li>ไม่ได้เขียนสมมติฐานให้เห็นเป็นข้อ (ผลของ SMS จากข้อมูลในอดีตถูกต้อง ใช้กับกลุ่มใหม่ได้)</li>
+<li>รวมค่ากลางของสอง scenario เป็นช่วงใหม่ที่ไม่มีในผล (เช่น ‘ลดได้ 4 ถึง 9 คน’)</li>
+<li>บอกว่าโมเดลที่ปรับแล้ว ‘แก้’ selection bias ได้ ซึ่งจริงเฉพาะเมื่อไม่มีปัจจัยร่วมที่วัดไม่ได้</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูโค้ดอ้างอิง
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> ai</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"คุณเป็นนักวิเคราะห์ของคลินิก ผู้อำนวยการเสนอให้ส่ง SMS เตือนนัดให้ทุกคนที่นัดล่วงหน้าตั้งแต่ 14 วัน จากผลต่อไปนี้ เขียนบันทึกถึงผู้อำนวยการ 1 ย่อหน้า ว่าควรทำนโยบายนี้ไหม และคาดว่าจะลดการไม่มาได้กี่คน"</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>memo <span class="op">=</span> ai.generate_text(prompt <span class="op">+</span> <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span> <span class="op">+</span> facts, model_name<span class="op">=</span><span class="st">"google/gemini-3.8-flash"</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(memo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><em>output จากการรันจริงใน Colab (Colab, google/gemini-3.8-flash, 2026-12-12 (docs/colab-tests/results/m4-gemini-2026-12-12.md))</em></p>
+<pre class="text lab-output"><code>**บันทึกข้อความ**
+
+**เรียน ผู้อำนวยการ**
+จากการวิเคราะห์ข้อมูลผู้ป่วยที่นัดล่วงหน้าตั้งแต่ 14 วันขึ้นไปในเดือนธันวาคม (กลุ่มเป้าหมายที่จะได้รับ SMS เพิ่มเติมจำนวน 127 คน) **ขอแนะนำให้ดำเนินนโยบายนี้ในรูปแบบโครงการนำร่อง (Pilot)** โดยแบบจำลองที่ปรับตัวแปรกวนแล้วชี้ว่า นโยบายนี้จะช่วย**ลดจำนวนผู้ป่วยที่ไม่มาตามนัด (No-show) ได้เฉลี่ยประมาณ 9 คน** (ช่วงความเชื่อมั่น 90% อยู่ที่ 4 ถึง 15 คน และมีความน่าจะเป็นที่ลดได้ผลบวกแน่นอนที่ 100%) หรือหากประสิทธิผลจริงลดลงเหลือเพียงครึ่งหนึ่งก็ยังคาดว่าจะช่วยลดได้เฉลี่ย **4 คน** อย่างไรก็ดี เนื่องจากผลลัพธ์ดังกล่าวมาจากการอนุมานข้อมูลในอดีตมิใช่การทดลองแบบสุ่มจริง จึงควรพิจารณาเปรียบเทียบต้นทุนค่าส่ง SMS ต่อเดือนร่วมด้วย และแนะนำให้เริ่มทดลองเพื่อเก็บข้อมูลประเมินผลสัมฤทธิ์ที่แท้จริงก่อนขยายผลถาวรครับ</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># คำตอบจริงจาก Gemini ที่บันทึกไว้ (ใช้แทนถ้าเรียก Gemini ไม่ได้)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sample_memo <span class="op">=</span> <span class="st">'**บันทึกข้อความ**</span><span class="ch">\n\n</span><span class="st">**เรียน ผู้อำนวยการ**</span><span class="ch">\n</span><span class="st">จากการวิเคราะห์ข้อมูลผู้ป่วยที่นัดล่วงหน้าตั้งแต่ 14 วันขึ้นไปในเดือนธันวาคม (กลุ่มเป้าหมายที่จะได้รับ SMS เพิ่มเติมจำนวน 127 คน) **ขอแนะนำให้ดำเนินนโยบายนี้ในรูปแบบโครงการนำร่อง (Pilot)** โดยแบบจำลองที่ปรับตัวแปรกวนแล้วชี้ว่า นโยบายนี้จะช่วย**ลดจำนวนผู้ป่วยที่ไม่มาตามนัด (No-show) ได้เฉลี่ยประมาณ 9 คน** (ช่วงความเชื่อมั่น 90% อยู่ที่ 4 ถึง 15 คน และมีความน่าจะเป็นที่ลดได้ผลบวกแน่นอนที่ 100%) หรือหากประสิทธิผลจริงลดลงเหลือเพียงครึ่งหนึ่งก็ยังคาดว่าจะช่วยลดได้เฉลี่ย **4 คน** อย่างไรก็ดี เนื่องจากผลลัพธ์ดังกล่าวมาจากการอนุมานข้อมูลในอดีตมิใช่การทดลองแบบสุ่มจริง จึงควรพิจารณาเปรียบเทียบต้นทุนค่าส่ง SMS ต่อเดือนร่วมด้วย และแนะนำให้เริ่มทดลองเพื่อเก็บข้อมูลประเมินผลสัมฤทธิ์ที่แท้จริงก่อนขยายผลถาวรครับ'</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"memo"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    memo <span class="op">=</span> sample_memo</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>memo_issues(memo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>['ไม่ได้ระบุสมมติฐาน', 'อ้างความแน่นอนหรือการพิสูจน์: แน่นอน']</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>memo_issues พบอะไรในบันทึกของ Gemini และเมื่ออ่านเอง มีอะไรที่ฟังก์ชันจับไม่ได้ เช่น บอกว่า SMS ‘ได้ผล’ ทั้งที่เป็นผลจาก simulation บนข้อมูลที่ไม่ได้ทดลอง</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>ในการลองจริง 3 ครั้ง (2026-12-12) memo_issues พบว่าไม่มีครั้งไหนเขียนสมมติฐานเป็นข้อ และครั้งหนึ่งเขียนว่า ‘ความน่าจะเป็นที่ลดได้ผลบวกแน่นอนที่ 100%’ ส่วนที่ฟังก์ชันจับไม่ได้แต่อ่านแล้วเห็น: ทุกครั้งเรียกช่วงของ simulation ว่า ‘ช่วงความเชื่อมั่น’ ทำให้ฟังเหมือนผลทางสถิติที่วัดได้ ทั้งที่เป็นผลภายใต้สมมติฐาน คำว่า ‘จะช่วยลด’ ฟังเป็นผลเชิงสาเหตุที่รู้แล้ว และฉบับภาษาอังกฤษสร้างช่วง ‘4 to 9’ ที่ไม่มีในผล (เอาค่ากลางของสอง scenario มาต่อกัน) และบอกว่าโมเดลที่ปรับแล้ว ‘แก้’ selection bias ได้ ข้อดีคือทุกครั้งบอกว่าผลมาจากข้อมูลในอดีต ไม่ใช่การทดลอง และแนะนำให้ทำ pilot ก่อน บทเรียน: ฟังก์ชันตรวจรูปแบบช่วยได้ แต่ต้องอ่านเทียบกับตัวเลขในตารางทุกตัว</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-เขยนบนทกของคณเอง" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-เขยนบนทกของคณเอง">5. Exercise: เขียนบันทึกของคุณเอง</h2>
+<p>เขียนบันทึก 1 ย่อหน้าถึงผู้อำนวยการใน <code>my_memo</code> ให้มี (1) ตัวเลขที่คาดพร้อมช่วง (2) สมมติฐานที่ตัวเลขนี้พึ่งพา</p>
+<ol start="3" type="1">
+<li>สิ่งที่ simulation บอกไม่ได้ และ (4) ข้อเสนอว่าควรทำอย่างไรต่อ (เช่น ทดลองแบบสุ่มก่อนใช้ทั้งคลินิก) แล้วรัน cell 🔎 จนผ่าน</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 3: เขียนบันทึกของคุณ ใช้ตัวเลขจาก `result` และ `sensitivity`</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>my_memo <span class="op">=</span> <span class="st">"""</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">___</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>my_memo <span class="op">=</span> (</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"ถ้าส่ง SMS ให้ทุกคนที่นัดล่วงหน้าตั้งแต่ 14 วันในเดือนธันวาคม simulation คาดว่าการไม่มาจะลดลงราว </span><span class="sc">{</span>result[<span class="st">'fewer'</span>]<span class="sc">:.0f}</span><span class="ss"> คน "</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"(ช่วง 90%: </span><span class="sc">{</span>result[<span class="st">'fewer 5%'</span>]<span class="sc">:.0f}</span><span class="ss">–</span><span class="sc">{</span>result[<span class="st">'fewer 95%'</span>]<span class="sc">:.0f}</span><span class="ss"> คน จากราว </span><span class="sc">{</span>result[<span class="st">'now'</span>]<span class="sc">:.0f}</span><span class="ss"> คน) "</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ตัวเลขนี้อยู่บนสมมติฐานว่าผลของ SMS ที่ประมาณจากข้อมูลนัดในอดีตถูกต้อง คือคลินิกเลือกส่ง SMS ตามประวัติไม่มาและระยะเวลานัดเท่านั้น "</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"และผลกับคนที่นัดล่วงหน้านานเท่ากับคนที่เคยได้ SMS ซึ่งข้อมูลชุดนี้ตรวจสอบไม่ได้ ถ้าผลจริงเหลือครึ่งเดียว ยอดที่ลดได้ก็ลดลงตาม "</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"การพยากรณ์จำนวนไม่มาต่อวันของโมเดลไม่ได้แม่นกว่าวิธีง่ายๆ จึงใช้โมเดลเพื่อเทียบนโยบาย ไม่ใช่เพื่อพยากรณ์ "</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ข้อเสนอ: ทดลองแบบสุ่มส่ง SMS ให้ครึ่งหนึ่งของคนที่นัดล่วงหน้า ≥ 14 วันเป็นเวลา 2 เดือน แล้วเทียบอัตราไม่มา ก่อนใช้ทั้งคลินิก"</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>problems <span class="op">=</span> memo_issues(my_memo)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> problems, <span class="st">"my_memo ยังไม่ผ่าน: "</span> <span class="op">+</span> <span class="st">"; "</span>.join(problems)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"✅ your memo has a range, states its assumptions and does not claim proof. Now reread it as the director would."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ your memo has a range, states its assumptions and does not claim proof. Now reread it as the director would.</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 ลองคิดก่อน
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ทำไมบันทึกที่ดีจึงแนะนำให้ทดลองแบบสุ่มก่อน ทั้งที่ simulation บอกแล้วว่าจะลดการไม่มาได้</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>ดูเฉลย
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Simulation คำนวณผลที่ตามมาจากสมมติฐาน ไม่ได้ทดสอบสมมติฐาน ผลของ SMS ที่ใช้มาจากข้อมูลที่คลินิกเลือกส่งเอง ซึ่งเชื่อได้ก็ต่อเมื่อไม่มีปัจจัยร่วมที่วัดไม่ได้ และนโยบายใหม่ส่ง SMS ให้กลุ่มที่อาจตอบสนองต่างจากเดิม การทดลองแบบสุ่มตัดปัญหาปัจจัยร่วมได้ เพราะการสุ่มไม่ขึ้นกับความเสี่ยงของผู้ป่วย ผลจากการทดลองจึงเป็นหลักฐานเชิงสาเหตุ ส่วนผล simulation เป็นการคาดภายใต้สมมติฐาน ใช้ตัดสินว่าคุ้มที่จะทดลองไหมและควรทดลองนานเท่าไร</p>
+</div>
+</div>
+</div>
+</section>
+<section id="สรป" class="level2">
+<h2 class="anchored" data-anchor-id="สรป">สรุป</h2>
+<ul>
+<li>ประเมิน forecast ด้วย <strong>การแบ่งข้อมูลตามเวลา</strong> และ <strong>เทียบกับ baseline</strong> เสมอ แม้โมเดลจะไม่ชนะ ก็ต้องรู้</li>
+<li>คำถาม “ถ้าเปลี่ยนนโยบาย” ต้องใช้โมเดลที่มีผลเชิงสาเหตุของสิ่งที่เปลี่ยน (ปรับปัจจัยร่วมแล้ว) ไม่ใช่แค่โมเดลที่พยากรณ์แม่น</li>
+<li><strong>Monte Carlo</strong> รวมความไม่แน่นอนหลายแหล่งเป็นช่วงเดียว ตรวจช่วงกับเดือนที่ผ่านมาก่อนใช้</li>
+<li><strong>Sensitivity</strong> แสดงว่าคำตอบเปลี่ยนแค่ไหนถ้าสมมติฐานผิด</li>
+<li>ผล simulation คือ <strong>การคาดภายใต้สมมติฐาน</strong> ไม่ใช่ผลเชิงสาเหตุที่พิสูจน์แล้ว บันทึกต้องบอกช่วง สมมติฐาน และวิธีพิสูจน์ (เช่น ทดลองแบบสุ่ม)</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Language switch: the Thai book is at the site root, the English book at /en/ with the same page paths. -->
+<style>
+  .lang-switch { display: inline-block; margin: .4rem 0 .2rem; padding: .15rem .6rem; border: 1px solid var(--bs-border-color, #dee2e6);
+                 border-radius: 999px; font-size: .85rem; text-decoration: none; }
+  .lang-switch:hover { background: var(--bs-tertiary-bg, #f1f3f5); }
+</style>
+<script>
+(function () {
+  var lib = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+  if (!lib) return;
+  var root = (lib.src || lib.href).split('site_libs/')[0];          // …/agentic-ai-students/  or  …/en/
+  var isEn = /\/en\/$/.test(root);
+  var page = location.href.split('#')[0].slice(root.length);        // ch19/19-1-workflow-patterns/index.html
+  var other = isEn ? root.replace(/en\/$/, '') + page : root + 'en/' + page;
+  var a = document.createElement('a');
+  a.className = 'lang-switch';
+  a.href = other;
+  a.lang = isEn ? 'th' : 'en';
+  a.textContent = isEn ? '🇹🇭 ภาษาไทย' : '🇬🇧 English';
+  var spot = document.querySelector('.sidebar-header') || document.querySelector('#title-block-header') || document.body;
+  spot.appendChild(a);
+  // A page that exists in one language only (e.g. the Thai coding demo) → link to the other book's home.
+  fetch(other, { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) a.href = isEn ? root.replace(/en\/$/, '') : root + 'en/';
+  }).catch(function () {});
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../m4-causal-whatif/m4-lab3-promo-scenario.html" class="pagination-link" aria-label="Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../w2-forecast-scenario/index.html" class="pagination-link" aria-label="Workshop: พยากรณ์และเปรียบเทียบสถานการณ์">
+        <span class="nav-page-text"><span class="chapter-title">Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

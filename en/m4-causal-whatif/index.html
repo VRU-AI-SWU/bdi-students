@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../w2-forecast-scenario/index.html" rel="next">
+<link href="../m4-causal-whatif/m4-lab1-confounding.html" rel="next">
 <link href="../m3-forecasting/m3-lab4-ai-interpretation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
 
@@ -227,6 +230,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab1-confounding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Draw a causal diagram, then choose what to adjust for</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab3-promo-scenario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/m4-lab4-simulation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: Simulating an SMS policy before deciding (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../w2-forecast-scenario/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: AI Forecasting &amp; Scenario Challenge</span></a>
   </div>
 </li>
@@ -265,8 +288,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#example-used-throughout-tax-reminder-letters" id="toc-example-used-throughout-tax-reminder-letters" class="nav-link" data-scroll-target="#example-used-throughout-tax-reminder-letters">Example used throughout: tax reminder letters</a></li>
+  <li><a href="#correlation-vs-causation" id="toc-correlation-vs-causation" class="nav-link" data-scroll-target="#correlation-vs-causation">1. Correlation vs Causation</a></li>
+  <li><a href="#confounding-and-selection-bias" id="toc-confounding-and-selection-bias" class="nav-link" data-scroll-target="#confounding-and-selection-bias">2. Confounding and Selection Bias</a></li>
+  <li><a href="#counterfactual-reasoning" id="toc-counterfactual-reasoning" class="nav-link" data-scroll-target="#counterfactual-reasoning">3. Counterfactual Reasoning</a></li>
+  <li><a href="#causal-diagrams" id="toc-causal-diagrams" class="nav-link" data-scroll-target="#causal-diagrams">4. Causal Diagrams</a></li>
+  <li><a href="#scenario-analysis" id="toc-scenario-analysis" class="nav-link" data-scroll-target="#scenario-analysis">5. Scenario Analysis</a></li>
+  <li><a href="#simulation-under-stated-assumptions" id="toc-simulation-under-stated-assumptions" class="nav-link" data-scroll-target="#simulation-under-stated-assumptions">6. Simulation under Stated Assumptions</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#review-questions" id="toc-review-questions" class="nav-link" data-scroll-target="#review-questions">Review questions</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: closing the module</a></li>
   </ul>
 </nav>
@@ -277,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m3-forecasting/index.html">Day 2</a></li><li class="breadcrumb-item"><a href="../m4-causal-whatif/index.html"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></h1>
-<p class="subtitle lead">Day 2</p>
+<p class="subtitle lead">Day 2 · 2 hours (30-minute talk + 90 minutes of labs)</p>
 </div>
 
 
@@ -294,49 +326,336 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
+<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step.
+     Numbers on this page: docs/page-numbers/m4-theory.py (dataset C) and the lab runs. -->
+<p>Module 3 forecast <strong>what will happen</strong> if things carry on as before. Managers usually ask something else: <strong>“what will happen if we do X?”</strong> Will more reminder letters reduce tax arrears? Will texting every patient reduce no-shows? Associations in the data alone cannot answer these questions. This module separates association from cause, and simulates options under assumptions that are written down, without claiming more than the evidence shows.</p>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>After this module, learners will be able to</p>
+<ol type="1">
+<li>Explain why an association in the data is not a causal effect, and find the confounders that make a direct comparison mislead</li>
+<li>Spot selection bias when the data were selected by the outcome or by something that happens after the decision</li>
+<li>Answer counterfactual questions (“if everyone got it / if nobody did”) with a confounder-adjusted model, and report a confidence interval</li>
+<li>Draw a causal diagram (DAG) from how the work is really done, and choose which variables to adjust for and which must not be adjusted for</li>
+<li>Build scenarios and simulations of a policy with assumptions, uncertainty ranges and sensitivity analysis, and keep them apart from proven causal effects</li>
+</ol>
+</section>
+<section id="example-used-throughout-tax-reminder-letters" class="level2">
+<h2 class="anchored" data-anchor-id="example-used-throughout-tax-reminder-letters">Example used throughout: tax reminder letters</h2>
+<p>This page uses <strong>simulated dataset C</strong> (<code>tax.csv</code>), the same one as in Module 2: 4,000 small businesses registered with a fictional tax office. Columns include <code>late_filings_3y</code> (late filings in the past 3 years), <code>revenue_change</code> (change in revenue from last year), <code>reminder_letter</code> (received a reminder letter) and <code>arrears</code> (1 = in arrears). Every number on this page was computed from this file. The labs use simulated datasets A (patient appointments), B (permits) and D (store sales).</p>
+<p>Module 2 left a question open: <strong>“Do reminder letters reduce arrears, and if every business that filed late got one, how many fewer would fall into arrears?”</strong></p>
+</section>
+<section id="correlation-vs-causation" class="level2">
+<h2 class="anchored" data-anchor-id="correlation-vs-causation">1. Correlation vs Causation</h2>
+<p>Looked at directly:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>In arrears</th>
+<th>Businesses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No letter</td>
+<td>8.1%</td>
+<td>2,628</td>
+</tr>
+<tr class="even">
+<td>Letter</td>
+<td><strong>10.5%</strong></td>
+<td>1,372</td>
+</tr>
+</tbody>
+</table>
+<p>Taken at face value, letters make arrears more likely and should be stopped. But the numbers only say that <strong>the two groups differ</strong>, not that they differ because of the letter. Another example: micro businesses are in arrears 10.7% of the time against 6.0% for medium ones, but micro businesses have been operating for 4.4 years on average against 10.6. Comparing businesses of the same age, size barely matters (logistic: small −0.01, medium −0.17, p ≥ 0.4). Size is <strong>associated</strong> with arrears, but it is not a cause.</p>
+<p>Questions come in three levels (Pearl &amp; Mackenzie, 2018, Ch.1): <strong>seeing</strong> (“are businesses that got a letter more often in arrears?”), which the data can answer; <strong>doing</strong> (“if we send a letter, will arrears change?”), which needs causal assumptions; and <strong>imagining</strong> (“would this business have been in arrears without the letter?”). The ML models and forecasts of M2–M3 answer the first level, however accurate they are (FPPpy §7.8).</p>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab1-confounding.html">Lab 1</a> (dataset A) patients who got an SMS reminder missed 23.3% of appointments against 20.2% for those who did not, as if SMS made patients miss more.</p>
+</section>
+<section id="confounding-and-selection-bias" class="level2">
+<h2 class="anchored" data-anchor-id="confounding-and-selection-bias">2. Confounding and Selection Bias</h2>
+<p>A <strong>confounder</strong> is a variable that causes both “getting the treatment” and the outcome (What If Ch.7). The office does not send letters at random:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>No letter</th>
+<th>Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Filed late before</td>
+<td>24%</td>
+<td><strong>85%</strong></td>
+</tr>
+<tr class="even">
+<td>Revenue down &gt; 15%</td>
+<td>12%</td>
+<td>26%</td>
+</tr>
+</tbody>
+</table>
+<p>Businesses that filed late before are already at higher risk, and they get more letters. Compare within groups with the same history:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>History</th>
+<th>No letter</th>
+<th>Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Never late</td>
+<td>5.6% (n 1,999)</td>
+<td><strong>3.4%</strong> (n 208)</td>
+</tr>
+<tr class="even">
+<td>Filed late</td>
+<td>16.2% (n 629)</td>
+<td><strong>11.8%</strong> (n 1,164)</td>
+</tr>
+</tbody>
+</table>
+<p>Letters lower arrears in both groups, yet the pooled comparison points the other way, because most letters went to the high-risk group. This is <strong>Simpson’s paradox</strong> (Primer §1.2).</p>
+<p><strong>Selection bias</strong> arises when the data we see were selected by something related to both the cause and the outcome (What If Ch.8; Hernán et al., 2004). Suppose staff only look at the “follow-up file”, which holds businesses that got a letter <strong>or</strong> fell into arrears (1,586 businesses). In that file, businesses without a letter are in arrears <strong>100%</strong> of the time against 10.5% of those with one: letters look enormously effective. But that number comes from how the file was built: a business without a letter only gets into the file if it is in arrears. Selecting data by a variable that both sides affect (a collider) creates an association that does not exist (Elwert &amp; Winship, 2014).</p>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab1-confounding.html">Lab 1</a>, splitting by past no-shows and lead time shows SMS lowering no-shows in all 4 groups. In <a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html">Lab 2</a> (dataset B), an audit sample that only holds late or incomplete requests shows complete requests as 100% late, against 20% in reality.</p>
+</section>
+<section id="counterfactual-reasoning" class="level2">
+<h2 class="anchored" data-anchor-id="counterfactual-reasoning">3. Counterfactual Reasoning</h2>
+<p>The causal effect of a letter on one business is the difference between <strong>the outcome with the letter</strong> and <strong>the outcome without it</strong>, but we only ever see one of the two (potential outcomes: Rubin, 1974; Holland, 1986; Mixtape Ch.4). So we estimate an average instead, assuming that once the confounders are adjusted for, businesses with and without a letter are comparable.</p>
+<p>The steps (standardization, What If Ch.13):</p>
+<ol type="1">
+<li>Fit a logistic regression <code>arrears ~ reminder_letter + late_filings_3y + revenue_change</code>: the letter coefficient is <strong>−0.38</strong> (95% CI −0.64 to −0.12, odds ratio 0.68)</li>
+<li>Let the model predict “if every business got a letter” and “if none did”, for the same businesses</li>
+<li>Compare the averages: 7.4% against 10.3%, a difference of <strong>−2.9 percentage points</strong> (bootstrap 95% CI −4.9 to −0.9)</li>
+</ol>
+<p>The direct comparison (coefficient +0.28) has turned into a reduction, and adding every other column gives much the same (−0.42). But the number holds <strong>only under assumptions</strong>: (1) every confounder is in the model, (2) every group has businesses both with and without a letter, (3) the model’s form is right. Assumption 1 cannot be checked from the data; it rests on knowing how the office decides whom to send letters to.</p>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab1-confounding.html">Lab 1</a>, adjusting for <code>prior_noshow</code> and <code>lead_days</code>, SMS lowers no-shows by <strong>6.3 points</strong> (coefficient −0.41, CI −0.56 to −0.25). Gemini got −6.3 and −6.0 and passed the check, but it called rain on the day (<code>rain_mm</code>) a confounder and said the result had “no bias”, with no confidence interval.</p>
+</section>
+<section id="causal-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="causal-diagrams">4. Causal Diagrams</h2>
+<p>A <strong>DAG</strong> (directed acyclic graph) makes causal assumptions visible: an arrow A → B means “A is one of the causes of B” (Primer §2.2–2.4; The Effect Ch.6–7). A DAG does not come from the data but from people who know how the work is done. The tax office’s DAG, as the office describes it:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  S["size"] --&gt; Y["years_operating"]
+  Y --&gt; L["late_filings_3y"]
+  E["e_filing"] --&gt; L
+  Y --&gt; A["arrears"]
+  E --&gt; A
+  L --&gt; R["reminder_letter"]
+  L --&gt; A
+  V["revenue_change"] --&gt; R
+  V --&gt; A
+  R --&gt; A
+  A --&gt; T["arrears_thb"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Three basic patterns: a <strong>chain</strong> (A → B → C: adjusting for B blocks the path), a <strong>fork</strong> (A ← B → C: B is a confounder and must be adjusted for), and a <strong>collider</strong> (A → B ← C: never adjust for B or select data by it). The <strong>backdoor criterion</strong> (Primer §3.3; The Effect Ch.8): choose a set of variables that blocks every indirect path from the letter to arrears that starts with an arrow into the letter, and contains nothing caused by the letter.</p>
+<ul>
+<li><strong>Adjust for:</strong> <code>late_filings_3y</code> and <code>revenue_change</code> (every indirect path goes through them)</li>
+<li><strong>No need to adjust for:</strong> <code>size</code>, <code>years_operating</code>, <code>e_filing</code> (their paths go through <code>late_filings_3y</code>, already adjusted for; adding them is not wrong)</li>
+<li><strong>Never adjust for:</strong> <code>arrears_thb</code> (the amount owed) comes after the outcome; including it is like looking only at businesses in arrears</li>
+</ul>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html">Lab 2</a>, adjusting for the request type, the effect of filing online on late requests is −0.45, but adjusting for <code>processing_days</code> (the path through which the online effect passes) turns it into +0.09. Gemini chose a valid set, but the DAG it drew held only the arrows in the description it was given.</p>
+</section>
+<section id="scenario-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-analysis">5. Scenario Analysis</h2>
+<p>A <strong>scenario</strong> asks “what would happen if we followed plan X?” under stated assumptions (FPPpy §7.6; Schoemaker, 1995); it is not a forecast of what will happen. A good scenario uses the confounder-adjusted effect and says what changes and what stays the same.</p>
+<p>The office’s scenario: <strong>send a letter to every business that filed late before</strong> (629 such businesses get none now), and leave everyone else as now. Using the model from section 3 to predict arrears for all 4,000 businesses, as now and under the plan, the middle value is <strong>about 26 fewer</strong> businesses in arrears, out of about 359. With the direct comparison instead, the answer flips to “more arrears” (section 6).</p>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab3-promo-scenario.html">Lab 3</a> (dataset D), promotions raise sales ×1.096 compared directly, ×1.084 within the same store, and <strong>×1.116</strong> (CI 1.109–1.124) comparing the same week of the year, because marketing runs promotions in weak months. A plan of 2 promotion weeks per store in Q1 2026 adds about 6.5 million THB (6.1–6.9). Gemini answered 7.5 million THB, as one number with no assumptions.</p>
+</section>
+<section id="simulation-under-stated-assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-under-stated-assumptions">6. Simulation under Stated Assumptions</h2>
+<p>A <strong>Monte Carlo simulation</strong> (The Effect Ch.15) draws what is uncertain thousands of times and looks at the range of outcomes. Here it draws two things, 2,000 times: the coefficients, from their confidence intervals, and which businesses actually fall into arrears. <strong>Sensitivity analysis</strong> asks how much the answer changes if an assumption is wrong.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Letter effect</th>
+<th>Arrears now</th>
+<th>Fewer (median)</th>
+<th>90% range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>As estimated</td>
+<td>359</td>
+<td><strong>26</strong></td>
+<td>10 to 44</td>
+</tr>
+<tr class="even">
+<td>Half as large</td>
+<td>383</td>
+<td>14</td>
+<td>5 to 25</td>
+</tr>
+<tr class="odd">
+<td>Direct comparison</td>
+<td>460</td>
+<td><strong>−24</strong></td>
+<td>−44 to −8</td>
+</tr>
+</tbody>
+</table>
+<p>(The “arrears now” column changes with the assumption, because businesses that already get a letter also benefit more or less.)</p>
+<p>If the real effect is half as large, the plan still reduces arrears, but by half as much. With the unadjusted number, the advice flips to “do not send”. The 90% ranges above are <strong>ranges of outcomes under the model’s assumptions</strong>, not confidence intervals for the real effect, and the simulation does not prove that letters work: it works out what follows from the assumptions. The way to prove it is a randomized trial, such as sending letters to a random half of the businesses that filed late and comparing arrears.</p>
+<p><strong>In the lab:</strong> in <a href="../m4-causal-whatif/m4-lab4-simulation.html">Lab 4</a> (dataset A, the Exercise), the model forecasts daily no-shows no better than a baseline (MAE 1.62 against 1.63), but it can compare policies: texting everyone booked ≥ 14 days ahead cuts December no-shows by about 9 (4 to 15), by 4 (1 to 9) if the effect is half as large, while the direct-comparison effect adds 4 no-shows (1 to 8). All 3 of Gemini’s memos called the simulation range a “confidence interval” and did not write out the assumptions.</p>
+</section>
+<section id="labs" class="level2">
+<h2 class="anchored" data-anchor-id="labs">Labs</h2>
+<p>Every lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Lab</th>
+<th>📖 Read online</th>
+<th>✏️ Starter</th>
+<th>✅ Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1: Do SMS reminders really make patients miss more? (Confounding) · 20 min · dataset A</td>
+<td><a href="../m4-causal-whatif/m4-lab1-confounding.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab1-confounding.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab1-confounding.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: Draw a causal diagram, then choose what to adjust for · 20 min · dataset B</td>
+<td><a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab2-causal-diagrams.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab2-causal-diagrams.en.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis) · 20 min · dataset D</td>
+<td><a href="../m4-causal-whatif/m4-lab3-promo-scenario.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: Simulating an SMS policy before deciding (Exercise) · 30 min · dataset A</td>
+<td><a href="../m4-causal-whatif/m4-lab4-simulation.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.en.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+<p>Datasets A, B, C and D are simulated, not real data from any organisation. Lab 4 calls Gemini from code, so it must run in Colab; if Gemini cannot be called, the notebook uses a real recorded answer from Gemini.</p>
+<p><strong>Exercise (category 4, forecasting and scenario simulation, 15%):</strong> submit the memo to the director and your 🤔 answers from <a href="../m4-causal-whatif/m4-lab4-simulation.html">Lab 4</a>. It is scored on BDI’s indicators: evaluate the forecast with a time-based split · compare with a baseline · state assumptions and uncertainty · keep simulation results apart from proven causal effects.</p>
+</section>
+<section id="review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="review-questions">Review questions</h2>
+<ol type="1">
+<li>Businesses that got a letter are in arrears 10.5% of the time against 8.1%. Why can you not conclude that letters increase arrears?</li>
+<li>Micro businesses are more often in arrears than medium ones. Should the office target micro businesses? What do you need to know first?</li>
+<li>Staff look only at the follow-up file and find that letters work wonders. What went wrong?</li>
+<li>Why should you not adjust for <code>arrears_thb</code>, and why is “put every variable in” not always safe?</li>
+<li>Under which assumptions does the −2.9-point effect hold? Which one cannot be checked from the data?</li>
+<li>The scenario says 26 fewer businesses in arrears (10 to 44). How would you report it to management, and what should you not say?</li>
+<li>If you want to know for sure whether letters work, what should you do next?</li>
+</ol>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>Facure (2022), <em>Causal Inference for the Brave and True</em>, Ch.01, Ch.04, Ch.05–06 (MIT) · <a href="https://matheusfacure.github.io/python-causality-handbook" class="uri">https://matheusfacure.github.io/python-causality-handbook</a></li>
+<li>Pearl, Glymour &amp; Jewell (2016), <em>Causal Inference in Statistics: A Primer</em> (Primer), §1.2, §1.5, §2.2–2.4, §3.3 · <a href="http://bayes.cs.ucla.edu/PRIMER" class="uri">http://bayes.cs.ucla.edu/PRIMER</a></li>
+<li>Hernán &amp; Robins (2020), <em>Causal Inference: What If</em>, Ch.7, Ch.8, Ch.13 · <a href="https://miguelhernan.org/whatifbook" class="uri">https://miguelhernan.org/whatifbook</a></li>
+<li>Huntington-Klein (2022), <em>The Effect</em>, Ch.6–8, Ch.15 · <a href="https://theeffectbook.net" class="uri">https://theeffectbook.net</a></li>
+<li>Cunningham (2021), <em>Causal Inference: The Mixtape</em>, Ch.4 · <a href="https://mixtape-1ed.netlify.app" class="uri">https://mixtape-1ed.netlify.app</a></li>
+<li>Pearl &amp; Mackenzie (2018), <em>The Book of Why</em>, Ch.1 · <a href="http://bayes.cs.ucla.edu/WHY/why-ch1.pdf" class="uri">http://bayes.cs.ucla.edu/WHY/why-ch1.pdf</a></li>
+<li>Hyndman et al.&nbsp;(2026), <em>Forecasting: Principles and Practice, the Pythonic Way</em> (FPPpy), §7.6, §7.8 · <a href="https://otexts.com/fpppy" class="uri">https://otexts.com/fpppy</a></li>
+<li>Rubin (1974), “Estimating causal effects of treatments in randomized and nonrandomized studies”, <em>J Educ Psych</em> 66(5) · <a href="https://doi.org/10.1037/h0037350" class="uri">https://doi.org/10.1037/h0037350</a></li>
+<li>Holland (1986), “Statistics and Causal Inference”, <em>JASA</em> 81(396)</li>
+<li>Hernán, Hernández-Díaz &amp; Robins (2004), “A Structural Approach to Selection Bias”, <em>Epidemiology</em> 15(5) · <a href="https://doi.org/10.1097/01.ede.0000135174.63482.43" class="uri">https://doi.org/10.1097/01.ede.0000135174.63482.43</a></li>
+<li>Elwert &amp; Winship (2014), “Endogenous Selection Bias: The Problem of Conditioning on a Collider Variable”, <em>Annu Rev Sociol</em> 40 · <a href="https://doi.org/10.1146/annurev-soc-071913-043455" class="uri">https://doi.org/10.1146/annurev-soc-071913-043455</a></li>
+<li>Schoemaker (1995), “Scenario Planning: A Tool for Strategic Thinking”, <em>Sloan Management Review</em> 36(2)</li>
+<li>Morris, White &amp; Crowther (2019), “Using simulation studies to evaluate statistical methods”, <em>Statistics in Medicine</em> 38(11) · <a href="https://arxiv.org/abs/1712.03198" class="uri">https://arxiv.org/abs/1712.03198</a></li>
+<li>Further reading: DoWhy (PyWhy) “Asking and Answering What-If Questions” · <a href="https://pywhy.org/dowhy" class="uri">https://pywhy.org/dowhy</a>; dagitty (draw DAGs in the browser) · <a href="https://dagitty.net" class="uri">https://dagitty.net</a></li>
+</ul>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In preparation
+<span class="screen-reader-only">Note</span>4 points to remember
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This page is being written.</p>
+<ol type="1">
+<li><strong>A direct comparison misleads when who gets the treatment depends on risk.</strong> Split into groups or adjust for the confounders, and the direction may flip (<a href="../m4-causal-whatif/m4-lab1-confounding.html">Lab 1</a>)</li>
+<li><strong>Choose what to adjust for from a DAG, not “put everything in”.</strong> Never adjust for what happens after the treatment, and beware of selected data (<a href="../m4-causal-whatif/m4-lab2-causal-diagrams.html">Lab 2</a>)</li>
+<li><strong>A scenario needs the adjusted effect and every assumption written down.</strong> Different assumptions give different numbers (<a href="../m4-causal-whatif/m4-lab3-promo-scenario.html">Lab 3</a>)</li>
+<li><strong>A simulation gives a range of outcomes under assumptions, not proof.</strong> Run sensitivity analysis, and propose a randomized trial when you need evidence (<a href="../m4-causal-whatif/m4-lab4-simulation.html">Lab 4</a>)</li>
+</ol>
 </div>
 </div>
-<section id="topics" class="level2">
-<h2 class="anchored" data-anchor-id="topics">Topics</h2>
-<ul>
-<li>Correlation vs Causation</li>
-<li>Confounding &amp; Selection Bias</li>
-<li>Counterfactual Reasoning</li>
-<li>Causal Diagrams</li>
-<li>Scenario Analysis</li>
-<li>Simulation under Stated Assumptions</li>
+<p><strong>After this module you should be able to</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Explain how an association in the data differs from a causal effect, with an example of a confounder</label></li>
+<li><label><input type="checkbox">Compare within groups (stratification) and read Simpson’s paradox</label></li>
+<li><label><input type="checkbox">Spot selection bias when data are selected by the outcome or by a collider</label></li>
+<li><label><input type="checkbox">Estimate “if everyone got it / if nobody did” with standardization, and report it with a CI</label></li>
+<li><label><input type="checkbox">Draw a DAG from how the work is done, and choose an adjustment set with the backdoor criterion</label></li>
+<li><label><input type="checkbox">Build a scenario and a Monte Carlo simulation with assumptions and sensitivity analysis</label></li>
+<li><label><input type="checkbox">Check causal answers and memos from Gemini: the variables adjusted for, the ranges, the assumptions and any claims beyond the evidence</label></li>
 </ul>
-</section>
-<section id="labs" class="level2">
-<h2 class="anchored" data-anchor-id="labs">Labs</h2>
-<table class="caption-top">
+<p><strong>Common mistakes</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Lab</th>
-<th>📖 On this site</th>
-<th>✏️ Starter</th>
-<th>✅ Solution</th>
+<th>You see</th>
+<th>Ask</th>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>“The group that got X did worse, so X does not work”</td>
+<td>Who decided who got X, and based on what?</td>
+</tr>
+<tr class="even">
+<td>“We adjusted for every variable in the data”</td>
+<td>Which come after X or are caused by X, and are there unmeasured confounders?</td>
+</tr>
+<tr class="odd">
+<td>“In our data X clearly works”</td>
+<td>How were these data selected? By the outcome?</td>
+</tr>
+<tr class="even">
+<td>“The model is very accurate, so it can tell us what happens if we do X”</td>
+<td>Does the model carry the causal effect of X, or does it only forecast well?</td>
+</tr>
+<tr class="odd">
+<td>“Scenario: 7.5 million THB extra”</td>
+<td>Which base, which weeks, which assumptions, what range?</td>
+</tr>
+<tr class="even">
+<td>“The simulation proves the policy works”</td>
+<td>How much does the result change if an assumption is wrong, and has it been tried in a real trial?</td>
+</tr>
 </tbody>
 </table>
-</section>
-<section id="recap" class="level2">
-<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
-<!-- Written in step 3 (CLAUDE.md): key points, what you can now do, common mistakes, on to the next module -->
+<p><strong>Next:</strong> in Workshop 2 each group forecasts and simulates a policy on a dataset of its choice. Module 5 moves from “what will happen if we do X?” to <strong>“what should we do?”</strong>: choosing the best option within budget and constraints, using the expected effects and the uncertainty from this module.</p>
 
 
 </section>
@@ -852,8 +1171,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../w2-forecast-scenario/index.html" class="pagination-link" aria-label="Workshop: AI Forecasting &amp; Scenario Challenge">
-        <span class="nav-page-text"><span class="chapter-title">Workshop: AI Forecasting &amp; Scenario Challenge</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../m4-causal-whatif/m4-lab1-confounding.html" class="pagination-link" aria-label="Lab 1: Do SMS reminders really make patients miss more? (Confounding)">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

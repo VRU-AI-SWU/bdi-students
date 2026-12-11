@@ -1221,18 +1221,95 @@
     "href": "m4-causal-whatif/index.html",
     "title": "Module 4: Causal Thinking & What-if Analysis",
     "section": "",
-    "text": "Topics",
+    "text": "Objectives\nModule 3 forecast what will happen if things carry on as before. Managers usually ask something else: “what will happen if we do X?” Will more reminder letters reduce tax arrears? Will texting every patient reduce no-shows? Associations in the data alone cannot answer these questions. This module separates association from cause, and simulates options under assumptions that are written down, without claiming more than the evidence shows.\nAfter this module, learners will be able to",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
-    "objectID": "m4-causal-whatif/index.html#topics",
-    "href": "m4-causal-whatif/index.html#topics",
+    "objectID": "m4-causal-whatif/index.html#objectives",
+    "href": "m4-causal-whatif/index.html#objectives",
     "title": "Module 4: Causal Thinking & What-if Analysis",
     "section": "",
-    "text": "Correlation vs Causation\nConfounding & Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation under Stated Assumptions",
+    "text": "Explain why an association in the data is not a causal effect, and find the confounders that make a direct comparison mislead\nSpot selection bias when the data were selected by the outcome or by something that happens after the decision\nAnswer counterfactual questions (“if everyone got it / if nobody did”) with a confounder-adjusted model, and report a confidence interval\nDraw a causal diagram (DAG) from how the work is really done, and choose which variables to adjust for and which must not be adjusted for\nBuild scenarios and simulations of a policy with assumptions, uncertainty ranges and sensitivity analysis, and keep them apart from proven causal effects",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#example-used-throughout-tax-reminder-letters",
+    "href": "m4-causal-whatif/index.html#example-used-throughout-tax-reminder-letters",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "Example used throughout: tax reminder letters",
+    "text": "Example used throughout: tax reminder letters\nThis page uses simulated dataset C (tax.csv), the same one as in Module 2: 4,000 small businesses registered with a fictional tax office. Columns include late_filings_3y (late filings in the past 3 years), revenue_change (change in revenue from last year), reminder_letter (received a reminder letter) and arrears (1 = in arrears). Every number on this page was computed from this file. The labs use simulated datasets A (patient appointments), B (permits) and D (store sales).\nModule 2 left a question open: “Do reminder letters reduce arrears, and if every business that filed late got one, how many fewer would fall into arrears?”",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#correlation-vs-causation",
+    "href": "m4-causal-whatif/index.html#correlation-vs-causation",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "1. Correlation vs Causation",
+    "text": "1. Correlation vs Causation\nLooked at directly:\n\n\n\nGroup\nIn arrears\nBusinesses\n\n\n\n\nNo letter\n8.1%\n2,628\n\n\nLetter\n10.5%\n1,372\n\n\n\nTaken at face value, letters make arrears more likely and should be stopped. But the numbers only say that the two groups differ, not that they differ because of the letter. Another example: micro businesses are in arrears 10.7% of the time against 6.0% for medium ones, but micro businesses have been operating for 4.4 years on average against 10.6. Comparing businesses of the same age, size barely matters (logistic: small −0.01, medium −0.17, p ≥ 0.4). Size is associated with arrears, but it is not a cause.\nQuestions come in three levels (Pearl & Mackenzie, 2018, Ch.1): seeing (“are businesses that got a letter more often in arrears?”), which the data can answer; doing (“if we send a letter, will arrears change?”), which needs causal assumptions; and imagining (“would this business have been in arrears without the letter?”). The ML models and forecasts of M2–M3 answer the first level, however accurate they are (FPPpy §7.8).\nIn the lab: in Lab 1 (dataset A) patients who got an SMS reminder missed 23.3% of appointments against 20.2% for those who did not, as if SMS made patients miss more.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#confounding-and-selection-bias",
+    "href": "m4-causal-whatif/index.html#confounding-and-selection-bias",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "2. Confounding and Selection Bias",
+    "text": "2. Confounding and Selection Bias\nA confounder is a variable that causes both “getting the treatment” and the outcome (What If Ch.7). The office does not send letters at random:\n\n\n\n\nNo letter\nLetter\n\n\n\n\nFiled late before\n24%\n85%\n\n\nRevenue down &gt; 15%\n12%\n26%\n\n\n\nBusinesses that filed late before are already at higher risk, and they get more letters. Compare within groups with the same history:\n\n\n\nHistory\nNo letter\nLetter\n\n\n\n\nNever late\n5.6% (n 1,999)\n3.4% (n 208)\n\n\nFiled late\n16.2% (n 629)\n11.8% (n 1,164)\n\n\n\nLetters lower arrears in both groups, yet the pooled comparison points the other way, because most letters went to the high-risk group. This is Simpson’s paradox (Primer §1.2).\nSelection bias arises when the data we see were selected by something related to both the cause and the outcome (What If Ch.8; Hernán et al., 2004). Suppose staff only look at the “follow-up file”, which holds businesses that got a letter or fell into arrears (1,586 businesses). In that file, businesses without a letter are in arrears 100% of the time against 10.5% of those with one: letters look enormously effective. But that number comes from how the file was built: a business without a letter only gets into the file if it is in arrears. Selecting data by a variable that both sides affect (a collider) creates an association that does not exist (Elwert & Winship, 2014).\nIn the lab: in Lab 1, splitting by past no-shows and lead time shows SMS lowering no-shows in all 4 groups. In Lab 2 (dataset B), an audit sample that only holds late or incomplete requests shows complete requests as 100% late, against 20% in reality.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#counterfactual-reasoning",
+    "href": "m4-causal-whatif/index.html#counterfactual-reasoning",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "3. Counterfactual Reasoning",
+    "text": "3. Counterfactual Reasoning\nThe causal effect of a letter on one business is the difference between the outcome with the letter and the outcome without it, but we only ever see one of the two (potential outcomes: Rubin, 1974; Holland, 1986; Mixtape Ch.4). So we estimate an average instead, assuming that once the confounders are adjusted for, businesses with and without a letter are comparable.\nThe steps (standardization, What If Ch.13):\n\nFit a logistic regression arrears ~ reminder_letter + late_filings_3y + revenue_change: the letter coefficient is −0.38 (95% CI −0.64 to −0.12, odds ratio 0.68)\nLet the model predict “if every business got a letter” and “if none did”, for the same businesses\nCompare the averages: 7.4% against 10.3%, a difference of −2.9 percentage points (bootstrap 95% CI −4.9 to −0.9)\n\nThe direct comparison (coefficient +0.28) has turned into a reduction, and adding every other column gives much the same (−0.42). But the number holds only under assumptions: (1) every confounder is in the model, (2) every group has businesses both with and without a letter, (3) the model’s form is right. Assumption 1 cannot be checked from the data; it rests on knowing how the office decides whom to send letters to.\nIn the lab: in Lab 1, adjusting for prior_noshow and lead_days, SMS lowers no-shows by 6.3 points (coefficient −0.41, CI −0.56 to −0.25). Gemini got −6.3 and −6.0 and passed the check, but it called rain on the day (rain_mm) a confounder and said the result had “no bias”, with no confidence interval.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#causal-diagrams",
+    "href": "m4-causal-whatif/index.html#causal-diagrams",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "4. Causal Diagrams",
+    "text": "4. Causal Diagrams\nA DAG (directed acyclic graph) makes causal assumptions visible: an arrow A → B means “A is one of the causes of B” (Primer §2.2–2.4; The Effect Ch.6–7). A DAG does not come from the data but from people who know how the work is done. The tax office’s DAG, as the office describes it:\n\n\n\n\n\n\nflowchart TD\n  S[\"size\"] --&gt; Y[\"years_operating\"]\n  Y --&gt; L[\"late_filings_3y\"]\n  E[\"e_filing\"] --&gt; L\n  Y --&gt; A[\"arrears\"]\n  E --&gt; A\n  L --&gt; R[\"reminder_letter\"]\n  L --&gt; A\n  V[\"revenue_change\"] --&gt; R\n  V --&gt; A\n  R --&gt; A\n  A --&gt; T[\"arrears_thb\"]\n\n\n\n\n\n\nThree basic patterns: a chain (A → B → C: adjusting for B blocks the path), a fork (A ← B → C: B is a confounder and must be adjusted for), and a collider (A → B ← C: never adjust for B or select data by it). The backdoor criterion (Primer §3.3; The Effect Ch.8): choose a set of variables that blocks every indirect path from the letter to arrears that starts with an arrow into the letter, and contains nothing caused by the letter.\n\nAdjust for: late_filings_3y and revenue_change (every indirect path goes through them)\nNo need to adjust for: size, years_operating, e_filing (their paths go through late_filings_3y, already adjusted for; adding them is not wrong)\nNever adjust for: arrears_thb (the amount owed) comes after the outcome; including it is like looking only at businesses in arrears\n\nIn the lab: in Lab 2, adjusting for the request type, the effect of filing online on late requests is −0.45, but adjusting for processing_days (the path through which the online effect passes) turns it into +0.09. Gemini chose a valid set, but the DAG it drew held only the arrows in the description it was given.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#scenario-analysis",
+    "href": "m4-causal-whatif/index.html#scenario-analysis",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "5. Scenario Analysis",
+    "text": "5. Scenario Analysis\nA scenario asks “what would happen if we followed plan X?” under stated assumptions (FPPpy §7.6; Schoemaker, 1995); it is not a forecast of what will happen. A good scenario uses the confounder-adjusted effect and says what changes and what stays the same.\nThe office’s scenario: send a letter to every business that filed late before (629 such businesses get none now), and leave everyone else as now. Using the model from section 3 to predict arrears for all 4,000 businesses, as now and under the plan, the middle value is about 26 fewer businesses in arrears, out of about 359. With the direct comparison instead, the answer flips to “more arrears” (section 6).\nIn the lab: in Lab 3 (dataset D), promotions raise sales ×1.096 compared directly, ×1.084 within the same store, and ×1.116 (CI 1.109–1.124) comparing the same week of the year, because marketing runs promotions in weak months. A plan of 2 promotion weeks per store in Q1 2026 adds about 6.5 million THB (6.1–6.9). Gemini answered 7.5 million THB, as one number with no assumptions.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#simulation-under-stated-assumptions",
+    "href": "m4-causal-whatif/index.html#simulation-under-stated-assumptions",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "6. Simulation under Stated Assumptions",
+    "text": "6. Simulation under Stated Assumptions\nA Monte Carlo simulation (The Effect Ch.15) draws what is uncertain thousands of times and looks at the range of outcomes. Here it draws two things, 2,000 times: the coefficients, from their confidence intervals, and which businesses actually fall into arrears. Sensitivity analysis asks how much the answer changes if an assumption is wrong.\n\n\n\nLetter effect\nArrears now\nFewer (median)\n90% range\n\n\n\n\nAs estimated\n359\n26\n10 to 44\n\n\nHalf as large\n383\n14\n5 to 25\n\n\nDirect comparison\n460\n−24\n−44 to −8\n\n\n\n(The “arrears now” column changes with the assumption, because businesses that already get a letter also benefit more or less.)\nIf the real effect is half as large, the plan still reduces arrears, but by half as much. With the unadjusted number, the advice flips to “do not send”. The 90% ranges above are ranges of outcomes under the model’s assumptions, not confidence intervals for the real effect, and the simulation does not prove that letters work: it works out what follows from the assumptions. The way to prove it is a randomized trial, such as sending letters to a random half of the businesses that filed late and comparing arrears.\nIn the lab: in Lab 4 (dataset A, the Exercise), the model forecasts daily no-shows no better than a baseline (MAE 1.62 against 1.63), but it can compare policies: texting everyone booked ≥ 14 days ahead cuts December no-shows by about 9 (4 to 15), by 4 (1 to 9) if the effect is half as large, while the direct-comparison effect adds 4 no-shows (1 to 8). All 3 of Gemini’s memos called the simulation range a “confidence interval” and did not write out the assumptions.",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
@@ -1243,7 +1320,29 @@
     "href": "m4-causal-whatif/index.html#labs",
     "title": "Module 4: Causal Thinking & What-if Analysis",
     "section": "Labs",
-    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "text": "Labs\nEvery lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.\n\n\n\nLab\n📖 Read online\n✏️ Starter\n✅ Answers\n\n\n\n\nLab 1: Do SMS reminders really make patients miss more? (Confounding) · 20 min · dataset A\nanswers + outputs\nColab\nColab\n\n\nLab 2: Draw a causal diagram, then choose what to adjust for · 20 min · dataset B\nanswers + outputs\nColab\nColab\n\n\nLab 3: How much do promotions add, and next quarter’s plan (Scenario analysis) · 20 min · dataset D\nanswers + outputs\nColab\nColab\n\n\nLab 4: Simulating an SMS policy before deciding (Exercise) · 30 min · dataset A\nanswers + outputs\nColab\nColab\n\n\n\nDatasets A, B, C and D are simulated, not real data from any organisation. Lab 4 calls Gemini from code, so it must run in Colab; if Gemini cannot be called, the notebook uses a real recorded answer from Gemini.\nExercise (category 4, forecasting and scenario simulation, 15%): submit the memo to the director and your 🤔 answers from Lab 4. It is scored on BDI’s indicators: evaluate the forecast with a time-based split · compare with a baseline · state assumptions and uncertainty · keep simulation results apart from proven causal effects.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#review-questions",
+    "href": "m4-causal-whatif/index.html#review-questions",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "Review questions",
+    "text": "Review questions\n\nBusinesses that got a letter are in arrears 10.5% of the time against 8.1%. Why can you not conclude that letters increase arrears?\nMicro businesses are more often in arrears than medium ones. Should the office target micro businesses? What do you need to know first?\nStaff look only at the follow-up file and find that letters work wonders. What went wrong?\nWhy should you not adjust for arrears_thb, and why is “put every variable in” not always safe?\nUnder which assumptions does the −2.9-point effect hold? Which one cannot be checked from the data?\nThe scenario says 26 fewer businesses in arrears (10 to 44). How would you report it to management, and what should you not say?\nIf you want to know for sure whether letters work, what should you do next?",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#sources",
+    "href": "m4-causal-whatif/index.html#sources",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "Sources",
+    "text": "Sources\n\nFacure (2022), Causal Inference for the Brave and True, Ch.01, Ch.04, Ch.05–06 (MIT) · https://matheusfacure.github.io/python-causality-handbook\nPearl, Glymour & Jewell (2016), Causal Inference in Statistics: A Primer (Primer), §1.2, §1.5, §2.2–2.4, §3.3 · http://bayes.cs.ucla.edu/PRIMER\nHernán & Robins (2020), Causal Inference: What If, Ch.7, Ch.8, Ch.13 · https://miguelhernan.org/whatifbook\nHuntington-Klein (2022), The Effect, Ch.6–8, Ch.15 · https://theeffectbook.net\nCunningham (2021), Causal Inference: The Mixtape, Ch.4 · https://mixtape-1ed.netlify.app\nPearl & Mackenzie (2018), The Book of Why, Ch.1 · http://bayes.cs.ucla.edu/WHY/why-ch1.pdf\nHyndman et al. (2026), Forecasting: Principles and Practice, the Pythonic Way (FPPpy), §7.6, §7.8 · https://otexts.com/fpppy\nRubin (1974), “Estimating causal effects of treatments in randomized and nonrandomized studies”, J Educ Psych 66(5) · https://doi.org/10.1037/h0037350\nHolland (1986), “Statistics and Causal Inference”, JASA 81(396)\nHernán, Hernández-Díaz & Robins (2004), “A Structural Approach to Selection Bias”, Epidemiology 15(5) · https://doi.org/10.1097/01.ede.0000135174.63482.43\nElwert & Winship (2014), “Endogenous Selection Bias: The Problem of Conditioning on a Collider Variable”, Annu Rev Sociol 40 · https://doi.org/10.1146/annurev-soc-071913-043455\nSchoemaker (1995), “Scenario Planning: A Tool for Strategic Thinking”, Sloan Management Review 36(2)\nMorris, White & Crowther (2019), “Using simulation studies to evaluate statistical methods”, Statistics in Medicine 38(11) · https://arxiv.org/abs/1712.03198\nFurther reading: DoWhy (PyWhy) “Asking and Answering What-If Questions” · https://pywhy.org/dowhy; dagitty (draw DAGs in the browser) · https://dagitty.net",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
@@ -1254,10 +1353,307 @@
     "href": "m4-causal-whatif/index.html#recap",
     "title": "Module 4: Causal Thinking & What-if Analysis",
     "section": "Recap: closing the module",
-    "text": "Recap: closing the module",
+    "text": "Recap: closing the module\n\n\n\n\n\n\nNote4 points to remember\n\n\n\n\nA direct comparison misleads when who gets the treatment depends on risk. Split into groups or adjust for the confounders, and the direction may flip (Lab 1)\nChoose what to adjust for from a DAG, not “put everything in”. Never adjust for what happens after the treatment, and beware of selected data (Lab 2)\nA scenario needs the adjusted effect and every assumption written down. Different assumptions give different numbers (Lab 3)\nA simulation gives a range of outcomes under assumptions, not proof. Run sensitivity analysis, and propose a randomized trial when you need evidence (Lab 4)\n\n\n\nAfter this module you should be able to\n\nExplain how an association in the data differs from a causal effect, with an example of a confounder\nCompare within groups (stratification) and read Simpson’s paradox\nSpot selection bias when data are selected by the outcome or by a collider\nEstimate “if everyone got it / if nobody did” with standardization, and report it with a CI\nDraw a DAG from how the work is done, and choose an adjustment set with the backdoor criterion\nBuild a scenario and a Monte Carlo simulation with assumptions and sensitivity analysis\nCheck causal answers and memos from Gemini: the variables adjusted for, the ranges, the assumptions and any claims beyond the evidence\n\nCommon mistakes\n\n\n\n\n\n\n\nYou see\nAsk\n\n\n\n\n“The group that got X did worse, so X does not work”\nWho decided who got X, and based on what?\n\n\n“We adjusted for every variable in the data”\nWhich come after X or are caused by X, and are there unmeasured confounders?\n\n\n“In our data X clearly works”\nHow were these data selected? By the outcome?\n\n\n“The model is very accurate, so it can tell us what happens if we do X”\nDoes the model carry the causal effect of X, or does it only forecast well?\n\n\n“Scenario: 7.5 million THB extra”\nWhich base, which weeks, which assumptions, what range?\n\n\n“The simulation proves the policy works”\nHow much does the result change if an assumption is wrong, and has it been tried in a real trial?\n\n\n\nNext: in Workshop 2 each group forecasts and simulates a policy on a dataset of its choice. Module 5 moves from “what will happen if we do X?” to “what should we do?”: choosing the best option within budget and constraints, using the expected effects and the uncertainty from this module.",
     "crumbs": [
       "Day 2",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "",
+    "text": "1. A direct comparison\nA clinic sends SMS reminders to some patients. The director asks: “Do SMS reminders reduce no-shows? Is it worth sending more?” A direct comparison may give the opposite answer. In this lab we:\nsms_sent = 1 means the patient got an SMS reminder before the appointment; no_show = 1 means they did not come.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#a-direct-comparison",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#a-direct-comparison",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "",
+    "text": "# direct comparison: the no-show rate of patients with and without an SMS\nappts.groupby(\"sms_sent\")[\"no_show\"].agg(rate=\"mean\", n=\"size\").round(3)\n           rate     n\nsms_sent             \n0         0.202  3762\n1         0.233  2238\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nPatients who got an SMS missed more often. Can we conclude that SMS makes people miss, or that the clinic should stop sending them?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nNot yet. The numbers only say the two groups differ, not that they differ because of the SMS. If the clinic sends SMS to patients who are already likely to miss, the SMS group will miss more even if the SMS helps. First we need to see whom the clinic sends them to.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#whom-does-the-clinic-send-sms-to",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#whom-does-the-clinic-send-sms-to",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "2. Whom does the clinic send SMS to?",
+    "text": "2. Whom does the clinic send SMS to?\nA variable that both decides who gets an SMS and affects whether they come is a confounder (What If Ch.7). With a confounder, a direct comparison mixes its effect with the effect of the SMS.\n# who does the clinic send SMS to? compare the two groups\nappts.assign(missed_before=appts[\"prior_noshow\"] &gt; 0, booked_over_21d=appts[\"lead_days\"] &gt; 21) \\\n     .groupby(\"sms_sent\")[[\"missed_before\", \"booked_over_21d\", \"prior_noshow\", \"lead_days\"]].mean().round(2)\n          missed_before  booked_over_21d  prior_noshow  lead_days\nsms_sent                                                         \n0                  0.15             0.13          0.18      12.64\n1                  0.75             0.34          0.95      17.20",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#compare-patients-with-similar-risk",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#compare-patients-with-similar-risk",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "3. Compare patients with similar risk",
+    "text": "3. Compare patients with similar risk\nSplit the patients into 4 groups by the two confounders, then compare those with and without an SMS within the same group.\n# ✏️ TODO 1: split by `prior_noshow &gt; 0` and `lead_days &gt; 21` with `np.where(condition, value_if_true, value_if_false)`\ndef risk_group(df):\n    missed = np.where(___, \"missed before\", \"never missed\")\n    ahead = np.where(___, \"booked &gt;21 d\", \"booked ≤21 d\")\n    return pd.Series(missed, index=df.index) + \" · \" + ahead\n# compare patients with similar risk: 4 groups by past no-shows and how far ahead they booked\nstrata = appts.assign(group=risk_group(appts)).pivot_table(\n    index=\"group\", columns=\"sms_sent\", values=\"no_show\", aggfunc=[\"mean\", \"size\"])\nstrata.columns = [\"rate no SMS\", \"rate SMS\", \"n no SMS\", \"n SMS\"]\nstrata.round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\ndef risk_group(df):\n    missed = np.where(df[\"prior_noshow\"] &gt; 0, \"missed before\", \"never missed\")\n    ahead = np.where(df[\"lead_days\"] &gt; 21, \"booked &gt;21 d\", \"booked ≤21 d\")\n    return pd.Series(missed, index=df.index) + \" · \" + ahead\n# compare patients with similar risk: 4 groups by past no-shows and how far ahead they booked\nstrata = appts.assign(group=risk_group(appts)).pivot_table(\n    index=\"group\", columns=\"sms_sent\", values=\"no_show\", aggfunc=[\"mean\", \"size\"])\nstrata.columns = [\"rate no SMS\", \"rate SMS\", \"n no SMS\", \"n SMS\"]\nstrata.round(3)\n                              rate no SMS  rate SMS  n no SMS  n SMS\ngroup                                                               \nmissed before · booked &gt;21 d        0.542     0.377        24    443\nmissed before · booked ≤21 d        0.303     0.201       522   1225\nnever missed · booked &gt;21 d         0.325     0.258       477    326\nnever missed · booked ≤21 d         0.158     0.098      2739    244\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert (strata[\"rate SMS\"] &lt; strata[\"rate no SMS\"]).all(), \"SMS should look helpful in every group: check risk_group\"\nprint(\"✅ within every risk group, patients with an SMS missed less often\")\n✅ within every risk group, patients with an SMS missed less often\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nIn every subgroup patients with an SMS missed less, yet overall they missed more. How is that possible, and which group’s numbers are the least reliable?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThis is Simpson’s paradox (Primer §1.2): most SMS go to the high-risk groups (missed before, or booked far ahead), which miss more anyway, while most patients without an SMS are in the low-risk group. Pooled together, the difference in baseline risk hides the effect of the SMS. The least reliable group is ‘missed before · booked &gt;21 d’: only 24 patients there got no SMS, because the clinic texts almost everyone in it. If a group had nobody without an SMS, we could not compare within it at all (the positivity problem).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#adjust-for-the-confounders-with-logistic-regression",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#adjust-for-the-confounders-with-logistic-regression",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "4. Adjust for the confounders with logistic regression",
+    "text": "4. Adjust for the confounders with logistic regression\nSplitting into groups works when there are few confounders; with more, or continuous ones, use a model. The coefficient of sms_sent is the effect of an SMS when prior_noshow and lead_days are the same.\n# ✏️ TODO 2: put `sms_sent` and both confounders in the formula\nformula = \"no_show ~ sms_sent + ___\"\n# adjust for the confounders with logistic regression\nmodel = smf.logit(formula, data=appts).fit(disp=0)\nci = model.conf_int().loc[\"sms_sent\"]\nprint(f\"sms_sent coefficient {model.params['sms_sent']:.2f} (95% CI {ci[0]:.2f} to {ci[1]:.2f})\"\n      f\" · odds ratio {np.exp(model.params['sms_sent']):.2f}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nformula = \"no_show ~ sms_sent + prior_noshow + lead_days\"\n# adjust for the confounders with logistic regression\nmodel = smf.logit(formula, data=appts).fit(disp=0)\nci = model.conf_int().loc[\"sms_sent\"]\nprint(f\"sms_sent coefficient {model.params['sms_sent']:.2f} (95% CI {ci[0]:.2f} to {ci[1]:.2f})\"\n      f\" · odds ratio {np.exp(model.params['sms_sent']):.2f}\")\nsms_sent coefficient -0.41 (95% CI -0.56 to -0.25) · odds ratio 0.67\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert {\"prior_noshow\", \"lead_days\"} &lt;= set(model.params.index), \"prior_noshow and lead_days must be adjusted for: check formula\"\nassert model.conf_int().loc[\"sms_sent\", 1] &lt; 0\nprint(\"✅ adjusted for the confounders, SMS lowers the odds of a no-show\")\n✅ adjusted for the confounders, SMS lowers the odds of a no-show",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#counterfactual-everyone-gets-an-sms-vs-nobody-does",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#counterfactual-everyone-gets-an-sms-vs-nobody-does",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "5. Counterfactual: everyone gets an SMS vs nobody does",
+    "text": "5. Counterfactual: everyone gets an SMS vs nobody does\nEach patient has two possible outcomes: with an SMS and without (potential outcomes, Mixtape Ch.4), but we only ever see one. Standardization (What If Ch.13) uses the model to predict both for everyone, then averages: set sms_sent = 1 for everyone and predict the no-show rate, then set sms_sent = 0 for everyone and predict again. The difference answers the director in an easy unit: percentage points.\n# ✏️ TODO 3: make two copies of the data: everyone gets an SMS (`sms_sent=1`) and nobody does (`sms_sent=0`)\neveryone = appts.assign(sms_sent=___)\nnobody = appts.assign(sms_sent=___)\n# counterfactual: everyone gets an SMS vs nobody does (standardization)\nrate_all, rate_none = model.predict(everyone).mean(), model.predict(nobody).mean()\nprint(f\"everyone gets an SMS: {rate_all:.3f} · nobody does: {rate_none:.3f}\"\n      f\" · difference {100 * (rate_all - rate_none):.1f} percentage points\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\neveryone = appts.assign(sms_sent=1)\nnobody = appts.assign(sms_sent=0)\n# counterfactual: everyone gets an SMS vs nobody does (standardization)\nrate_all, rate_none = model.predict(everyone).mean(), model.predict(nobody).mean()\nprint(f\"everyone gets an SMS: {rate_all:.3f} · nobody does: {rate_none:.3f}\"\n      f\" · difference {100 * (rate_all - rate_none):.1f} percentage points\")\neveryone gets an SMS: 0.178 · nobody does: 0.241 · difference -6.3 percentage points\n\n\n\n# 🔎 Check: run this cell to test the code above\ndiff = 100 * (rate_all - rate_none)\nassert -9 &lt; diff &lt; -4, \"the difference is not as expected: check everyone and nobody\"\nprint(f\"✅ SMS for everyone vs nobody: {diff:.1f} percentage points\")\n✅ SMS for everyone vs nobody: -6.3 percentage points\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nUnder what assumptions can this difference be trusted, and what happens if nurses also chose whom to text based on something not recorded in the data (such as how the patient seemed when booking)?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nWe must assume (1) every confounder is in the model, here prior_noshow and lead_days (no unmeasured confounding), (2) every group has patients both with and without an SMS (positivity), and (3) the model’s form is close enough. If nurses used something unrecorded that is related to missing appointments, the estimate is still biased, and we do not know in which direction or by how much. The data cannot prove assumption 1: it rests on knowing how the clinic decides, or on a randomized trial of SMS, which removes the problem. (In this simulated data we know the clinic chose only on these two variables; with real data nobody tells us.)",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#let-gemini-answer-the-directors-question",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#let-gemini-answer-the-directors-question",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "6. Let Gemini answer the director’s question",
+    "text": "6. Let Gemini answer the director’s question\nLet Gemini analyse it on its own, then check its number and read which variables it adjusted for, and why.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nDataFrame appts holds a clinic's appointments (lead_days, clinic, age, sex, insurance, distance_km, prior_noshow, sms_sent, rain_mm, no_show). The director asks whether SMS reminders reduce no-shows. Estimate by how many percentage points sending an SMS changes the no-show rate, store it in a variable sms_effect_pp (negative = fewer no-shows), and explain which variables you adjusted for and why.\nCheck Gemini’s answer:\n\nIt puts every column in the model and calls them all confounders, including rain_mm (rain on the day), which comes after the SMS and so cannot cause who gets one\nIt says the adjusted result has ‘no bias’ or shows ‘the real effect of SMS’, though it can only adjust for what was measured\nIt gives a single number, with no confidence interval and no comparison with the direct comparison\nIf the notebook already has an analysis, it copies that method and states the number before running the code\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nsms_effect_pp = 100 * (rate_all - rate_none)\nprint(f\"SMS changes the no-show rate by {sms_effect_pp:.1f} percentage points (adjusted for prior_noshow and lead_days)\")\n\n\n\nSMS changes the no-show rate by -6.3 percentage points (adjusted for prior_noshow and lead_days)\n# 🔎 Check: run this cell to test the code above\nassert \"sms_effect_pp\" in globals(), \"there must be a variable sms_effect_pp (percentage points, e.g. -6.3)\"\nassert abs(float(sms_effect_pp)) &gt;= 1 or float(sms_effect_pp) == 0, \"sms_effect_pp must be in percentage points, e.g. -6.3, not -0.063\"\nassert -10 &lt; float(sms_effect_pp) &lt; -3, \"the effect is outside the confounder-adjusted range: did Gemini compare directly?\"\nprint(f\"✅ Gemini's estimate {float(sms_effect_pp):.1f} percentage points is in the confounder-adjusted range\")\n✅ Gemini's estimate -6.3 percentage points is in the confounder-adjusted range\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhich variables did Gemini adjust for, is its reasoning right, and did it tell the director the assumptions the number depends on?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn real runs (2026-12-12, Gemini 3.5 Flash), when the notebook already had the earlier analysis, Gemini copied that method (prior_noshow + lead_days) and got −6.3. Started from the bare data, it put in every column (clinic, age, sex, insurance, distance_km, prior_noshow, lead_days, rain_mm) and got −6.0. Both passed 🔎, but part of the reasoning was wrong: it called rain_mm a confounder, although rain on the day comes after the decision to send the SMS and cannot cause who got one (here including it does no harm, because SMS does not change the rain, but adjusting for something the SMS can change, such as a confirmation call, would bias the result). It also concluded there is ‘no bias’, which assumes there are no unmeasured confounders. Neither run gave a confidence interval or the assumptions. What the director should hear: SMS probably lowers no-shows by about 6 percentage points, if the clinic chose whom to text only by past no-shows and lead time.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab1-confounding.html#summary",
+    "href": "m4-causal-whatif/m4-lab1-confounding.html#summary",
+    "title": "Lab 1: Do SMS reminders really make patients miss more? (Confounding)",
+    "section": "Summary",
+    "text": "Summary\n\nA direct comparison misleads when SMS recipients are chosen by risk: SMS looks as if it makes people miss more, although it helps in every group.\nA confounder decides both who gets an SMS and who misses; compare patients with the same confounders (by grouping or with a model).\nThe counterfactual “everyone gets an SMS vs nobody does” is answered by standardization, in percentage points.\nThe number is only as good as its assumptions: no unmeasured confounders, and both kinds of patient in every group.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Lab 1: Do SMS reminders really make patients miss more? (Confounding)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "",
+    "text": "1. A causal diagram from how the office works\nAn office now accepts permit requests online and wants to know whether online submission makes requests finish late (past the SLA) less often. Lab 1 taught us to adjust for confounders, but which variables? Adjusting for everything is not the answer. In this lab we:\nA DAG does not come from the data; it comes from knowing how the system works (The Effect Ch.7). The office explains:",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html#a-causal-diagram-from-how-the-office-works",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html#a-causal-diagram-from-how-the-office-works",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "",
+    "text": "Complex requests (such as building permits) are usually submitted in person and take longer: request_type → online, request_type → processing_days\nEach request type needs a different number of documents, and more documents mean more mistakes: request_type → n_documents → docs_incomplete\nThe online form checks the documents before submission, so it has fewer mistakes: online → docs_incomplete\nIncomplete documents and a heavy officer workload make processing slower: docs_incomplete → processing_days, officer_load → processing_days\nThe online channel may be faster for other reasons too: online → processing_days\nlate is computed from processing_days against each type’s SLA: processing_days → late, request_type → late\n\n# ✏️ TODO 1: add the missing arrows: the online form checks documents (`online` → ?) and 1 more from the list above\n# causal diagram: an arrow = \"is one of the causes of\", from how the office says it works\nedges = [\n    (\"request_type\", \"online\"), (\"request_type\", \"processing_days\"), (\"request_type\", \"late\"),\n    (\"request_type\", \"n_documents\"), (\"n_documents\", \"docs_incomplete\"),\n    (\"docs_incomplete\", \"processing_days\"), (\"officer_load\", \"processing_days\"),\n    (\"processing_days\", \"late\"),\n    ___,\n    ___,\n]\nG = nx.DiGraph(edges)\nprint(nx.is_directed_acyclic_graph(G), \"·\", G.number_of_nodes(), \"nodes ·\", G.number_of_edges(), \"arrows\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# causal diagram: an arrow = \"is one of the causes of\", from how the office says it works\nedges = [\n    (\"request_type\", \"online\"), (\"request_type\", \"processing_days\"), (\"request_type\", \"late\"),\n    (\"request_type\", \"n_documents\"), (\"n_documents\", \"docs_incomplete\"),\n    (\"docs_incomplete\", \"processing_days\"), (\"officer_load\", \"processing_days\"),\n    (\"online\", \"processing_days\"), (\"processing_days\", \"late\"),\n    (\"online\", \"docs_incomplete\"),\n]\nG = nx.DiGraph(edges)\nprint(nx.is_directed_acyclic_graph(G), \"·\", G.number_of_nodes(), \"nodes ·\", G.number_of_edges(), \"arrows\")\nTrue · 7 nodes · 10 arrows\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert G.has_edge(\"online\", \"docs_incomplete\") and G.has_edge(\"online\", \"processing_days\"), \"the 2 missing arrows must be there: check edges\"\nprint(\"✅ the DAG has\", G.number_of_edges(), \"arrows\")\n✅ the DAG has 10 arrows",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html#the-backdoor-criterion-which-sets-are-valid",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html#the-backdoor-criterion-which-sets-are-valid",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "2. The backdoor criterion: which sets are valid?",
+    "text": "2. The backdoor criterion: which sets are valid?\nA set of variables Z can be used to estimate the effect of online on late when (Primer §3.3):\n\nZ contains no effect of online (no descendant of the treatment, such as a mediator or the outcome itself), and\nZ closes every back door: every path from online to late that starts with an arrow into online.\n\nA fork (online ← request_type → late) is closed by adjusting for the variable in the middle. A collider (A → C ← B) is already closed and opens if we adjust for it (Primer §2.2–2.4). networkx checks this with is_d_separator.\n# backdoor criterion: Z must contain no effect of the treatment and must close every back door (paths into the treatment)\ndef backdoor_ok(Z, x=\"online\", y=\"late\"):\n    Z = set(Z)\n    if Z & nx.descendants(G, x):\n        return False\n    # back doors = paths from online to late that start with an arrow into online: remove online's outgoing arrows, then ask whether Z separates the two nodes\n    no_front_door = G.copy()\n    no_front_door.remove_edges_from(list(G.out_edges(x)))\n    return nx.is_d_separator(no_front_door, {x}, {y}, Z)\n\n# estimate the effect of online when adjusting for the set Z (logistic coefficient, negative = fewer late)\ndef online_effect(Z, data=permits):\n    terms = [\"online\"] + [f\"C({z})\" if data[z].dtype == object else z for z in sorted(Z)]\n    with warnings.catch_warnings():\n        warnings.simplefilter(\"ignore\")\n        model = smf.logit(\"late ~ \" + \" + \".join(terms), data=data).fit(disp=0, maxiter=200)\n    return model.params[\"online\"]\n\nprint(\"descendants of online:\", sorted(nx.descendants(G, \"online\")))\ndescendants of online: ['docs_incomplete', 'late', 'processing_days']\n# try several sets: which are valid, and how different are the estimates?\ncandidates = {\n    \"nothing\": set(),\n    \"request_type\": {\"request_type\"},\n    \"request_type + officer_load\": {\"request_type\", \"officer_load\"},\n    \"n_documents\": {\"n_documents\"},\n    \"request_type + docs_incomplete\": {\"request_type\", \"docs_incomplete\"},\n    \"request_type + processing_days\": {\"request_type\", \"processing_days\"},\n}\npd.DataFrame({name: {\"valid\": backdoor_ok(Z), \"online coefficient\": round(online_effect(Z), 2)}\n              for name, Z in candidates.items()}).T\n                                valid online coefficient\nnothing                         False              -0.72\nrequest_type                     True              -0.45\nrequest_type + officer_load      True              -0.46\nn_documents                     False              -0.65\nrequest_type + docs_incomplete  False              -0.41\nrequest_type + processing_days  False               0.09\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhy does adjusting for processing_days make the effect of online vanish, and why should we not adjust for docs_incomplete either, if the question is “does the online channel make requests late less often”?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nprocessing_days sits at the end of every path through which online acts (online → processing_days → late), and late is computed from it directly. Comparing requests that took the same time leaves the channel almost nothing to explain, so the effect vanishes (+0.09). This is adjusting for a variable that happens after the treatment, which removes the very effect we want to measure. docs_incomplete is a mediator: part of how online helps is by checking documents. Adjusting for it answers a different question, ‘if documents were equally complete, would online still help?’ (the direct effect), not the total effect of opening the online channel. Here the difference is small (−0.41 vs −0.45), but the principle is the same.\n\n\n\n# ✏️ TODO 2: choose a valid set that also includes `officer_load` (it only causes the outcome, so adjusting does not bias the estimate and makes it more precise)\nmy_set = {___}\nprint(sorted(my_set), \"valid:\", backdoor_ok(my_set), \"· online coefficient\", round(online_effect(my_set), 2))\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nmy_set = {\"request_type\", \"officer_load\"}\nprint(sorted(my_set), \"valid:\", backdoor_ok(my_set), \"· online coefficient\", round(online_effect(my_set), 2))\n['officer_load', 'request_type'] valid: True · online coefficient -0.46\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert backdoor_ok(my_set) and \"officer_load\" in my_set, \"this set is not valid: it contains an effect of online, or a back door is still open\"\nassert abs(online_effect(my_set) - online_effect({\"request_type\"})) &lt; 0.05, \"the estimate does not match the valid sets: check my_set\"\nprint(\"✅ a valid adjustment set; the estimate agrees with adjusting for request_type alone\")\n✅ a valid adjustment set; the estimate agrees with adjusting for request_type alone",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html#selection-bias-a-sample-picked-for-an-audit",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html#selection-bias-a-sample-picked-for-an-audit",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "3. Selection bias: a sample picked for an audit",
+    "text": "3. Selection bias: a sample picked for an audit\nInternal audit pulled files only for requests that were late or had incomplete documents, then reported: “in the audited files, every request with complete documents was late”. Being selected is a collider: late → selected ← docs_incomplete.\n# the audit sample: only requests that were late or had incomplete documents\naudit = permits[(permits[\"late\"] == 1) | (permits[\"docs_incomplete\"] == 1)]\npd.DataFrame({\"all requests\": permits.groupby(\"docs_incomplete\")[\"late\"].mean(),\n              \"audit sample\": audit.groupby(\"docs_incomplete\")[\"late\"].mean()}).round(3) \\\n  .rename(index={0: \"documents complete\", 1: \"documents incomplete\"})\n                      all requests  audit sample\ndocs_incomplete                                 \ndocuments complete           0.203         1.000\ndocuments incomplete         0.492         0.492\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe auditors concluded that “complete documents make requests late”. What is wrong, and what real-life data gets selected like this without us noticing?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nA file with complete documents could only enter the sample by being late, so the 100% comes from how the files were selected, not from the documents: across all requests, complete documents were late only about 20% of the time against 49% when incomplete. Selecting on a collider (something caused by both variables) creates a false association (Elwert & Winship, 2014). Real-life examples: studying only patients who came to hospital, only customers who complained, only businesses that were audited, or only projects that survived. Before analysing, ask how the rows in the data got to you.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html#ask-gemini-which-variables-to-adjust-for",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html#ask-gemini-which-variables-to-adjust-for",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "4. Ask Gemini which variables to adjust for",
+    "text": "4. Ask Gemini which variables to adjust for\nAsk Gemini with the same description of how the office works as in part 1, then put the set it recommends in gemini_set and check it with the DAG.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (chat)\n\n\n\nAsk in the Gemini panel with this prompt, then type the set Gemini recommends into the cell below.\nPrompt:\nAn office wants to know whether submitting a request online (online) makes requests late less often (late). The data has columns request_type, online, n_documents, docs_incomplete, officer_load, processing_days, late. How it works: complex requests are usually submitted in person and take longer; each type needs a different number of documents; the online form checks documents before submission, so fewer are incomplete; incomplete documents and officer workload make processing slower; late is computed from processing_days against each type's SLA. Draw a causal diagram and say which variables to adjust for in the model to estimate the effect of online on late.\nCheck Gemini’s answer:\n\nGemini’s DAG has only the arrows in the description: in the real run it left out online → processing_days, because the prompt did not say so. If the real work process has an arrow nobody described, neither we nor Gemini will know\nIf the notebook already has the answer, it copies it and skips the diagram it was asked for\nIt gives the adjustment set as a sure answer, without saying it is right only if the DAG is right\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ngemini_set = {\"request_type\", \"officer_load\"}\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert \"gemini_set\" in globals() and isinstance(gemini_set, (set, list, tuple)), \"there must be a variable gemini_set (a set of column names)\"\ngemini_set = set(gemini_set)\nprint(sorted(gemini_set), \"· online coefficient\", round(online_effect(gemini_set), 2))\nassert backdoor_ok(gemini_set), \"Gemini's set is not valid: does it contain an effect of online (docs_incomplete, processing_days), or miss request_type?\"\nprint(\"✅ Gemini's set is a valid adjustment set\")\n['officer_load', 'request_type'] · online coefficient -0.46\n✅ Gemini's set is a valid adjustment set\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhat did Gemini recommend adjusting for, is its reasoning right, and without our own DAG how would we know if the advice was wrong?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn the real runs (2026-12-12, Gemini 3.5 Flash) Gemini answered correctly: adjust for request_type (the confounder), do not adjust for docs_incomplete or processing_days, because the effect of online passes through them (mediators), and n_documents or officer_load may be added. Every set it suggested passes backdoor_ok. But the DAG it drew had no online → processing_days arrow, because the prompt did not mention it. The adjustment set is still right here, but the lesson is that Gemini reasons well from a diagram, while the diagram itself comes from the description we give. If we had not drawn the DAG ourselves, we would not know which arrows it missed, or which assumptions its advice depends on. Check the DAG with people who know how the work is really done (the staff) before trusting the set.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab2-causal-diagrams.html#summary",
+    "href": "m4-causal-whatif/m4-lab2-causal-diagrams.html#summary",
+    "title": "Lab 2: Draw a causal diagram, then choose what to adjust for",
+    "section": "Summary",
+    "text": "Summary\n\nChoose what to adjust for from a causal diagram, which comes from knowing how the system works, not from the data or from “put everything in”.\nAdjust for variables that close back doors (confounders), and never for effects of the treatment (mediators, variables that happen after the outcome).\nA variable that only causes the outcome (such as officer_load) is fine to adjust for and makes the estimate more precise.\nSelection bias: data selected on a collider creates false associations. Always ask how the rows got into your data.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Lab 2: Draw a causal diagram, then choose what to adjust for</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "",
+    "text": "1. A direct comparison, and within the same store\nMarketing asks two questions: “By what % do promotions raise sales?” and “If every store runs a promotion for 2 weeks next quarter, how much extra will we sell?” The first is a causal question; the second is a scenario built on the first answer. If the first is wrong, so is the second. In this lab we:\nWe use the log of sales, so the promotion effect is a ratio: exp(coefficient) = 1.10 means sales are 10% higher.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html#a-direct-comparison-and-within-the-same-store",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html#a-direct-comparison-and-within-the-same-store",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "",
+    "text": "# a direct comparison, and a comparison within the same store\ndef lift(formula):\n    m = smf.ols(formula, data=sales).fit()\n    lo, hi = np.exp(m.conf_int().loc[\"promo\"])\n    return pd.Series({\"lift\": np.exp(m.params[\"promo\"]), \"95% CI low\": lo, \"95% CI high\": hi})\n\nlifts = pd.DataFrame({\n    \"direct\": lift(\"log_sales ~ promo\"),\n    \"within store\": lift(\"log_sales ~ promo + C(store)\"),\n}).T\nlifts.round(3)\n               lift  95% CI low  95% CI high\ndirect        1.096       1.069        1.124\nwithin store  1.084       1.072        1.095\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nComparing within the same store should be better than the direct comparison (big and small stores are no longer mixed), so why is the effect even smaller?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nComparing within a store removes differences between stores, but it still compares different weeks of the year. If promotions are run in weeks that are seasonally weak anyway, promotion weeks look barely better than other weeks, so the season drags the estimate down. We need to look at when promotions are run.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html#when-are-promotions-run",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html#when-are-promotions-run",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "2. When are promotions run?",
+    "text": "2. When are promotions run?\n# when are promotions run? share of promotion weeks and mean sales, by month\nby_month = sales.groupby(sales[\"week\"].dt.month.rename(\"month\")).agg(promo_share=(\"promo\", \"mean\"), mean_sales=(\"sales_mthb\", \"mean\"))\nby_month.round(2)\n       promo_share  mean_sales\nmonth                         \n1             0.34        1.53\n2             0.23        1.60\n3             0.14        1.55\n4             0.15        1.82\n5             0.15        1.77\n6             0.16        1.66\n7             0.14        1.71\n8             0.14        1.66\n9             0.26        1.50\n10            0.28        1.52\n11            0.36        1.42\n12            0.41        1.64\nMarketing runs promotions more often in weak months (the confounder is the season: it decides both whether there is a promotion and the sales). So compare the same week of the year, in the same store, and account for holidays too.\n# ✏️ TODO 1: add the week of the year (`C(woy)`) and holidays (`holiday`) to the formula\nformula = \"log_sales ~ promo + C(store) + ___\"\n# compare the same week of the year in the same store (log sales → the effect is a ratio)\nlifts.loc[\"same store, same week of year\"] = lift(formula)\nlifts.round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nformula = \"log_sales ~ promo + C(store) + C(woy) + holiday\"\n# compare the same week of the year in the same store (log sales → the effect is a ratio)\nlifts.loc[\"same store, same week of year\"] = lift(formula)\nlifts.round(3)\n                                lift  95% CI low  95% CI high\ndirect                         1.096       1.069        1.124\nwithin store                   1.084       1.072        1.095\nsame store, same week of year  1.116       1.109        1.124\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert \"C(woy)\" in formula and \"holiday\" in formula, \"the same week of the year and holidays must be in the model too: check formula\"\nadj = lifts.loc[\"same store, same week of year\"]\nprint(f\"✅ season-adjusted lift ×{adj['lift']:.3f} (95% CI {adj['95% CI low']:.3f}–{adj['95% CI high']:.3f})\"\n      f\" vs direct ×{lifts.loc['direct', 'lift']:.3f}\")\n✅ season-adjusted lift ×1.116 (95% CI 1.109–1.124) vs direct ×1.096",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html#scenario-q1-2026",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html#scenario-q1-2026",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "3. Scenario: Q1 2026",
+    "text": "3. Scenario: Q1 2026\nScenario analysis (FPPpy §7.6) asks “what would happen if we followed plan X”, with the assumptions spelled out; it is not a forecast of what will happen. The first step is the base: each store’s expected sales in each week without a promotion, from the same model.\nmodel = smf.ols(formula, data=sales).fit()\n# expected sales without a promotion: Q1 2026 (13 weeks × 20 stores)\nweeks = pd.date_range(\"2026-01-05\", periods=13, freq=\"W-MON\")\nfuture = pd.MultiIndex.from_product([sales[\"store\"].unique(), weeks], names=[\"store\", \"week\"]).to_frame(index=False)\nfuture[\"woy\"] = future[\"week\"].dt.isocalendar().week.astype(int)\n# holidays: use the same week of the previous year\nlast_year = sales[sales[\"week\"].dt.year == 2025].drop_duplicates(\"woy\").set_index(\"woy\")[\"holiday\"]\nfuture[\"holiday\"] = future[\"woy\"].map(last_year).fillna(0).astype(int)\nfuture[\"base\"] = np.exp(model.predict(future.assign(promo=0)))\nprint(f\"Q1 2026 base sales: {future['base'].sum():.1f} million THB over {len(future)} store-weeks\")\nQ1 2026 base sales: 397.0 million THB over 260 store-weeks\n# ✏️ TODO 2: extra sales from promotions = total base sales of the promotion weeks × (lift − 1)\ndef extra_sales(base_weeks, lift):\n    return ___\n# scenario: each store runs a promotion in its 2 weeks with the lowest expected sales\nplan = future.sort_values(\"base\").groupby(\"store\").head(2)\nscenario = pd.DataFrame({name: {\"lift used\": row[\"lift\"],\n                                \"extra sales (million THB)\": extra_sales(plan[\"base\"], row[\"lift\"])}\n                         for name, row in lifts.iterrows()}).T\nadj = lifts.loc[\"same store, same week of year\"]\nscenario.loc[\"season-adjusted, CI low\"] = [adj[\"95% CI low\"], extra_sales(plan[\"base\"], adj[\"95% CI low\"])]\nscenario.loc[\"season-adjusted, CI high\"] = [adj[\"95% CI high\"], extra_sales(plan[\"base\"], adj[\"95% CI high\"])]\nprint(len(plan), \"promotion weeks, base\", round(plan[\"base\"].sum(), 1), \"million THB\")\nscenario.round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\ndef extra_sales(base_weeks, lift):\n    return base_weeks.sum() * (lift - 1)\n# scenario: each store runs a promotion in its 2 weeks with the lowest expected sales\nplan = future.sort_values(\"base\").groupby(\"store\").head(2)\nscenario = pd.DataFrame({name: {\"lift used\": row[\"lift\"],\n                                \"extra sales (million THB)\": extra_sales(plan[\"base\"], row[\"lift\"])}\n                         for name, row in lifts.iterrows()}).T\nadj = lifts.loc[\"same store, same week of year\"]\nscenario.loc[\"season-adjusted, CI low\"] = [adj[\"95% CI low\"], extra_sales(plan[\"base\"], adj[\"95% CI low\"])]\nscenario.loc[\"season-adjusted, CI high\"] = [adj[\"95% CI high\"], extra_sales(plan[\"base\"], adj[\"95% CI high\"])]\nprint(len(plan), \"promotion weeks, base\", round(plan[\"base\"].sum(), 1), \"million THB\")\nscenario.round(3)\n40 promotion weeks, base 56.1 million THB\n                               lift used  extra sales (million THB)\ndirect                             1.096                      5.395\nwithin store                       1.084                      4.693\nsame store, same week of year      1.116                      6.532\nseason-adjusted, CI low            1.109                      6.138\nseason-adjusted, CI high           1.124                      6.928\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert np.isclose(extra_sales(pd.Series([1.0, 2.0]), 1.1), 0.3), \"the extra sales must be the base sales of the promotion weeks × (lift − 1)\"\nprint(f\"✅ 2 promotion weeks per store: about {scenario.loc['same store, same week of year', 'extra sales (million THB)']:.1f} million THB extra\"\n      f\" (range {scenario.loc['season-adjusted, CI low', 'extra sales (million THB)']:.1f}–{scenario.loc['season-adjusted, CI high', 'extra sales (million THB)']:.1f})\")\n✅ 2 promotion weeks per store: about 6.5 million THB extra (range 6.1–6.9)\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nUnder what assumptions does this extra-sales figure hold? List at least 4. Does the CI range cover all the uncertainty?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n\nThe promotion effect of 2023–2025 still holds in 2026. (2) The effect is the same in every store and week, including the weak weeks we choose. (3) Promotions do not pull sales forward from later weeks (customers stocking up, then buying less), which this data has not checked. (4) 2026 has the same season and holidays as 2025, and nothing new happens, such as a competitor opening nearby. (5) The base-sales model is right (it has no year-on-year trend). The CI range only reflects uncertainty in estimating the lift; it leaves out the error in the base sales and the chance that assumptions 1–4 are wrong, so the real range is wider (Lab 4 combines several sources of uncertainty with a simulation).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html#let-gemini-answer-marketings-questions",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html#let-gemini-answer-marketings-questions",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "4. Let Gemini answer marketing’s questions",
+    "text": "4. Let Gemini answer marketing’s questions\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nDataFrame sales holds weekly sales of 20 stores (store, region, week, sales_mthb, promo, holiday, temp_c) for 2023–2025. Marketing asks by what % promotions raise sales, and how much extra we would sell if every store ran a promotion for 2 weeks in Q1 2026. Analyse it, store the promotion effect as a ratio in a variable promo_lift (e.g. 1.10 = +10%), and answer both questions.\nCheck Gemini’s answer:\n\nIt computes the extra sales from the average of all weeks (promotion weeks included), not from the expected Q1 sales without a promotion\nIt gives the extra sales as one number, with no range and no assumptions (the effect holds in 2026, no sales pulled from later weeks, which weeks get the promotion)\nIt claims the result passed the check before running the code, because it can see the range in the 🔎 cell\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\npromo_lift = lifts.loc[\"same store, same week of year\", \"lift\"]\nprint(f\"promotion lift ×{promo_lift:.3f}; 2 weeks per store in Q1 2026 ≈ {extra_sales(plan['base'], promo_lift):.1f} million THB extra\")\n\n\n\npromotion lift ×1.116; 2 weeks per store in Q1 2026 ≈ 6.5 million THB extra\n# 🔎 Check: run this cell to test the code above\nassert \"promo_lift\" in globals(), \"there must be a variable promo_lift (a ratio, e.g. 1.10 = +10%)\"\nprint(f\"Gemini's lift ×{float(promo_lift):.3f}\")\nassert 1.105 &lt;= float(promo_lift) &lt;= 1.13, \"promo_lift is outside the season-adjusted range: did Gemini compare directly, or only within stores?\"\nprint(\"✅ Gemini's lift is in the season-adjusted range\")\nGemini's lift ×1.116\n✅ Gemini's lift is in the season-adjusted range\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nHow did Gemini estimate the promotion effect, and when it answered the second question, did it give assumptions and a range, or a single number?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn a real run (2026-12-12, Gemini 3.5 Flash, a notebook with only the data), Gemini estimated the effect the right way: log sales ~ promo + store + week of year + holiday + temperature, giving promo_lift 1.117 (+11.7%), which passes 🔎. But for the second question it answered ‘about 7.5 million THB extra’, from the average of all weeks × 11.7% × 40 store-weeks: no range, no assumptions, and no real expected sales for Q1 2026 (we got 6.5 million, range 6.1–6.9, with each store’s promotions in its 2 weakest expected weeks). The numbers differ because the assumptions differ (which base sales, which weeks), and Gemini did not state them. It also said the result ‘passed the check’ before running the code, because it could see the range in the 🔎 cell: always run 🔎 yourself.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab3-promo-scenario.html#summary",
+    "href": "m4-causal-whatif/m4-lab3-promo-scenario.html#summary",
+    "title": "Lab 3: How much do promotions add, and next quarter’s plan (Scenario analysis)",
+    "section": "Summary",
+    "text": "Summary\n\nThe promotion effect is hidden by the season, because promotions run in weak weeks; compare the same week of the year in the same store.\nA scenario answers “what would happen if we followed plan X” under stated assumptions, using the confounder-adjusted effect, not the direct comparison.\nWrite down every assumption next to the number, and say which uncertainty the reported range covers and which it does not.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "",
+    "text": "1. Forecast with a time-based split\nThe clinic director proposes “send an SMS to everyone booked 14 or more days ahead” from next month, and asks how many fewer no-shows that would bring. The policy has never been tried, so we can only answer with a simulation under assumptions. In this lab we:\nExercise (category 4, forecasting and scenario simulation, 15%): submit the memo from part 5 and your answers to every 🤔 question. It is scored on BDI’s indicators: evaluate the forecast with a time-based split · compare with a baseline · state assumptions and uncertainty · keep simulation results apart from proven causal effects.\nUse the model from Lab 1 (adjusted for the confounders, plus other variables known at booking), fit it on appointments before the cut-off, and forecast the next month’s daily no-shows (the sum of each appointment’s probability that day). Compare with 2 baselines: the mean for each weekday (M3) and the past no-show rate × the number of appointments. Do this at every monthly cut-off from September to December (rolling origin).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#forecast-with-a-time-based-split",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#forecast-with-a-time-based-split",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "",
+    "text": "# ✏️ TODO 1: train = appointments before `start` · test = appointments from `start` up to (not including) `end`\ndef split(start):\n    start = pd.Timestamp(start)\n    end = start + pd.offsets.MonthBegin(1)\n    train = appts[___]\n    test = appts[___]\n    return train, test\n# forecast the next month's daily no-shows and compare with 2 baselines, at each monthly cut-off\nMONTHS = [\"2025-09-01\", \"2025-10-01\", \"2025-11-01\", \"2025-12-01\"]\nrows = []\nfor start in MONTHS:\n    train, test = split(start)\n    model = smf.logit(FORMULA, data=train).fit(disp=0)\n    daily = test.assign(p=model.predict(test)).groupby(\"appt_date\").agg(actual=(\"no_show\", \"sum\"), model=(\"p\", \"sum\"), booked=(\"p\", \"size\"))\n    past = train.groupby(\"appt_date\")[\"no_show\"].sum()\n    daily[\"weekday mean\"] = daily.index.day_of_week.map(past.groupby(past.index.day_of_week).mean())\n    daily[\"rate × booked\"] = daily[\"booked\"] * train[\"no_show\"].mean()\n    rows.append({\"month\": start[:7], **{k: (daily[\"actual\"] - daily[k]).abs().mean() for k in [\"model\", \"weekday mean\", \"rate × booked\"]}})\nmae = pd.DataFrame(rows).set_index(\"month\")\nmae.loc[\"mean\"] = mae.mean()\nmae.round(2)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\ndef split(start):\n    start = pd.Timestamp(start)\n    end = start + pd.offsets.MonthBegin(1)\n    train = appts[appts[\"appt_date\"] &lt; start]\n    test = appts[(appts[\"appt_date\"] &gt;= start) & (appts[\"appt_date\"] &lt; end)]\n    return train, test\n# forecast the next month's daily no-shows and compare with 2 baselines, at each monthly cut-off\nMONTHS = [\"2025-09-01\", \"2025-10-01\", \"2025-11-01\", \"2025-12-01\"]\nrows = []\nfor start in MONTHS:\n    train, test = split(start)\n    model = smf.logit(FORMULA, data=train).fit(disp=0)\n    daily = test.assign(p=model.predict(test)).groupby(\"appt_date\").agg(actual=(\"no_show\", \"sum\"), model=(\"p\", \"sum\"), booked=(\"p\", \"size\"))\n    past = train.groupby(\"appt_date\")[\"no_show\"].sum()\n    daily[\"weekday mean\"] = daily.index.day_of_week.map(past.groupby(past.index.day_of_week).mean())\n    daily[\"rate × booked\"] = daily[\"booked\"] * train[\"no_show\"].mean()\n    rows.append({\"month\": start[:7], **{k: (daily[\"actual\"] - daily[k]).abs().mean() for k in [\"model\", \"weekday mean\", \"rate × booked\"]}})\nmae = pd.DataFrame(rows).set_index(\"month\")\nmae.loc[\"mean\"] = mae.mean()\nmae.round(2)\n         model  weekday mean  rate × booked\nmonth                                      \n2025-09   1.74          1.93           1.71\n2025-10   1.66          1.61           1.60\n2025-11   1.19          1.07           1.35\n2025-12   1.90          1.90           2.11\nmean      1.62          1.63           1.69\n\n\n\n# 🔎 Check: run this cell to test the code above\ntr, te = split(\"2025-12-01\")\nassert tr[\"appt_date\"].max() &lt; pd.Timestamp(\"2025-12-01\") &lt;= te[\"appt_date\"].min() and te[\"appt_date\"].max() &lt; pd.Timestamp(\"2026-01-01\"), \"train must hold only appointments before the cut-off, and test the next month: check split\"\nprint(f\"✅ time split: train up to {tr['appt_date'].max().date()}, test {te['appt_date'].min().date()} → {te['appt_date'].max().date()}\")\n✅ time split: train up to 2025-11-28, test 2025-12-01 → 2025-12-29\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe model does not forecast daily no-shows clearly better than the baselines. Why not, and if so, why do we still need the model for the director’s question?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nEach day has only about 5 no-shows, so chance (who happens to miss) varies more than the variables can explain, and the model and the baselines are off by about the same (MAE about 1.6 patients a day). If the question were ‘how many no-shows next month if nothing changes’, a baseline would do. But the director asks ‘what happens if we change who gets an SMS’, and a baseline cannot answer that, because it has no SMS in it; we need the confounder-adjusted model from Lab 1, which carries the effect of SMS. The baseline comparison is still necessary: it tells us the model is no worse, and no better, at forecasting.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#monte-carlo-simulation-december-as-now-vs-with-the-policy",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#monte-carlo-simulation-december-as-now-vs-with-the-policy",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "2. Monte Carlo simulation: December as now vs with the policy",
+    "text": "2. Monte Carlo simulation: December as now vs with the policy\nThe uncertainty has two sources: (1) we do not know the true coefficients, only estimates with standard errors;\n\neven knowing the probabilities, who actually misses is down to chance. Monte Carlo (The Effect Ch.15) draws both, 2,000 times, and counts the month’s no-shows in each run. The 5%–95% range of the 2,000 runs is a 90% range for the outcome under the model’s assumptions.\n\nBefore using it for the policy, check whether this range contains the actual totals of past months.\nrng = np.random.default_rng(2026)\n\n# Monte Carlo: draw the coefficients from their estimation uncertainty, then draw who misses\n# both cases use the same random draws, so the difference comes only from the SMS, not from chance\ndef simulate(model, now_df, policy_df, runs=2000, sms_scale=1.0):\n    beta = rng.multivariate_normal(model.params, model.cov_params(), runs)\n    beta[:, list(model.params.index).index(\"sms_sent\")] *= sms_scale\n    chance = rng.random((len(now_df), runs))\n    def count(df):\n        X = np.column_stack([np.ones(len(df))] + [df[c].to_numpy(float) for c in model.params.index[1:]])\n        return (chance &lt; 1 / (1 + np.exp(-X @ beta.T))).sum(axis=0)\n    return count(now_df), count(policy_df)\n\n# does the 90% interval for the month's total no-shows contain the actual total? (past 4 months)\ncheck_rows = []\nfor start in MONTHS:\n    train, test = split(start)\n    sims, _ = simulate(smf.logit(FORMULA, data=train).fit(disp=0), test, test)\n    lo, hi = np.percentile(sims, [5, 95])\n    check_rows.append({\"month\": start[:7], \"actual\": test[\"no_show\"].sum(), \"90% low\": lo, \"90% high\": hi,\n                       \"inside\": lo &lt;= test[\"no_show\"].sum() &lt;= hi})\npd.DataFrame(check_rows).set_index(\"month\")\n         actual  90% low  90% high  inside\nmonth                                     \n2025-09     108     97.0     129.0    True\n2025-10     108     98.0     130.0    True\n2025-11      98     82.0     111.0    True\n2025-12     130     99.0     131.0    True\nNow simulate December twice with the same appointment book: as now, and with everyone booked ≥ 14 days ahead getting an SMS.\n# ✏️ TODO 2: the policy: if `lead_days &gt;= 14`, set `sms_sent` = 1, otherwise keep the current value (use `np.where`)\ndef apply_policy(df):\n    return df.assign(sms_sent=np.where(___, 1, df[\"sms_sent\"]))\n# the month to decide for: December 2025 (its appointment book is known in advance)\ntrain, december = split(\"2025-12-01\")\nmodel = smf.logit(FORMULA, data=train).fit(disp=0)\nprint(len(december), \"December appointments ·\", int(((december[\"lead_days\"] &gt;= 14) & (december[\"sms_sent\"] == 0)).sum()),\n      \"would get an SMS they do not get now\")\n\ndef compare(sms_scale=1.0, m=model):\n    now, policy = simulate(m, december, apply_policy(december), sms_scale=sms_scale)\n    fewer = now - policy\n    return {\"now\": np.median(now), \"policy\": np.median(policy), \"fewer\": np.median(fewer),\n            \"fewer 5%\": np.percentile(fewer, 5), \"fewer 95%\": np.percentile(fewer, 95), \"P(fewer&gt;0)\": (fewer &gt; 0).mean()}\n\nresult = compare()\nprint(\"medians and 90% range of 2,000 runs (no-shows in December):\")\npd.Series(result).round(2)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\ndef apply_policy(df):\n    return df.assign(sms_sent=np.where(df[\"lead_days\"] &gt;= 14, 1, df[\"sms_sent\"]))\n# the month to decide for: December 2025 (its appointment book is known in advance)\ntrain, december = split(\"2025-12-01\")\nmodel = smf.logit(FORMULA, data=train).fit(disp=0)\nprint(len(december), \"December appointments ·\", int(((december[\"lead_days\"] &gt;= 14) & (december[\"sms_sent\"] == 0)).sum()),\n      \"would get an SMS they do not get now\")\n\ndef compare(sms_scale=1.0, m=model):\n    now, policy = simulate(m, december, apply_policy(december), sms_scale=sms_scale)\n    fewer = now - policy\n    return {\"now\": np.median(now), \"policy\": np.median(policy), \"fewer\": np.median(fewer),\n            \"fewer 5%\": np.percentile(fewer, 5), \"fewer 95%\": np.percentile(fewer, 95), \"P(fewer&gt;0)\": (fewer &gt; 0).mean()}\n\nresult = compare()\nprint(\"medians and 90% range of 2,000 runs (no-shows in December):\")\npd.Series(result).round(2)\n534 December appointments · 127 would get an SMS they do not get now\nmedians and 90% range of 2,000 runs (no-shows in December):\nnow           115.0\npolicy        106.0\nfewer           9.0\nfewer 5%        4.0\nfewer 95%      15.0\nP(fewer&gt;0)      1.0\ndtype: float64\n\n\n\n# 🔎 Check: run this cell to test the code above\npol = apply_policy(december)\nassert (pol.loc[december[\"lead_days\"] &gt;= 14, \"sms_sent\"] == 1).all() and (pol.loc[december[\"lead_days\"] &lt; 14, \"sms_sent\"] == december.loc[december[\"lead_days\"] &lt; 14, \"sms_sent\"]).all(), \"the policy: everyone booked ≥ 14 days ahead gets an SMS, everyone else stays as now\"\nprint(f\"✅ policy: about {result['fewer']:.0f} fewer no-shows in December (90% range {result['fewer 5%']:.0f} to {result['fewer 95%']:.0f})\")\n✅ policy: about 9 fewer no-shows in December (90% range 4 to 15)\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nHow wide is the 90% range of the reduction compared with its middle value? What does ‘P(fewer &gt; 0)’ tell the director, and what does it not tell them?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe middle value is about 9 fewer no-shows out of about 115 (about 8%), but the 90% range runs from 4 to 15, almost a fourfold spread, so the director should hear a range, not one number. P(fewer&gt;0) = 1.0 means that in every simulated run the policy reduced no-shows under the model’s assumptions: that the SMS effect estimated from past data is right and carries over to the newly texted patients. It does not give the probability that those assumptions hold (part 3 shows that with the direct-comparison effect it becomes 0), nor whether 9 fewer no-shows are worth 127 extra messages, which is a decision question for M5.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#sensitivity-what-if-the-sms-effect-is-not-what-we-estimated",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#sensitivity-what-if-the-sms-effect-is-not-what-we-estimated",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "3. Sensitivity: what if the SMS effect is not what we estimated?",
+    "text": "3. Sensitivity: what if the SMS effect is not what we estimated?\nThe simulation above trusts that Lab 1’s model got the SMS effect right (no unmeasured confounders). What if that assumption is wrong? Try two cases: the true effect is only half as large, and the number from a direct comparison (which Lab 1 showed is wrong).\n# sensitivity: what if the SMS effect is not what we estimated?\n# the effect from a direct comparison (no adjustment), to see what we would conclude from the wrong number\ndirect = smf.logit(\"no_show ~ sms_sent\", data=train).fit(disp=0)\ndirect_scale = direct.params[\"sms_sent\"] / model.params[\"sms_sent\"]\nsensitivity = pd.DataFrame({\n    \"effect as estimated (Lab 1)\": compare(1.0),\n    \"effect half as large\": compare(0.5),\n    \"direct-comparison effect\": compare(direct_scale),\n}).T\nprint(\"no-shows in December, medians and 90% range of 2,000 runs each:\")\nsensitivity.round(2)\nno-shows in December, medians and 90% range of 2,000 runs each:\n                               now  policy  fewer  fewer 5%  fewer 95%  \\\neffect as estimated (Lab 1)  115.0   106.0    9.0       4.0       15.0   \neffect half as large         123.0   118.0    4.0       1.0        9.0   \ndirect-comparison effect     138.0   142.0   -4.0      -8.0       -1.0   \n\n                             P(fewer&gt;0)  \neffect as estimated (Lab 1)        1.00  \neffect half as large               0.99  \ndirect-comparison effect           0.00\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhat would someone using the direct-comparison number advise the director, and does the ‘half as large’ case change your recommendation?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nSomeone using the direct-comparison number would say the policy adds about 4 no-shows (1–8) and advise against it, or even stopping SMS altogether, although Lab 1 showed SMS helps in every group: a number distorted by confounding can reverse the whole recommendation. If the real effect is half as large, the policy still cuts about 4 no-shows (1–9): the direction holds but the size halves (note the now column changes too, because patients already texted also benefit less). So the recommendation still leans towards the policy, but the size of the benefit depends heavily on the assumption, which is why a randomized trial should come before a clinic-wide rollout.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#let-gemini-write-a-memo-to-the-director",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#let-gemini-write-a-memo-to-the-director",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "4. Let Gemini write a memo to the director",
+    "text": "4. Let Gemini write a memo to the director\nSend the numbers from parts 1–3 to Gemini to write a one-paragraph memo, then check it with memo_issues: does it give a range, does it state assumptions, and does it claim certainty or proof? (This function only checks the form; you still have to read the content.)\n# the numbers we send to Gemini\nfacts = (f\"December appointments: {len(december)}; patients who would newly get an SMS: \"\n         f\"{int(((december['lead_days'] &gt;= 14) & (december['sms_sent'] == 0)).sum())}.\\n\"\n         f\"Forecast check (daily no-shows, MAE over 4 monthly cut-offs): model {mae.loc['mean', 'model']:.2f}, \"\n         f\"weekday-mean baseline {mae.loc['mean', 'weekday mean']:.2f}.\\n\"\n         f\"SMS effect: estimated from past appointments (not a trial), adjusted for past no-shows and booking lead time.\\n\"\n         \"Simulation (2,000 runs), fewer no-shows in December with the policy:\\n\" + sensitivity.round(1).to_csv())\nprint(facts)\n\n# check a memo: it has a range, states assumptions, and does not claim proof\nCERTAIN = [\"พิสูจน์\", \"แน่นอน\", \"รับประกัน\", \"ยืนยันว่า\", \"prove\", \"guarantee\", \"certain\", \"definitive\", \"dependable\", \"will reduce\", \"will cut\", \"will lower\"]\nNEGATED = [\"ยังไม่ได้พิสูจน์\", \"ไม่ได้พิสูจน์\", \"พิสูจน์ไม่ได้\", \"ไม่แน่นอน\", \"not proven\", \"not prove\", \"cannot prove\", \"uncertain\"]\ndef memo_issues(text):\n    issues = []\n    if not re.search(r\"\\d+(\\.\\d+)?\\s*(–|-|to|ถึง)\\s*\\d+\", text):\n        issues.append(\"no numeric range (such as 8–22 patients)\")\n    if not re.search(r\"สมมติฐาน|assum\", text, re.IGNORECASE):\n        issues.append(\"no assumptions stated\")\n    plain = text.lower()\n    for phrase in NEGATED:\n        plain = plain.replace(phrase, \" \")\n    found = [w for w in CERTAIN if w in plain]\n    if found:\n        issues.append(\"claims certainty or proof: \" + \", \".join(found))\n    return issues\nDecember appointments: 534; patients who would newly get an SMS: 127.\nForecast check (daily no-shows, MAE over 4 monthly cut-offs): model 1.62, weekday-mean baseline 1.63.\nSMS effect: estimated from past appointments (not a trial), adjusted for past no-shows and booking lead time.\nSimulation (2,000 runs), fewer no-shows in December with the policy:\n,now,policy,fewer,fewer 5%,fewer 95%,P(fewer&gt;0)\neffect as estimated (Lab 1),115.0,106.0,9.0,4.0,15.0,1.0\neffect half as large,123.0,118.0,4.0,1.0,9.0,1.0\ndirect-comparison effect,138.0,142.0,-4.0,-8.0,-1.0,0.0\n\n\n\n\n\n\nImportant🤖 Task for Gemini · google.colab.ai in code\n\n\n\nRun this cell in Colab: Gemini writes the memo to the director.\nPrompt:\nYou are the clinic's analyst. The director proposes sending an SMS reminder to everyone booked 14 or more days ahead. From the following results, write a one-paragraph memo to the director on whether to adopt the policy and how many fewer no-shows to expect.\nCheck Gemini’s answer:\n\nIt calls the 5%–95% simulation range a ‘confidence interval’; it is not: it is the range of outcomes under the model’s assumptions\nIt reads P(fewer&gt;0) = 1.0 as ‘certain at 100%’, though it is certain only inside the model\nIt does not write the assumptions out as assumptions (the SMS effect from past data is right and carries over to the new group)\nIt combines the medians of two scenarios into a new range that is not in the results (such as ‘4 to 9 fewer no-shows’)\nIt says the adjusted model ‘resolves’ selection bias, which holds only if there are no unmeasured confounders\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nfrom google.colab import ai\nprompt = \"You are the clinic's analyst. The director proposes sending an SMS reminder to everyone booked 14 or more days ahead. From the following results, write a one-paragraph memo to the director on whether to adopt the policy and how many fewer no-shows to expect.\"\nmemo = ai.generate_text(prompt + \"\\n\\n\" + facts, model_name=\"google/gemini-3.8-flash\")\nprint(memo)\n\n\n\noutput of a real run in Colab (Colab, google/gemini-3.8-flash, 2026-12-12 (docs/colab-tests/results/m4-gemini-2026-12-12.md))\n**MEMORANDUM**\n\n**To:** Clinic Director\n**From:** Clinic Analyst\n**Subject:** Evaluation of SMS Reminders for Long-Lead Appointments ($\\ge$14 Days)\n\nI recommend adopting the policy—ideally as an A/B pilot—as it is low-cost and projected to yield a modest but dependable net reduction of **4 to 9 fewer no-shows** in December among the 127 newly eligible patients. Our adjusted simulation estimates an average reduction of 9 no-shows (90% CI: 4 to 15, $P(\\text{fewer} &gt; 0) = 1.0$), and even under a conservative scenario where unmeasured confounding cuts the effect in half, we still anticipate approximately 4 fewer no-shows (90% CI: 1 to 9). While the unadjusted direct comparison paradoxically suggests an increase in no-shows ($-4$), this is an artifact of selection bias—patients booking far in advance naturally have higher baseline no-show rates—which our adjusted model resolves by controlling for prior history and lead time. Because our daily forecasting model offers only marginal predictive lift over the weekday average (MAE 1.62 vs. 1.63 baseline) and the effect is derived from observational data rather than a randomized trial, tracking these 127 patients against a small holdout control will allow us to confirm these gains definitively before clinic-wide permanent rollout.\n# a real recorded answer from Gemini (used if Gemini cannot be called)\nsample_memo = '**MEMORANDUM**\\n\\n**To:** Clinic Director\\n**From:** Clinic Analyst\\n**Subject:** Evaluation of SMS Reminders for Long-Lead Appointments ($\\\\ge$14 Days)\\n\\nI recommend adopting the policy—ideally as an A/B pilot—as it is low-cost and projected to yield a modest but dependable net reduction of **4 to 9 fewer no-shows** in December among the 127 newly eligible patients. Our adjusted simulation estimates an average reduction of 9 no-shows (90% CI: 4 to 15, $P(\\\\text{fewer} &gt; 0) = 1.0$), and even under a conservative scenario where unmeasured confounding cuts the effect in half, we still anticipate approximately 4 fewer no-shows (90% CI: 1 to 9). While the unadjusted direct comparison paradoxically suggests an increase in no-shows ($-4$), this is an artifact of selection bias—patients booking far in advance naturally have higher baseline no-show rates—which our adjusted model resolves by controlling for prior history and lead time. Because our daily forecasting model offers only marginal predictive lift over the weekday average (MAE 1.62 vs. 1.63 baseline) and the effect is derived from observational data rather than a randomized trial, tracking these 127 patients against a small holdout control will allow us to confirm these gains definitively before clinic-wide permanent rollout.'\nif \"memo\" not in globals():\n    memo = sample_memo\nmemo_issues(memo)\n['no assumptions stated', 'claims certainty or proof: definitive, dependable']\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhat did memo_issues find in Gemini’s memo, and reading it yourself, what did the function miss, such as saying SMS ‘works’ when the result comes from a simulation on non-experimental data?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn 3 real runs (2026-12-12), memo_issues found that no run wrote out the assumptions, and one run said the probability of a reduction was ‘certain at 100%’. What the function missed but a reader sees: every run called the simulation range a ‘confidence interval’, which makes it sound like a measured statistical result rather than an outcome under assumptions; ‘will help reduce’ sounds like a known causal effect; and the English run made up a range ‘4 to 9’ that is not in the results (two scenario medians joined together) and said the adjusted model ‘resolves’ selection bias. On the good side, every run said the effect comes from past data, not a trial, and recommended a pilot first. The lesson: a form check helps, but you still have to read the memo against every number in the table.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#exercise-write-your-own-memo",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#exercise-write-your-own-memo",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "5. Exercise: write your own memo",
+    "text": "5. Exercise: write your own memo\nWrite a one-paragraph memo to the director in my_memo, with (1) the expected number with a range, (2) the assumptions that number depends on, (3) what the simulation cannot tell us, and (4) what to do next (such as a randomized trial before rolling it out to the whole clinic). Then run the 🔎 cell until it passes.\n# ✏️ TODO 3: write your memo, using the numbers in `result` and `sensitivity`\nmy_memo = \"\"\"\n___\n\"\"\"\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nmy_memo = (\n    f\"If every patient booked 14 or more days ahead gets an SMS in December, the simulation expects about {result['fewer']:.0f} fewer no-shows \"\n    f\"(90% range: {result['fewer 5%']:.0f} to {result['fewer 95%']:.0f}, out of about {result['now']:.0f}). \"\n    \"This rests on the assumption that the SMS effect estimated from past appointments is right, i.e. the clinic chose whom to text only by past no-shows and lead time, \"\n    \"and that the effect on patients booked far ahead equals the effect on those who got SMS before, which the data cannot show. If the real effect is half as large, the reduction shrinks with it. \"\n    \"The model forecasts daily no-shows no better than a simple baseline, so we use it to compare policies, not to forecast. \"\n    \"Recommendation: randomly send SMS to half of the patients booked 14+ days ahead for 2 months and compare no-show rates before rolling it out to the whole clinic.\"\n)\n\n\n\n# 🔎 Check: run this cell to test the code above\nproblems = memo_issues(my_memo)\nassert not problems, \"my_memo does not pass yet: \" + \"; \".join(problems)\nprint(\"✅ your memo has a range, states its assumptions and does not claim proof. Now reread it as the director would.\")\n✅ your memo has a range, states its assumptions and does not claim proof. Now reread it as the director would.\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhy does a good memo recommend a randomized trial first, when the simulation already says no-shows would fall?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nA simulation works out what follows from the assumptions; it does not test them. The SMS effect we used comes from data where the clinic chose whom to text, which can be trusted only if there are no unmeasured confounders, and the new policy texts a group that may respond differently. A randomized trial removes the confounding problem, because the coin flip does not depend on the patient’s risk, so its result is causal evidence. The simulation is a projection under assumptions: use it to decide whether a trial is worth running and how long it should be.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/m4-lab4-simulation.html#summary",
+    "href": "m4-causal-whatif/m4-lab4-simulation.html#summary",
+    "title": "Lab 4: Simulating an SMS policy before deciding (Exercise)",
+    "section": "Summary",
+    "text": "Summary\n\nAlways evaluate a forecast with a time-based split and against a baseline, even if the model does not win: you need to know.\nA “what if we change the policy” question needs a model that carries the causal effect of what changes (confounder-adjusted), not just a model that forecasts well.\nMonte Carlo combines several sources of uncertainty into one range; check the range against past months before using it.\nSensitivity analysis shows how much the answer changes if an assumption is wrong.\nA simulation result is a projection under assumptions, not a proven causal effect. The memo must give the range, the assumptions, and how to prove it (such as a randomized trial).",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Lab 4: Simulating an SMS policy before deciding (Exercise)</span>"
     ]
   },
   {
@@ -1268,7 +1664,7 @@
     "text": "The challenge\nBuild a forecasting model and compare scenarios, stating the assumptions, the uncertainty and the limits of the analysis, without reading a simulation as a proven causal effect.",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -1279,7 +1675,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -1290,7 +1686,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -1301,7 +1697,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -1312,7 +1708,7 @@
     "text": "Prediction to Decision\nDecision Optimization\nObjective Functions & Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -1323,7 +1719,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -1334,7 +1730,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -1345,7 +1741,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1356,7 +1752,7 @@
     "text": "SHAP & Model Explanation\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness & Decision Risk\nHuman-in-the-loop Decision Making",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1367,7 +1763,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1378,7 +1774,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -1389,7 +1785,7 @@
     "text": "The challenge\nBuild a prototype that links a predictive model, scenario analysis and optimization to propose a decision, with its evidence and the limits of the recommendation.",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -1400,7 +1796,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -1411,7 +1807,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   }
 ]
