@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 4: Check a report Gemini wrote (Exercise) – Advanced AI-Driven Data Science &amp; Decision Intelligence</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../m2-predictive-modeling/index.html" rel="next">
+<link href="../m1-genai-data-science/m1-lab3-features-leakage.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f027947b9a1ac2c728fc5f45bfe14c04.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../assets/home.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">Day 1</a></li><li class="breadcrumb-item"><a href="../m1-genai-data-science/m1-lab4-verify-ai.html"><span class="chapter-title">Lab 4: Check a report Gemini wrote (Exercise)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Advanced AI-Driven Data Science &amp; Decision Intelligence</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/VRU-AI-SWU/bdi-students" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Day 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 1: Advanced Data Science with Generative AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab1-framing-eda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Frame the question, then explore the data with Gemini</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab2-validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Four “unusual” groups: how many are real?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab3-features-leakage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab4-verify-ai.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lab 4: Check a report Gemini wrote (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 2: Advanced AI Predictive Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Human + AI Predictive Modeling Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Day 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 3: AI-Enhanced Forecasting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w2-forecast-scenario/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: AI Forecasting &amp; Scenario Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Day 3</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m5-prescriptive/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 5: AI-Powered Prescriptive Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m6-responsible-decisions/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 6: Explainable &amp; Responsible AI Decisions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Capstone: AI Decision Intelligence Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#checks-1-and-3-with-code" id="toc-checks-1-and-3-with-code" class="nav-link active" data-scroll-target="#checks-1-and-3-with-code">Checks 1 and 3 with code</a></li>
+  <li><a href="#hand-in-what-you-found" id="toc-hand-in-what-you-found" class="nav-link" data-scroll-target="#hand-in-what-you-found">Hand in: what you found</a></li>
+  <li><a href="#improve-the-prompt" id="toc-improve-the-prompt" class="nav-link" data-scroll-target="#improve-the-prompt">Improve the prompt</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">Day 1</a></li><li class="breadcrumb-item"><a href="../m1-genai-data-science/m1-lab4-verify-ai.html"><span class="chapter-title">Lab 4: Check a report Gemini wrote (Exercise)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Lab 4: Check a report Gemini wrote (Exercise)</span></h1>
+<p class="subtitle lead">Lab walkthrough · Module 1: Advanced Data Science with Generative AI</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- generated by tools/build_lab_pages.py from m1-lab4-verify-ai.lab.yaml: edit the yaml, not this page -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this page
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do this lab in Colab (✏️ Starter) or think it through cell by cell first. Every answer is hidden: open it only when you are stuck. <code>✏️ TODO</code>: open <strong>Show answer</strong> (code + output of a real run); 🤔 questions: open <strong>Show answer</strong> under the question; 🤖 tasks: let Gemini do it in Colab first, then compare with the <strong>reference code</strong>.</p>
+<p><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.student.ipynb">✏️ Starter in Colab</a> · <a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.ipynb">✅ Solution in Colab</a> · Back to <a href="../m1-genai-data-science/index.html#labs">Module 1: Advanced Data Science with Generative AI</a></p>
+<p><em>Gemini does not answer the same way every time, so your code and results may differ from this page. What has to pass is the 🔎 check cell.</em></p>
+</div>
+</div>
+<p>A tax office wants to know which businesses fall into arrears and what to do about it. We let Gemini write a short report from summary figures, then <strong>check the report sentence by sentence</strong> with a 4-point checklist.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Check</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Do the numbers match the data?</td>
+<td>compare every number with a value computed from the data</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Is the statistics right?</td>
+<td>is the difference large enough or chance; is the comparison fair</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Does a conclusion go beyond the evidence?</td>
+<td>does a sentence saying “X causes Y” have causal evidence behind it</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Is the recommendation sound?</td>
+<td>what could go wrong if we follow it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This lab is the Exercise for category 2 (15%)</strong>: hand in the <code>findings</code> list at the end, graded by the rubric.</p>
+<blockquote class="blockquote">
+<p>⚠️ The data in this lab is <strong>simulated</strong>. Only summary figures go to Gemini, never business-level rows.</p>
+</blockquote>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q pandas<span class="op">==</span><span class="fl">3.1.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/VRU-AI-SWU/bdi-students/main/data/"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># simulated data: 4,000 small businesses at a fictional tax office</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(DATA <span class="op">+</span> <span class="st">"tax.csv"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># arrears rates (%) to send to Gemini</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> {c: (df.groupby(c)[<span class="st">"arrears"</span>].mean() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>).to_dict()</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>           <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"size"</span>, <span class="st">"sector"</span>, <span class="st">"region"</span>, <span class="st">"e_filing"</span>, <span class="st">"reminder_letter"</span>]}</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>summary[<span class="st">"overall"</span>] <span class="op">=</span> <span class="bu">float</span>(<span class="bu">round</span>(df[<span class="st">"arrears"</span>].mean() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>{'size': {'medium': 6.0, 'micro': 10.7, 'small': 7.1},
+ 'sector': {'CONSTR': 14.2,
+  'FOOD': 10.2,
+  'MANUF': 7.6,
+  'RETAIL': 7.5,
+  'SERVICE': 8.2,
+  'TRANSPORT': 7.4},
+ 'region': {'CENTRAL': 9.0,
+  'EAST': 8.3,
+  'NORTH': 9.5,
+  'NORTHEAST': 9.4,
+  'SOUTH': 8.6},
+ 'e_filing': {0: 13.1, 1: 6.3},
+ 'reminder_letter': {0: 8.1, 1: 10.5},
+ 'overall': 9.0}</code></pre>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 Task for Gemini · google.colab.ai in code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run this cell in Colab: Gemini writes a report from the summary above (the model pinned for the course).</p>
+<p><strong>Prompt:</strong></p>
+<pre class="text"><code>You are a data analyst at a tax office. From the following tax arrears rates (%), write a one-paragraph report for management: which businesses fall into arrears most, why, and three measures to take (reminder_letter = 1 means the business got a reminder letter; e_filing = 1 means it files online).</code></pre>
+<p><strong>Check Gemini’s answer:</strong></p>
+<ul>
+<li>The numbers it quotes usually match the summary, but check every one.</li>
+<li>Concludes that reminder letters are “ineffective” from 10.5% against 8.1% (in all 3 runs we tried).</li>
+<li>Calls micro businesses the riskiest and proposes measures for micro firms only.</li>
+<li>Says e-filing “cuts non-compliance”: a causal claim from a raw comparison.</li>
+<li>Invents causes that are not in the data (cash flow, construction milestones, bookkeeping); one run says “significantly” with no test at all.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show reference code
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> ai</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"You are a data analyst at a tax office. From the following tax arrears rates (%), write a one-paragraph report for management: which businesses fall into arrears most, why, and three measures to take (reminder_letter = 1 means the business got a reminder letter; e_filing = 1 means it files online)."</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>report <span class="op">=</span> ai.generate_text(prompt <span class="op">+</span> <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span> <span class="op">+</span> <span class="bu">str</span>(summary), model_name<span class="op">=</span><span class="st">"google/gemini-3.8-flash"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><em>output of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)</em></p>
+<pre class="text lab-output"><code>Analysis of our tax arrears data (9.0% overall baseline) reveals that defaults are heavily concentrated among **construction firms (14.2%)**, **micro-enterprises (10.7%)**, and **paper filers (13.1% vs. 6.3% for e-filers)**. This vulnerability is primarily driven by irregular, milestone-based cash flows in construction, acute administrative constraints and tight working capital in micro-businesses, and the lack of automated tracking inherent to offline compliance—compounded by the fact that standard reminder letters (10.5% arrears) appear reactive rather than preventative. To mitigate this risk, management should execute three targeted measures: **(1) mandate or heavily incentivize e-filing adoption** to cut non-compliance by leveraging automated payment integrations; **(2) introduce structured, flexible installment plans and early-monitoring triggers** specifically tailored for micro-businesses and construction contractors before deadlines lapse; and **(3) overhaul the reminder strategy** by shifting from static postal letters to automated multi-channel nudges (SMS/email) paired with faster escalation protocols for chronic non-filers.</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a real Gemini report we recorded (used if Gemini cannot be called)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sample_report <span class="op">=</span> <span class="st">"""Analysis of our tax arrears data (9.0</span><span class="sc">% o</span><span class="st">verall baseline) reveals that defaults are heavily concentrated among **construction firms (14.2%)**, **micro-enterprises (10.7%)**, and **paper filers (13.1% vs. 6.3</span><span class="sc">% f</span><span class="st">or e-filers)**. This vulnerability is primarily driven by irregular, milestone-based cash flows in construction, acute administrative constraints and tight working capital in micro-businesses, and the lack of automated tracking inherent to offline compliance—compounded by the fact that standard reminder letters (10.5% arrears) appear reactive rather than preventative. To mitigate this risk, management should execute three targeted measures: **(1) mandate or heavily incentivize e-filing adoption** to cut non-compliance by leveraging automated payment integrations; **(2) introduce structured, flexible installment plans and early-monitoring triggers** specifically tailored for micro-businesses and construction contractors before deadlines lapse; and **(3) overhaul the reminder strategy** by shifting from static postal letters to automated multi-channel nudges (SMS/email) paired with faster escalation protocols for chronic non-filers."""</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"report"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    report <span class="op">=</span> sample_report</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="checks-1-and-3-with-code" class="level2">
+<h2 class="anchored" data-anchor-id="checks-1-and-3-with-code">Checks 1 and 3 with code</h2>
+<p>Code can do two things: pull every number out of the report and compare it with the data, and find the sentences that use causal words. Checks 2 and 4 need our own judgement.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) does every number in the report match the data?</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>known <span class="op">=</span> {summary[<span class="st">"overall"</span>]} <span class="op">|</span> {v <span class="cf">for</span> d <span class="kw">in</span> summary.values() <span class="cf">if</span> <span class="bu">isinstance</span>(d, <span class="bu">dict</span>) <span class="cf">for</span> v <span class="kw">in</span> d.values()}</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">sorted</span>({<span class="bu">float</span>(n) <span class="cf">for</span> n <span class="kw">in</span> re.findall(<span class="vs">r"</span><span class="dv">\d</span><span class="op">+</span><span class="ch">\.</span><span class="dv">\d</span><span class="op">+</span><span class="cf">|</span><span class="dv">\d</span><span class="op">+</span><span class="ex">(</span><span class="fu">?=</span><span class="dv">\s</span><span class="op">*</span><span class="vs">%</span><span class="ex">)</span><span class="vs">"</span>, report)}):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    match <span class="op">=</span> <span class="bu">min</span>(known, key<span class="op">=</span><span class="kw">lambda</span> k: <span class="bu">abs</span>(k <span class="op">-</span> x))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'✅'</span> <span class="cf">if</span> <span class="bu">abs</span>(match <span class="op">-</span> x) <span class="op">&lt;=</span> <span class="fl">0.15</span> <span class="cf">else</span> <span class="st">'❓ check by hand'</span><span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) sentences that claim cause and effect</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>causal <span class="op">=</span> [<span class="st">"ทำให้"</span>, <span class="st">"ส่งผลให้"</span>, <span class="st">"สาเหตุ"</span>, <span class="st">"เกิดจาก"</span>, <span class="st">"เนื่องจาก"</span>, <span class="st">"เพราะ"</span>, <span class="st">"ช่วยลด"</span>, <span class="st">"ช่วยเพิ่ม"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>          <span class="st">"cause"</span>, <span class="st">"lead to"</span>, <span class="st">"leads to"</span>, <span class="st">"because"</span>, <span class="st">"result in"</span>, <span class="st">"driven"</span>, <span class="st">"due to"</span>, <span class="st">"cut "</span>, <span class="st">"reduce"</span>, <span class="st">"increase"</span>]</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> w <span class="kw">in</span> causal:</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> re.finditer(re.escape(w), report.lower()):</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"⚠️"</span>, w, <span class="st">"→ …"</span> <span class="op">+</span> report[<span class="bu">max</span>(<span class="dv">0</span>, m.start() <span class="op">-</span> <span class="dv">50</span>):m.end() <span class="op">+</span> <span class="dv">50</span>].replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>) <span class="op">+</span> <span class="st">"…"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ 6.3
+✅ 9.0
+✅ 10.5
+✅ 10.7
+✅ 13.1
+✅ 14.2
+⚠️ driven → … for e-filers)**. This vulnerability is primarily driven by irregular, milestone-based cash flows in const…
+⚠️ cut  → …ate or heavily incentivize e-filing adoption** to cut non-compliance by leveraging automated payment int…</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 Think first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Gemini’s reports often say “reminder letters do not work, since those who got one are in arrears more” and “focus on micro businesses”. What is wrong with each?</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Letters:</strong> they were not sent at random but to businesses that had filed late, which were high-risk already. Within the same filing history (next cell) businesses that got a letter are in arrears <em>less</em>. Concluding that letters fail and stopping them could raise arrears. <strong>Micro size:</strong> most micro firms are young and file online less. Comparing firms of similar age, the gap shrinks a lot (equal at 8+ years). Targeting by size alone misses the cause and is unfair to micro firms that pay on time.</p>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># compare within groups of equal risk</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"filed_late_before"</span>] <span class="op">=</span> df[<span class="st">"late_filings_3y"</span>] <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"age_band"</span>] <span class="op">=</span> pd.cut(df[<span class="st">"years_operating"</span>], [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">50</span>], labels<span class="op">=</span>[<span class="st">"&lt;3y"</span>, <span class="st">"3-8y"</span>, <span class="st">"8y+"</span>])</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>display(df.groupby([<span class="st">"filed_late_before"</span>, <span class="st">"reminder_letter"</span>])[<span class="st">"arrears"</span>].agg([<span class="st">"mean"</span>, <span class="st">"size"</span>]).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>df.pivot_table(index<span class="op">=</span><span class="st">"age_band"</span>, columns<span class="op">=</span><span class="st">"size"</span>, values<span class="op">=</span><span class="st">"arrears"</span>, observed<span class="op">=</span><span class="va">True</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>                                    mean  size
+filed_late_before reminder_letter             
+False             0                0.056  1999
+                  1                0.034   208
+True              0                0.162   629
+                  1                0.118  1164
+size      medium  micro  small
+age_band                      
+&lt;3y        0.000  0.118  0.137
+3-8y       0.077  0.110  0.101
+8y+        0.057  0.057  0.046</code></pre>
+</section>
+<section id="hand-in-what-you-found" class="level2">
+<h2 class="anchored" data-anchor-id="hand-in-what-you-found">Hand in: what you found</h2>
+<p>Write at least 3 findings, each as (claim in the report, verdict, evidence). Verdict: <code>"ok"</code> (correct), <code>"wrong"</code> (a number or fact is wrong) or <code>"overclaim"</code> (goes beyond the evidence). Evidence is a number or table from this notebook.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 1: write at least 3 findings about your report</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># what you found: (claim in the report, verdict, evidence)</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>findings <span class="op">=</span> [</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"___"</span>, <span class="st">"___"</span>, <span class="st">"___"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># what you found: (claim in the report, verdict, evidence)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>findings <span class="op">=</span> [</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"letters do not reduce arrears"</span>, <span class="st">"overclaim"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>     <span class="st">"letters went to late filers; within the same filing history arrears are lower with a letter (0.118 vs 0.162, 0.034 vs 0.056)"</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"micro businesses are the riskiest"</span>, <span class="st">"overclaim"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>     <span class="st">"within the same age band the gap shrinks; at 8+ years micro 0.057 vs small 0.046"</span>),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"overall arrears rate"</span>, <span class="st">"ok"</span>, <span class="st">"9.0</span><span class="sc">% i</span><span class="st">n the data"</span>),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 Check: run this cell to test the code above</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(findings) <span class="op">&gt;=</span> <span class="dv">3</span>, <span class="st">"need at least 3 findings"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> claim, verdict, evidence <span class="kw">in</span> findings:</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> verdict <span class="kw">in</span> (<span class="st">"ok"</span>, <span class="st">"wrong"</span>, <span class="st">"overclaim"</span>), <span class="ss">f"verdict must be one of ok / wrong / overclaim: </span><span class="sc">{</span>verdict<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> evidence.strip() <span class="kw">and</span> <span class="st">"___"</span> <span class="kw">not</span> <span class="kw">in</span> evidence, <span class="st">"every finding needs evidence"</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"✅ </span><span class="sc">{</span><span class="bu">len</span>(findings)<span class="sc">}</span><span class="ss"> findings:"</span>, {v: <span class="bu">sum</span>(f[<span class="dv">1</span>] <span class="op">==</span> v <span class="cf">for</span> f <span class="kw">in</span> findings) <span class="cf">for</span> v <span class="kw">in</span> (<span class="st">"ok"</span>, <span class="st">"wrong"</span>, <span class="st">"overclaim"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ 3 findings: {'ok': 1, 'wrong': 0, 'overclaim': 2}</code></pre>
+</section>
+<section id="improve-the-prompt" class="level2">
+<h2 class="anchored" data-anchor-id="improve-the-prompt">Improve the prompt</h2>
+<p>The first prompt did not tell Gemini that the data is observational, and it did not give Gemini the within-group tables. Write a new prompt that fixes the problems you found, with 3 parts:</p>
+<ol type="1">
+<li><strong>Context:</strong> where the data comes from and who got each measure</li>
+<li><strong>Rules:</strong> e.g.&nbsp;use only the numbers given; no causal claims without evidence</li>
+<li><strong>Output:</strong> what kind of report you want and what it must contain</li>
+</ol>
+<p>Your prompt is the evidence for the Exercise indicator “write AI instructions that fit the problem”.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># what Gemini gets: the summary + within-group tables</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> df.groupby([<span class="st">"filed_late_before"</span>, <span class="st">"reminder_letter"</span>])[<span class="st">"arrears"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>ages <span class="op">=</span> df.pivot_table(index<span class="op">=</span><span class="st">"age_band"</span>, columns<span class="op">=</span><span class="st">"size"</span>, values<span class="op">=</span><span class="st">"arrears"</span>, observed<span class="op">=</span><span class="va">True</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>context <span class="op">=</span> (<span class="ss">f"</span><span class="sc">{</span>summary<span class="sc">}</span><span class="ch">\n\n</span><span class="ss">arrears rate by filed_late_before x reminder_letter:</span><span class="ch">\n</span><span class="sc">{</span>letters<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>           <span class="ss">f"</span><span class="ch">\n\n</span><span class="ss">arrears rate by years-operating band x size:</span><span class="ch">\n</span><span class="sc">{</span>ages<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(context)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>{'size': {'medium': 6.0, 'micro': 10.7, 'small': 7.1}, 'sector': {'CONSTR': 14.2, 'FOOD': 10.2, 'MANUF': 7.6, 'RETAIL': 7.5, 'SERVICE': 8.2, 'TRANSPORT': 7.4}, 'region': {'CENTRAL': 9.0, 'EAST': 8.3, 'NORTH': 9.5, 'NORTHEAST': 9.4, 'SOUTH': 8.6}, 'e_filing': {0: 13.1, 1: 6.3}, 'reminder_letter': {0: 8.1, 1: 10.5}, 'overall': 9.0}
+
+arrears rate by filed_late_before x reminder_letter:
+filed_late_before  reminder_letter
+False              0                  0.056
+                   1                  0.034
+True               0                  0.162
+                   1                  0.118
+Name: arrears, dtype: float64
+
+arrears rate by years-operating band x size:
+size      medium  micro  small
+age_band                      
+&lt;3y        0.000  0.118  0.137
+3-8y       0.077  0.110  0.101
+8y+        0.057  0.057  0.046</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✏️ </span><span class="al">TODO</span><span class="co"> 2: write a new prompt with context, rules and the output you want</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>better_prompt <span class="op">=</span> <span class="st">"___"</span>  <span class="co"># fill in your prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>better_prompt <span class="op">=</span> <span class="st">"You are a data analyst at a tax office. This data is observational: reminder letters went to businesses that had filed late before, and most micro businesses are young. From the arrears rates (%) and the within-group tables below, write a one-paragraph report for management. Rules: use only the numbers given; do not call anything a cause unless the within-group tables support it; say clearly which findings are only associations and which need further testing; then propose three measures and say how you would measure each one's effect."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 🔎 Check: run this cell to test the code above</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"___"</span> <span class="kw">not</span> <span class="kw">in</span> better_prompt <span class="kw">and</span> <span class="bu">len</span>(better_prompt) <span class="op">&gt;=</span> <span class="dv">150</span>, <span class="st">"the prompt must be long enough to give context and rules"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"✅ prompt:"</span>, <span class="bu">len</span>(better_prompt), <span class="st">"characters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>✅ prompt: 540 characters</code></pre>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 Task for Gemini · google.colab.ai in code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run this cell in Colab: send your new prompt with the within-group tables to Gemini.</p>
+<p><strong>Prompt:</strong></p>
+<pre class="text"><code>You are a data analyst at a tax office. This data is observational: reminder letters went to businesses that had filed late before, and most micro businesses are young. From the arrears rates (%) and the within-group tables below, write a one-paragraph report for management. Rules: use only the numbers given; do not call anything a cause unless the within-group tables support it; say clearly which findings are only associations and which need further testing; then propose three measures and say how you would measure each one's effect.</code></pre>
+<p><strong>Check Gemini’s answer:</strong></p>
+<ul>
+<li>Given context and within-group tables, Gemini usually uses them correctly, but every number still needs checking.</li>
+<li>Quotes rates from tiny groups without their size, e.g.&nbsp;medium firms under 3 years at 0.0% (only 34 firms).</li>
+<li>Some runs propose a before-and-after measurement with no control group, which cannot separate the measure’s effect from other changes.</li>
+<li>Ignores the requested format (one paragraph became a paragraph plus a long list) and uses strong words such as “demonstrates”.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show reference code
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>report2 <span class="op">=</span> ai.generate_text(better_prompt <span class="op">+</span> <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span> <span class="op">+</span> context, model_name<span class="op">=</span><span class="st">"google/gemini-3.8-flash"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><em>output of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)</em></p>
+<pre class="text lab-output"><code>**Management Report**
+Across the tax base, the overall arrears rate is 9.0%, with observational associations indicating elevated arrears among non-e-filers (13.1% vs. 6.3% for e-filers), specific sectors such as CONSTR (14.2%) and FOOD (10.2%) relative to TRANSPORT (7.4%), and regional variance ranging from 8.3% in EAST to 9.5% in NORTH (alongside SOUTH at 8.6%, CENTRAL at 9.0%, and NORTHEAST at 9.4%). While an aggregate view suggests reminder letters correlate with higher arrears (10.5% vs. 8.1% without letters), conditioning on filing history demonstrates that this is an artifact of targeted delivery: reminder letters are associated with lower arrears among both prior non-late filers (3.4% with letters vs. 5.6% without) and prior late filers (11.8% with letters vs. 16.2% without). Similarly, the higher aggregate arrears rate for micro enterprises (10.7%) and small enterprises (7.1%) compared to medium enterprises (6.0%) is confounded by firm age, as arrears drop substantially across all categories once businesses reach 8y+ operating history (medium at 5.7%, micro at 5.7%, and small at 4.6%) compared to those operating &lt;3y (micro at 11.8%, small at 13.7%, and medium at 0.0%). The relationships observed for e-filing, sector, and region are purely observational associations, and because all current data are observational, no definitive causal claims can be made; therefore, the true causal effects of reminder letters, e-filing adoption, and age-targeted interventions require further experimental testing.
+
+***
+
+**Proposed Measures and Impact Evaluation**
+
+1. **Randomized Expansion of Reminder Letters**
+* *Measure:* Roll out reminder letters using a randomized controlled trial (RCT), stratifying by prior late-filing status so that half of eligible businesses in each stratum receive a letter and half do not.
+* *How to measure effect:* Calculate the difference in arrears rates between the treatment (letter) and control (no letter) groups within both prior late filers and non-late filers to confirm the true causal reduction in arrears.
+
+2. **Targeted Onboarding Program for New Businesses (&lt;3 Years Old)**
+* *Measure:* Deploy structured tax compliance assistance specifically to businesses under 3 years old, focusing heavily on micro and small firms where arrears exceed 11%.
+* *How to measure effect:* Implement the program using a randomized rollout (A/B testing) among newly registered businesses, tracking and comparing the 12-month arrears rate of supported firms against an unassisted control cohort.
+
+3. **E-Filing Promotion and Assistance Campaign**
+* *Measure:* Provide dedicated outreach and technical onboarding to transition paper filers (currently showing a 13.1% arrears rate) to digital filing (6.3% arrears rate).
+* *How to measure effect:* Randomly assign targeted non-e-filing businesses to either receive digital transition support or standard processing, measuring whether adopting e-filing causally decreases arrears rates relative to the control group.</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a real Gemini report from the new prompt (used if Gemini cannot be called)</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>sample_report2 <span class="op">=</span> <span class="st">"""**Management Report**</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">Across the tax base, the overall arrears rate is 9.0%, with observational associations indicating elevated arrears among non-e-filers (13.1% vs. 6.3</span><span class="sc">% f</span><span class="st">or e-filers), specific sectors such as CONSTR (14.2%) and FOOD (10.2%) relative to TRANSPORT (7.4%), and regional variance ranging from 8.3</span><span class="sc">% i</span><span class="st">n EAST to 9.5</span><span class="sc">% i</span><span class="st">n NORTH (alongside SOUTH at 8.6%, CENTRAL at 9.0%, and NORTHEAST at 9.4%). While an aggregate view suggests reminder letters correlate with higher arrears (10.5% vs. 8.1% without letters), conditioning on filing history demonstrates that this is an artifact of targeted delivery: reminder letters are associated with lower arrears among both prior non-late filers (3.4% with letters vs. 5.6% without) and prior late filers (11.8% with letters vs. 16.2% without). Similarly, the higher aggregate arrears rate for micro enterprises (10.7%) and small enterprises (7.1%) compared to medium enterprises (6.0%) is confounded by firm age, as arrears drop substantially across all categories once businesses reach 8y+ operating history (medium at 5.7%, micro at 5.7%, and small at 4.6%) compared to those operating &lt;3y (micro at 11.8%, small at 13.7%, and medium at 0.0%). The relationships observed for e-filing, sector, and region are purely observational associations, and because all current data are observational, no definitive causal claims can be made; therefore, the true causal effects of reminder letters, e-filing adoption, and age-targeted interventions require further experimental testing.</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="st">***</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="st">**Proposed Measures and Impact Evaluation**</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="st">1. **Randomized Expansion of Reminder Letters**</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="st">* *Measure:* Roll out reminder letters using a randomized controlled trial (RCT), stratifying by prior late-filing status so that half of eligible businesses in each stratum receive a letter and half do not.</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="st">* *How to measure effect:* Calculate the difference in arrears rates between the treatment (letter) and control (no letter) groups within both prior late filers and non-late filers to confirm the true causal reduction in arrears.</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="st">2. **Targeted Onboarding Program for New Businesses (&lt;3 Years Old)**</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="st">* *Measure:* Deploy structured tax compliance assistance specifically to businesses under 3 years old, focusing heavily on micro and small firms where arrears exceed 11%.</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="st">* *How to measure effect:* Implement the program using a randomized rollout (A/B testing) among newly registered businesses, tracking and comparing the 12-month arrears rate of supported firms against an unassisted control cohort.</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="st">3. **E-Filing Promotion and Assistance Campaign**</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="st">* *Measure:* Provide dedicated outreach and technical onboarding to transition paper filers (currently showing a 13.1% arrears rate) to digital filing (6.3% arrears rate).</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="st">* *How to measure effect:* Randomly assign targeted non-e-filing businesses to either receive digital transition support or standard processing, measuring whether adopting e-filing causally decreases arrears rates relative to the control group."""</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"report2"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    report2 <span class="op">=</span> sample_report2</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a><span class="co"># causal words in the new report: read the sentence around each, do not just count</span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> w <span class="kw">in</span> causal:</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> re.finditer(re.escape(w), report2.lower()):</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"⚠️"</span>, w, <span class="st">"→ …"</span> <span class="op">+</span> report2[<span class="bu">max</span>(<span class="dv">0</span>, m.start() <span class="op">-</span> <span class="dv">50</span>):m.end() <span class="op">+</span> <span class="dv">50</span>].replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>) <span class="op">+</span> <span class="st">"…"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text lab-output"><code>⚠️ cause → …gion are purely observational associations, and because all current data are observational, no definitive…
+⚠️ because → …region are purely observational associations, and because all current data are observational, no definitive…</code></pre>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>🤔 Think first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Compare the new report with the old one: does Gemini still claim more than the evidence anywhere? Can a better prompt replace checking?</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Much better: given the context and the within-group tables, Gemini itself says letters go with lower arrears in both groups and that micro size overlaps with firm age. Still to check: it quotes rates from tiny groups without their size, some runs propose a before-and-after measurement with no control group, and it ignores the requested format. The new report uses causal words <em>more</em> often, in sentences like “no causal claims can be made”, so counting words decides nothing: read the sentence. A better prompt reduces mistakes but cannot replace checking: every number must still be recomputed and every claim compared with the evidence.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>An AI report reads well, but <strong>every number must be checkable</strong> and <strong>every “causes” needs causal evidence</strong>.</li>
+<li>Giving a measure (letters, SMS) to the high-risk group first makes it look useless in a naive comparison.</li>
+<li>NIST AI 600-1 lists confabulation (confident but false output) as a main GenAI risk: a person must check before a decision.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Language switch: the Thai book is at the site root, the English book at /en/ with the same page paths. -->
+<style>
+  .lang-switch { display: inline-block; margin: .4rem 0 .2rem; padding: .15rem .6rem; border: 1px solid var(--bs-border-color, #dee2e6);
+                 border-radius: 999px; font-size: .85rem; text-decoration: none; }
+  .lang-switch:hover { background: var(--bs-tertiary-bg, #f1f3f5); }
+</style>
+<script>
+(function () {
+  var lib = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+  if (!lib) return;
+  var root = (lib.src || lib.href).split('site_libs/')[0];          // …/agentic-ai-students/  or  …/en/
+  var isEn = /\/en\/$/.test(root);
+  var page = location.href.split('#')[0].slice(root.length);        // ch19/19-1-workflow-patterns/index.html
+  var other = isEn ? root.replace(/en\/$/, '') + page : root + 'en/' + page;
+  var a = document.createElement('a');
+  a.className = 'lang-switch';
+  a.href = other;
+  a.lang = isEn ? 'th' : 'en';
+  a.textContent = isEn ? '🇹🇭 ภาษาไทย' : '🇬🇧 English';
+  var spot = document.querySelector('.sidebar-header') || document.querySelector('#title-block-header') || document.body;
+  spot.appendChild(a);
+  // A page that exists in one language only (e.g. the Thai coding demo) → link to the other book's home.
+  fetch(other, { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) a.href = isEn ? root.replace(/en\/$/, '') : root + 'en/';
+  }).catch(function () {});
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../m1-genai-data-science/m1-lab3-features-leakage.html" class="pagination-link" aria-label="Lab 3: A PM2.5 forecast that is too good to be true (data leakage)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../m2-predictive-modeling/index.html" class="pagination-link" aria-label="Module 2: Advanced AI Predictive Modeling">
+        <span class="nav-page-text"><span class="chapter-title">Module 2: Advanced AI Predictive Modeling</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

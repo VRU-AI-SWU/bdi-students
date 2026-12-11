@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 1: Advanced Data Science with Generative AI – Advanced AI-Driven Data Science &amp; Decision Intelligence</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../m1-genai-data-science/m1-lab1-framing-eda.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f027947b9a1ac2c728fc5f45bfe14c04.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../assets/home.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">Day 1</a></li><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html"><span class="chapter-title">Module 1: Advanced Data Science with Generative AI</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Advanced AI-Driven Data Science &amp; Decision Intelligence</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/VRU-AI-SWU/bdi-students" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Day 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Module 1: Advanced Data Science with Generative AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab1-framing-eda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Frame the question, then explore the data with Gemini</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab2-validation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Four “unusual” groups: how many are real?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab3-features-leakage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m1-genai-data-science/m1-lab4-verify-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: Check a report Gemini wrote (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 2: Advanced AI Predictive Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Human + AI Predictive Modeling Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Day 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m3-forecasting/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 3: AI-Enhanced Forecasting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m4-causal-whatif/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 4: Causal Thinking &amp; What-if Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../w2-forecast-scenario/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: AI Forecasting &amp; Scenario Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Day 3</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m5-prescriptive/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 5: AI-Powered Prescriptive Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m6-responsible-decisions/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Module 6: Explainable &amp; Responsible AI Decisions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Capstone: AI Decision Intelligence Challenge</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#running-example-retail-sales" id="toc-running-example-retail-sales" class="nav-link" data-scroll-target="#running-example-retail-sales">Running example: retail sales</a></li>
+  <li><a href="#frame-the-question-analytical-problem-framing" id="toc-frame-the-question-analytical-problem-framing" class="nav-link" data-scroll-target="#frame-the-question-analytical-problem-framing">1. Frame the question (Analytical Problem Framing)</a></li>
+  <li><a href="#ai-assisted-eda-and-hypotheses" id="toc-ai-assisted-eda-and-hypotheses" class="nav-link" data-scroll-target="#ai-assisted-eda-and-hypotheses">2. AI-assisted EDA and hypotheses</a>
+  <ul class="collapse">
+  <li><a href="#the-ai-is-fast" id="toc-the-ai-is-fast" class="nav-link" data-scroll-target="#the-ai-is-fast">The AI is fast</a></li>
+  <li><a href="#the-ai-overclaims-just-as-easily" id="toc-the-ai-overclaims-just-as-easily" class="nav-link" data-scroll-target="#the-ai-overclaims-just-as-easily">The AI overclaims just as easily</a></li>
+  </ul></li>
+  <li><a href="#ai-assisted-feature-exploration" id="toc-ai-assisted-feature-exploration" class="nav-link" data-scroll-target="#ai-assisted-feature-exploration">3. AI-assisted feature exploration</a></li>
+  <li><a href="#statistical-validation" id="toc-statistical-validation" class="nav-link" data-scroll-target="#statistical-validation">4. Statistical validation</a></li>
+  <li><a href="#data-leakage-and-analytical-bias" id="toc-data-leakage-and-analytical-bias" class="nav-link" data-scroll-target="#data-leakage-and-analytical-bias">5. Data leakage and analytical bias</a></li>
+  <li><a href="#verifying-ai-generated-analysis" id="toc-verifying-ai-generated-analysis" class="nav-link" data-scroll-target="#verifying-ai-generated-analysis">6. Verifying AI-generated analysis</a></li>
+  <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#review-questions" id="toc-review-questions" class="nav-link" data-scroll-target="#review-questions">Review questions</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: closing the module</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">Day 1</a></li><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html"><span class="chapter-title">Module 1: Advanced Data Science with Generative AI</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Module 1: Advanced Data Science with Generative AI</span></h1>
+<p class="subtitle lead">Day 1 · 2 hours (25 min talk + 95 min labs)</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
+<p>Generative AI writes exploration code, proposes hypotheses and drafts reports much faster than we can. It also frames the wrong question, claims more than the evidence shows and gets statistics wrong just as fluently. This module practises an analysis loop where <strong>the AI proposes and a person checks</strong>, from framing the question to the final report.</p>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>After this module you will be able to</p>
+<ol type="1">
+<li>turn a manager’s question into analytical questions and name the type of each</li>
+<li>use Gemini in Colab to explore data, propose hypotheses and suggest features, and check the results with code</li>
+<li>check statistical results when many tests were run, and confirm them on data not used yet</li>
+<li>find and prevent data leakage and selection bias</li>
+<li>check a report an AI wrote and point out its mistakes with evidence</li>
+</ol>
+</section>
+<section id="running-example-retail-sales" class="level2">
+<h2 class="anchored" data-anchor-id="running-example-retail-sales">Running example: retail sales</h2>
+<p>This page uses <strong>simulated dataset D</strong> (<code>retail.csv</code>): weekly sales of 20 stores of a fictional chain, 2023–2025 (3,140 rows), with columns <code>store</code>, <code>region</code>, <code>week</code>, <code>sales_mthb</code> (million THB), <code>promo</code>, <code>holiday</code>, <code>temp_c</code>. Every number on this page was computed from that file. The labs use the other datasets (A, B, C, E).</p>
+<p>The manager asks: <strong>“Which stores sold less this year, why, and should we run more promotions?”</strong></p>
+</section>
+<section id="frame-the-question-analytical-problem-framing" class="level2">
+<h2 class="anchored" data-anchor-id="frame-the-question-analytical-problem-framing">1. Frame the question (Analytical Problem Framing)</h2>
+<p>One sentence from a manager often holds several types of question, and each type needs a different kind of evidence. Leek &amp; Peng (2015) point out that the most common mistake is <strong>answering one type of question with the method for another</strong>, for example answering a causal question with a correlation.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sub-question</th>
+<th>Type</th>
+<th>Can our data answer it?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Which stores’ sales fell most in 2025?</td>
+<td>descriptive</td>
+<td>yes, directly</td>
+</tr>
+<tr class="even">
+<td>How much will each store sell next week?</td>
+<td>predictive</td>
+<td>yes, using only what is known before the forecast date</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong> did sales fall?</td>
+<td>causal</td>
+<td>partly: needs an event with a known date and a comparison group</td>
+</tr>
+<tr class="even">
+<td>How much would sales rise with more promotions?</td>
+<td>causal (what-if)</td>
+<td>careful: promotions were not random (see section 2)</td>
+</tr>
+</tbody>
+</table>
+<p>Before analysing, write down three things (Google, <em>ML Problem Framing</em>): the output you need, the decision it will feed, and how you will measure success.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  Q["Manager's question"] --&gt; F["Split into sub-questions&lt;br/&gt;+ name each type"]
+  F --&gt; A["Gemini proposes&lt;br/&gt;code / hypotheses / features"]
+  A --&gt; V{"A person checks&lt;br/&gt;numbers · statistics · claims"}
+  V -- pass --&gt; R["Conclude only what&lt;br/&gt;the evidence supports"]
+  V -- fail --&gt; A
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="ai-assisted-eda-and-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-eda-and-hypotheses">2. AI-assisted EDA and hypotheses</h2>
+<section id="the-ai-is-fast" class="level3">
+<h3 class="anchored" data-anchor-id="the-ai-is-fast">The AI is fast</h3>
+<p>Ask Gemini to compare each store’s average weekly sales in 2025 with 2024 and you get an overview in seconds:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Store</th>
+<th>2024 (M THB/week)</th>
+<th>2025</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S11</td>
+<td>1.659</td>
+<td>1.375</td>
+<td>−17.2%</td>
+</tr>
+<tr class="even">
+<td>S17</td>
+<td>1.512</td>
+<td>1.332</td>
+<td>−11.9%</td>
+</tr>
+<tr class="odd">
+<td>S04</td>
+<td>1.623</td>
+<td>1.503</td>
+<td>−7.4%</td>
+</tr>
+<tr class="even">
+<td>the other 17 stores</td>
+<td></td>
+<td></td>
+<td>−3.6% to +6.9% (median +1.6%)</td>
+</tr>
+<tr class="odd">
+<td><strong>whole chain</strong></td>
+<td></td>
+<td></td>
+<td><strong>−0.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The chain total barely moved, yet three stores fell clearly: <strong>a total can hide problems in a few stores.</strong> The next question is what happened to those three and when it started (S11, for example, fell from 1.61 to 1.41 M THB a week after early February 2025). The data cannot say <em>why</em>; you have to ask people on the ground, e.g.&nbsp;whether a competitor opened nearby.</p>
+</section>
+<section id="the-ai-overclaims-just-as-easily" class="level3">
+<h3 class="anchored" data-anchor-id="the-ai-overclaims-just-as-easily">The AI overclaims just as easily</h3>
+<p><strong>A hypothesis that looks proven:</strong> ask Gemini whether the weather matters and it may run a regression and report “each 1 °C adds 1.5% to sales (p &lt; 10⁻⁸⁰)”. That sounds solid, but comparing within the same week (removing the season) leaves <strong>0.03% per °C (p = 0.85)</strong>. Temperature simply moves with the season, as sales do. A tiny p-value does not make something a cause.</p>
+<p><strong>A measure that was not random:</strong> comparing directly, promotion weeks sell <strong>×1.098</strong> more (9.8%). But the chain runs promotions more often in slow periods (35% of weeks in October–January against 17% in other months). Comparing within the same store and week, the lift is <strong>×1.117</strong> (95% CI 1.110–1.124). The direct comparison <em>understates</em> the promotion’s effect, because promotion weeks were different to begin with.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Still not a proven causal effect
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>×1.117 is better than the direct comparison because store and week are held fixed, but there may be other reasons the chain chose those weeks. Module 4 covers how to estimate causal effects properly.</p>
+</div>
+</div>
+<p>Benchmarks of AI agents that analyse data on their own confirm the need to check: in DiscoveryBench (Majumder et al., 2025) the best system recovered the correct data-driven finding only about 25% of the time.</p>
+<p><strong>In the labs:</strong> <a href="../m1-genai-data-science/m1-lab1-framing-eda.html">Lab 1</a> uses hospital appointments (A). Learners ask Gemini for 5 hypotheses and find that patients who got an SMS reminder missed <em>more</em> appointments (23.3% vs 20.2%), because the hospital texted high-risk patients first.</p>
+</section>
+</section>
+<section id="ai-assisted-feature-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-feature-exploration">3. AI-assisted feature exploration</h2>
+<p>LLMs suggest good features because they understand what the columns mean (see CAAFE, Hollmann et al., 2023). But every feature must pass one question: <strong>“on the day of the forecast, do we know this value yet?”</strong></p>
+<p>Example: forecasting each store’s sales next week</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature an AI might suggest</th>
+<th>Known before the forecast?</th>
+<th>Use it?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sales in the last 4 weeks</td>
+<td>yes</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>promotion / holiday next week</td>
+<td>yes, if planned ahead</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>the month’s average sales (including the target week)</td>
+<td>no</td>
+<td>❌ leakage</td>
+</tr>
+<tr class="even">
+<td>next week’s actual temperature</td>
+<td>no (only the weather forecast)</td>
+<td>⚠️ use the forecast instead</td>
+</tr>
+</tbody>
+</table>
+<p>Whether a new feature helps is measured on test data, not taken from the AI’s explanation. In <a href="../m1-genai-data-science/m1-lab3-features-leakage.html">Lab 3</a> Gemini says its features “help the forecast”; measured, MAE only goes from 5.89 to 5.83 µg/m³.</p>
+</section>
+<section id="statistical-validation" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-validation">4. Statistical validation</h2>
+<p>Test 20 stores at the 0.05 level and, even if no store really changed, you expect about one “significant drop” by chance. The more ways an AI slices the data (region × period × product), the more hidden tests there are (Gelman &amp; Loken call this the <em>garden of forking paths</em>).</p>
+<p>Always:</p>
+<ol type="1">
+<li><strong>count every test</strong> you tried, not only the ones you report</li>
+<li><strong>correct for multiple testing</strong> with Holm (controls FWER) or Benjamini–Hochberg (controls FDR); see ISLP chapter 13</li>
+<li><strong>confirm on data you have not looked at</strong>, e.g.&nbsp;explore one year and confirm on another</li>
+</ol>
+<p>In dataset D, testing each store for lower sales in 2025 than in 2024 gives p &lt; 0.05 for three stores (S04, S11, S17), and <strong>all three survive BH</strong>. That makes the result more credible than one that disappears after correction, but it still says only that sales fell, not why.</p>
+<p><strong>In the labs:</strong> in <a href="../m1-genai-data-science/m1-lab2-validation.html">Lab 2</a> Gemini tests 40 cells and finds 4 with p &lt; 0.05, without mentioning multiple testing. After BH one remains, and the next year’s data confirms two.</p>
+</section>
+<section id="data-leakage-and-analytical-bias" class="level2">
+<h2 class="anchored" data-anchor-id="data-leakage-and-analytical-bias">5. Data leakage and analytical bias</h2>
+<p><strong>Data leakage</strong> means the model sees information it will not have in real use, so its evaluation looks better than it is. Kapoor &amp; Narayanan (2023) found it in ML-based research across many fields and grouped its causes. Common ones:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Example in the retail data</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a feature that uses the future</td>
+<td>the month’s average including the target week</td>
+<td>ask of every feature whether it is known before the decision</td>
+</tr>
+<tr class="even">
+<td>a random train/test split on a time series</td>
+<td>random test weeks, so the model sees the weeks before and after</td>
+<td>split by time: train on the past, test on the future</td>
+</tr>
+<tr class="odd">
+<td>preprocessing before the split</td>
+<td>scaling sales by the 3-year mean</td>
+<td>put every step in a <code>Pipeline</code> fitted on the training data only</td>
+</tr>
+<tr class="even">
+<td>duplicates across train and test</td>
+<td>the same store-week on both sides</td>
+<td>check for repeated keys</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The first warning sign:</strong> a result that is too good, far better than a simple baseline such as “last week’s sales”.</p>
+<p><strong>Analytical bias</strong> comes not only from wrong code but from how the data came to be (Suresh &amp; Guttag, 2021), such as promotions the chain chose to run in slow weeks (section 2), or data kept only for stores still open (closed stores vanish). Twenty-nine teams given the same data still reached very different conclusions (Silberzahn et al., 2018), so analysis choices must be written down where others can check them.</p>
+<p><strong>In the labs:</strong> in <a href="../m1-genai-data-science/m1-lab3-features-leakage.html">Lab 3</a> a leaky 7-day PM2.5 forecast scores MAE 1.95; without future features and with a time split it scores 5.89, only a little better than the baseline (6.11).</p>
+</section>
+<section id="verifying-ai-generated-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="verifying-ai-generated-analysis">6. Verifying AI-generated analysis</h2>
+<p>NIST AI 600-1 lists <em>confabulation</em> (confident but false output) as a main GenAI risk. An AI analysis should pass a 4-point checklist before it informs a decision:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>What to check</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Numbers</td>
+<td>every number matches the data</td>
+<td>recompute with your own code</td>
+</tr>
+<tr class="even">
+<td>2. Method</td>
+<td>the statistics are right (number of tests, data split)</td>
+<td>read the code and run it again</td>
+</tr>
+<tr class="odd">
+<td>3. Claims</td>
+<td>nothing goes beyond the evidence</td>
+<td>find causal words (“causes”, “because”, “reduces”) and ask what the evidence is</td>
+</tr>
+<tr class="even">
+<td>4. Consequences</td>
+<td>who is harmed if the recommendation is wrong</td>
+<td>think about the groups selected and not selected</td>
+</tr>
+</tbody>
+</table>
+<p>In our real run (2026-12-11), the tax report Gemini wrote had <strong>every number right</strong>, yet all 3 runs called reminder letters “ineffective” from a direct comparison, although the letters went to businesses that had filed late before. Point 1 passes; point 3 fails. See the real report and how to check it in <a href="../m1-genai-data-science/m1-lab4-verify-ai.html">Lab 4</a>.</p>
+</section>
+<section id="labs" class="level2">
+<h2 class="anchored" data-anchor-id="labs">Labs</h2>
+<p>Every lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page only when you are stuck.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Lab</th>
+<th>📖 Read on the web</th>
+<th>✏️ Starter</th>
+<th>✅ Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1: Frame the question, then explore the data with Gemini · 25 min · dataset A</td>
+<td><a href="../m1-genai-data-science/m1-lab1-framing-eda.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab1-framing-eda.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: Four “unusual” groups: how many are real? · 20 min · dataset B</td>
+<td><a href="../m1-genai-data-science/m1-lab2-validation.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab2-validation.en.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: A PM2.5 forecast that is too good to be true · 25 min · dataset E</td>
+<td><a href="../m1-genai-data-science/m1-lab3-features-leakage.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: Check a report Gemini wrote (Exercise) · 25 min · dataset C</td>
+<td><a href="../m1-genai-data-science/m1-lab4-verify-ai.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.en.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+<p>Datasets A–D are simulated and do not come from any real organisation. Dataset E is modelled air-quality data from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not station measurements.</p>
+<p><strong>Exercise (category 2, 15%):</strong> Lab 4 is the assessed exercise. Hand in at least 3 findings, each with evidence, plus your improved prompt and Gemini’s new answer.</p>
+</section>
+<section id="review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="review-questions">Review questions</h2>
+<ol type="1">
+<li>The manager asks “should we run more promotions?” How would you split it into sub-questions, and what type is each?</li>
+<li>Why does a direct comparison of promotion and non-promotion weeks give a smaller lift than a comparison within the same store and week?</li>
+<li>A regression says temperature affects sales with p &lt; 10⁻⁸⁰. Why can we still not conclude that hot weather boosts sales?</li>
+<li>An AI slices the data into 5 regions × 12 months and reports only the cells with p &lt; 0.05. What do you ask next?</li>
+<li>Can “this month’s average sales” be a feature for forecasting next week’s sales? Why?</li>
+<li>How can an AI report with every number right still be wrong?</li>
+</ol>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>Yu &amp; Barter, <em>Veridical Data Science</em>, chapters 2–3 (the data science life cycle, framing) and 5 (EDA) · <a href="https://vdsbook.com" class="uri">https://vdsbook.com</a></li>
+<li>Leek &amp; Peng (2015), “What is the question?”, <em>Science</em> 347(6228) · <a href="https://doi.org/10.1126/science.aaa6146" class="uri">https://doi.org/10.1126/science.aaa6146</a></li>
+<li>Google, <em>Introduction to ML Problem Framing</em> · <a href="https://developers.google.com/machine-learning/problem-framing" class="uri">https://developers.google.com/machine-learning/problem-framing</a></li>
+<li>Majumder et al.&nbsp;(2025), “DiscoveryBench”, ICLR 2025 · <a href="https://arxiv.org/abs/2407.01725" class="uri">https://arxiv.org/abs/2407.01725</a></li>
+<li>Hollmann, Müller &amp; Hutter (2023), “CAAFE”, NeurIPS 2023 · <a href="https://arxiv.org/abs/2305.03403" class="uri">https://arxiv.org/abs/2305.03403</a></li>
+<li>James et al.&nbsp;(2023), <em>ISLP</em>, chapter 13 “Multiple Testing” · <a href="https://www.statlearning.com" class="uri">https://www.statlearning.com</a></li>
+<li>Gelman &amp; Loken (2014), “The Statistical Crisis in Science”, <em>American Scientist</em> 102</li>
+<li>Kapoor &amp; Narayanan (2023), “Leakage and the reproducibility crisis in ML-based science”, <em>Patterns</em> 4(9) · <a href="https://doi.org/10.1016/j.patter.2023.100804" class="uri">https://doi.org/10.1016/j.patter.2023.100804</a></li>
+<li>scikit-learn User Guide §12 “Common pitfalls and recommended practices” · <a href="https://scikit-learn.org/stable/common_pitfalls.html" class="uri">https://scikit-learn.org/stable/common_pitfalls.html</a></li>
+<li>Suresh &amp; Guttag (2021), “A Framework for Understanding Sources of Harm throughout the ML Life Cycle”, EAAMO ’21 · <a href="https://arxiv.org/abs/1901.10002" class="uri">https://arxiv.org/abs/1901.10002</a></li>
+<li>Silberzahn et al.&nbsp;(2018), “Many analysts, one data set”, <em>AMPPS</em> 1(3) · <a href="https://doi.org/10.1177/2515245917747646" class="uri">https://doi.org/10.1177/2515245917747646</a></li>
+<li>NIST AI 600-1 (2024), <em>Generative AI Profile</em> · <a href="https://doi.org/10.6028/NIST.AI.600-1" class="uri">https://doi.org/10.6028/NIST.AI.600-1</a></li>
+</ul>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>5 points to remember
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Start from the type of question</strong> (descriptive / predictive / causal) before choosing a method. A manager’s question is often causal and must be split into questions the data can answer (<a href="../m1-genai-data-science/m1-lab1-framing-eda.html">Lab 1</a>).</li>
+<li><strong>Every number an AI quotes must be reproducible</strong>, and a difference between groups in observational data may come from confounding, such as texting high-risk patients first (<a href="../m1-genai-data-science/m1-lab1-framing-eda.html">Lab 1</a>).</li>
+<li><strong>Testing many groups means reporting how many tests you ran</strong>: correct for multiple testing (Holm / BH) and confirm on data you have not looked at (<a href="../m1-genai-data-science/m1-lab2-validation.html">Lab 2</a>).</li>
+<li><strong>A result that is too good is a sign of data leakage</strong>: every feature must be known on the day of the decision; split by time; compare with a baseline (<a href="../m1-genai-data-science/m1-lab3-features-leakage.html">Lab 3</a>).</li>
+<li><strong>Check an AI report with a 4-point checklist</strong>: numbers, statistics, conclusions beyond the evidence, consequences of the recommendations (<a href="../m1-genai-data-science/m1-lab4-verify-ai.html">Lab 4</a>).</li>
+</ol>
+</div>
+</div>
+<p><strong>After this module you should be able to</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">turn a manager’s question into analytical questions and say which ones your data can answer</label></li>
+<li><label><input type="checkbox">prompt Gemini to explore data, then check its numbers and conclusions with code</label></li>
+<li><label><input type="checkbox">explain why a difference between groups is not yet causal evidence</label></li>
+<li><label><input type="checkbox">correct for multiple testing and keep exploration data apart from confirmation data</label></li>
+<li><label><input type="checkbox">find features that leak future information, and evaluate a model with a time-based split</label></li>
+</ul>
+<p><strong>Common mistakes</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You see</th>
+<th>Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“The group that got measure X has more problems, so X does not work”</td>
+<td>who decided which group got X?</td>
+</tr>
+<tr class="even">
+<td>“We found 4 significant groups”</td>
+<td>how many groups were tested, and does it replicate on new data?</td>
+</tr>
+<tr class="odd">
+<td>“The model is 3 times more accurate than the old method”</td>
+<td>which features are known before the decision day, and how was the test set split?</td>
+</tr>
+<tr class="even">
+<td>a fluent, confident AI report</td>
+<td>where does each number come from, and what evidence backs each “causes”?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Next:</strong> Module 2 builds on today (splitting data correctly, no leakage, comparing with a baseline) to build and evaluate predictive models properly.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Language switch: the Thai book is at the site root, the English book at /en/ with the same page paths. -->
+<style>
+  .lang-switch { display: inline-block; margin: .4rem 0 .2rem; padding: .15rem .6rem; border: 1px solid var(--bs-border-color, #dee2e6);
+                 border-radius: 999px; font-size: .85rem; text-decoration: none; }
+  .lang-switch:hover { background: var(--bs-tertiary-bg, #f1f3f5); }
+</style>
+<script>
+(function () {
+  var lib = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+  if (!lib) return;
+  var root = (lib.src || lib.href).split('site_libs/')[0];          // …/agentic-ai-students/  or  …/en/
+  var isEn = /\/en\/$/.test(root);
+  var page = location.href.split('#')[0].slice(root.length);        // ch19/19-1-workflow-patterns/index.html
+  var other = isEn ? root.replace(/en\/$/, '') + page : root + 'en/' + page;
+  var a = document.createElement('a');
+  a.className = 'lang-switch';
+  a.href = other;
+  a.lang = isEn ? 'th' : 'en';
+  a.textContent = isEn ? '🇹🇭 ภาษาไทย' : '🇬🇧 English';
+  var spot = document.querySelector('.sidebar-header') || document.querySelector('#title-block-header') || document.body;
+  spot.appendChild(a);
+  // A page that exists in one language only (e.g. the Thai coding demo) → link to the other book's home.
+  fetch(other, { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) a.href = isEn ? root.replace(/en\/$/, '') : root + 'en/';
+  }).catch(function () {});
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Home">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Home</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../m1-genai-data-science/m1-lab1-framing-eda.html" class="pagination-link" aria-label="Lab 1: Frame the question, then explore the data with Gemini">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: Frame the question, then explore the data with Gemini</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

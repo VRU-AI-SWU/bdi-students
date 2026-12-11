@@ -1,0 +1,713 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ",
+    "section": "",
+    "text": "หน้าแรก",
+    "crumbs": [
+      "หน้าแรก"
+    ]
+  },
+  {
+    "objectID": "index.html#ตารางอบรม",
+    "href": "index.html#ตารางอบรม",
+    "title": "วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ",
+    "section": "ตารางอบรม",
+    "text": "ตารางอบรม\n\n\nวันที่ 1 · AI-Augmented Data Science & Predictive Analytics\nM1 วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI\nM2 การสร้างแบบจำลองพยากรณ์ขั้นสูง\nWorkshop: Human + AI Predictive Modeling Challenge\n\n\nวันที่ 2 · AI Forecasting, Causal Reasoning & Simulation\nM3 การพยากรณ์อนุกรมเวลาด้วย AI\nM4 การคิดเชิงสาเหตุและการวิเคราะห์ What-if\nWorkshop: AI Forecasting & Scenario Challenge\n\n\nวันที่ 3 · AI Decision Intelligence & Prescriptive Analytics\nM5 การวิเคราะห์เชิงแนะนำทางเลือก\nM6 การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ\nCapstone: AI Decision Intelligence Challenge",
+    "crumbs": [
+      "หน้าแรก"
+    ]
+  },
+  {
+    "objectID": "index.html#ผลลพธการเรยนร",
+    "href": "index.html#ผลลพธการเรยนร",
+    "title": "วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ",
+    "section": "ผลลัพธ์การเรียนรู้",
+    "text": "ผลลัพธ์การเรียนรู้\n\nประยุกต์ใช้ Generative AI สนับสนุนกระบวนการวิเคราะห์ข้อมูลขั้นสูง โดยตรวจสอบความถูกต้องได้\nสร้างและประเมิน Predictive/Forecasting Models สำหรับโจทย์ที่ซับซ้อน\nวิเคราะห์ความไม่แน่นอน อธิบายโมเดล และแยกข้อค้นพบเชิงความสัมพันธ์ออกจากข้อสรุปเชิงสาเหตุ\nใช้ Simulation และ Optimization เปรียบเทียบทางเลือกในการตัดสินใจ",
+    "crumbs": [
+      "หน้าแรก"
+    ]
+  },
+  {
+    "objectID": "index.html#สงทตองเตรยม",
+    "href": "index.html#สงทตองเตรยม",
+    "title": "วิทยาศาสตร์ข้อมูลขั้นสูงด้วย AI เพื่อการพยากรณ์และการตัดสินใจ",
+    "section": "สิ่งที่ต้องเตรียม",
+    "text": "สิ่งที่ต้องเตรียม\n\nบัญชี Google (อายุ 18 ปีขึ้นไป) สำหรับ Google Colab และ Gemini ใน Colab\nพื้นฐาน Python (pandas), สถิติ และ Machine Learning เบื้องต้น\n\nเนื้อหาบนเว็บนี้เผยแพร่ภายใต้ CC BY-NC-SA 4.0 · โค้ดใน notebook ใช้ MIT",
+    "crumbs": [
+      "หน้าแรก"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html",
+    "href": "m1-genai-data-science/index.html",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "",
+    "text": "วัตถุประสงค์\nGenerative AI ช่วยให้เราเขียนโค้ดสำรวจข้อมูล เสนอสมมติฐาน และร่างรายงานได้เร็วขึ้นมาก แต่ AI ก็ตั้งคำถามผิด สรุปเกินหลักฐาน และพลาดเรื่องสถิติได้คล่องเท่ากัน Module นี้ฝึกวงจรวิเคราะห์ที่ AI เสนอ แล้วมนุษย์ตรวจ ตั้งแต่ตั้งโจทย์จนถึงรายงาน\nหลังจบ module นี้ ผู้เรียนจะ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#วตถประสงค",
+    "href": "m1-genai-data-science/index.html#วตถประสงค",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "",
+    "text": "แปลงคำถามของผู้บริหารเป็นคำถามเชิงวิเคราะห์ และระบุชนิดของคำถามได้\nใช้ Gemini ใน Colab สำรวจข้อมูล เสนอสมมติฐาน และเสนอ feature พร้อมตรวจผลด้วยโค้ด\nตรวจผลทางสถิติเมื่อทดสอบหลายครั้ง และยืนยันด้วยข้อมูลที่ยังไม่ได้ใช้\nหาและป้องกัน data leakage และ bias จากการเลือกกลุ่ม\nตรวจรายงานที่ AI เขียน แล้วชี้ข้อผิดพลาดพร้อมหลักฐาน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ตวอยางตลอดทงหนา-ยอดขายรานคาปลก",
+    "href": "m1-genai-data-science/index.html#ตวอยางตลอดทงหนา-ยอดขายรานคาปลก",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "ตัวอย่างตลอดทั้งหน้า: ยอดขายร้านค้าปลีก",
+    "text": "ตัวอย่างตลอดทั้งหน้า: ยอดขายร้านค้าปลีก\nหน้านี้ใช้ ข้อมูลจำลอง D (retail.csv): ยอดขายรายสัปดาห์ของร้าน 20 สาขาในเครือสมมติ ปี 2023–2025 (3,140 แถว) มีคอลัมน์ store, region, week, sales_mthb (ล้านบาท), promo, holiday, temp_c ตัวเลขทุกตัวในหน้านี้คำนวณจากไฟล์นี้จริง ส่วน lab ใช้ชุดข้อมูลอื่น (A, B, C, E)\nผู้บริหารถามว่า: “ปีนี้ยอดขายสาขาไหนตก เพราะอะไร และควรจัดโปรโมชันเพิ่มไหม”",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ตงโจทยใหถก-analytical-problem-framing",
+    "href": "m1-genai-data-science/index.html#ตงโจทยใหถก-analytical-problem-framing",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "1. ตั้งโจทย์ให้ถูก (Analytical Problem Framing)",
+    "text": "1. ตั้งโจทย์ให้ถูก (Analytical Problem Framing)\nคำถามของผู้บริหารหนึ่งประโยคมักรวมคำถามหลายชนิด และแต่ละชนิดต้องใช้หลักฐานคนละแบบ Leek & Peng (2015) ชี้ว่าความผิดพลาดที่พบบ่อยที่สุดคือ ตอบคำถามชนิดหนึ่งด้วยวิธีของอีกชนิด เช่น ตอบคำถามเชิงสาเหตุด้วยความสัมพันธ์\n\n\n\n\n\n\n\n\nคำถามย่อย\nชนิด\nข้อมูลที่มีตอบได้ไหม\n\n\n\n\nปี 2025 สาขาไหนยอดขายลดลงมากที่สุด\ndescriptive\nได้ คำนวณตรงๆ\n\n\nสัปดาห์หน้าแต่ละสาขาจะขายได้เท่าไร\npredictive\nได้ ถ้าใช้เฉพาะข้อมูลที่รู้ก่อนวันพยากรณ์\n\n\nยอดขายตก เพราะอะไร\ncausal\nได้บางส่วน ต้องมีเหตุการณ์ที่รู้วันเกิด และกลุ่มเปรียบเทียบ\n\n\nถ้าจัดโปรโมชันเพิ่ม ยอดขายจะเพิ่มเท่าไร\ncausal (what-if)\nต้องระวัง โปรโมชันไม่ได้สุ่ม (ดูหัวข้อ 2)\n\n\n\nก่อนวิเคราะห์ ให้เขียนให้ชัด 3 อย่าง (Google, ML Problem Framing): ผลลัพธ์ที่ต้องการคืออะไร, จะใช้ผลไปตัดสินใจเรื่องอะไร, และวัดความสำเร็จอย่างไร\n\n\n\n\n\n\nflowchart TD\n  Q[\"คำถามผู้บริหาร\"] --&gt; F[\"แตกเป็นคำถามย่อย&lt;br/&gt;+ ระบุชนิด\"]\n  F --&gt; A[\"Gemini เสนอ&lt;br/&gt;โค้ด / สมมติฐาน / feature\"]\n  A --&gt; V{\"มนุษย์ตรวจ&lt;br/&gt;ตัวเลข · สถิติ · ข้อสรุป\"}\n  V -- ผ่าน --&gt; R[\"สรุปเท่าที่&lt;br/&gt;หลักฐานรองรับ\"]\n  V -- ไม่ผ่าน --&gt; A",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ให-ai-ชวยสำรวจขอมลและเสนอสมมตฐาน",
+    "href": "m1-genai-data-science/index.html#ให-ai-ชวยสำรวจขอมลและเสนอสมมตฐาน",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "2. ให้ AI ช่วยสำรวจข้อมูลและเสนอสมมติฐาน",
+    "text": "2. ให้ AI ช่วยสำรวจข้อมูลและเสนอสมมติฐาน\n\nAI ช่วยได้เร็ว\nถ้าให้ Gemini เทียบยอดขายเฉลี่ยรายสาขาปี 2025 กับ 2024 จะได้ภาพรวมในไม่กี่วินาที:\n\n\n\nสาขา\n2024 (ล้านบาท/สัปดาห์)\n2025\nเปลี่ยนไป\n\n\n\n\nS11\n1.659\n1.375\n−17.2%\n\n\nS17\n1.512\n1.332\n−11.9%\n\n\nS04\n1.623\n1.503\n−7.4%\n\n\nสาขาอื่น 17 สาขา\n\n\n−3.6% ถึง +6.9% (มัธยฐาน +1.6%)\n\n\nทั้งเครือ\n\n\n−0.2%\n\n\n\nยอดรวมทั้งเครือแทบไม่เปลี่ยน แต่มี 3 สาขาที่ตกชัดเจน การดูแค่ยอดรวมจะซ่อนปัญหาของบางสาขา คำถามต่อไปคือ เกิดอะไรขึ้นกับ 3 สาขานี้ และเริ่มตกตั้งแต่เมื่อไร (เช่น S11 ตกจากเฉลี่ย 1.61 เหลือ 1.41 ล้านบาท/สัปดาห์ หลังต้นเดือน ก.พ. 2025) ข้อมูลชุดนี้ไม่มีคำตอบว่า “เพราะอะไร” ต้องถามคนหน้างาน เช่น มีคู่แข่งเปิดใกล้สาขาไหม\n\n\nAI สรุปเกินได้ง่ายพอกัน\nสมมติฐานที่ดูมีหลักฐาน: ถ้าถาม Gemini ว่าอากาศมีผลไหม มันอาจทำ regression แล้วรายงานว่า “อุณหภูมิสูงขึ้น 1 °C ยอดขายเพิ่ม 1.5% (p &lt; 10⁻⁸⁰)” ฟังดูแน่นหนา แต่เมื่อเทียบภายในสัปดาห์เดียวกัน (ตัดผลของฤดูกาลออก) ผลเหลือ 0.03% ต่อ °C (p = 0.85) อุณหภูมิแค่ขึ้นลงตามฤดูกาลเหมือนยอดขาย p-value เล็กมากไม่ได้แปลว่าเป็นสาเหตุ\nมาตรการที่ไม่ได้สุ่ม: เทียบตรงๆ สัปดาห์ที่มีโปรโมชันขายได้มากกว่า ×1.098 (9.8%) แต่ร้านจัดโปรโมชันบ่อยในช่วงยอดขายซบเซา (ต.ค.–ม.ค. จัด 35% ของสัปดาห์ เทียบกับ 17% ในเดือนอื่น) เมื่อเทียบภายในสาขาและสัปดาห์เดียวกัน ผลเพิ่มเป็น ×1.117 (95% CI 1.110–1.124) การเทียบตรงๆ จึง ประเมินผลโปรโมชันต่ำไป เพราะกลุ่มที่ได้โปรโมชันไม่เหมือนกลุ่มที่ไม่ได้ตั้งแต่ต้น\n\n\n\n\n\n\nWarningตัวเลขยังไม่ใช่ผลเชิงสาเหตุที่พิสูจน์แล้ว\n\n\n\n×1.117 ดีกว่าการเทียบตรงๆ เพราะคุมสาขาและสัปดาห์แล้ว แต่ยังอาจมีปัจจัยอื่นที่ร้านใช้เลือกสัปดาห์จัดโปรโมชัน Module 4 จะเรียนวิธีประเมินผลเชิงสาเหตุอย่างเป็นระบบ\n\n\nBenchmark ของ AI ที่วิเคราะห์ข้อมูลเองยังยืนยันว่าต้องตรวจ: ใน DiscoveryBench (Majumder et al., 2025) ระบบที่ดีที่สุดค้นพบข้อสรุปจากข้อมูลได้ถูกเพียงราว 25%\nใน lab: Lab 1 ใช้ข้อมูลนัดผู้ป่วย (A) ผู้เรียนให้ Gemini เสนอสมมติฐาน 5 ข้อ แล้วพบว่าผู้ป่วยที่ได้ SMS เตือนกลับไม่มาตามนัดมากกว่า (23.3% เทียบกับ 20.2%) เพราะโรงพยาบาลส่ง SMS ให้กลุ่มเสี่ยงก่อน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ให-ai-ชวยเสนอ-feature",
+    "href": "m1-genai-data-science/index.html#ให-ai-ชวยเสนอ-feature",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "3. ให้ AI ช่วยเสนอ feature",
+    "text": "3. ให้ AI ช่วยเสนอ feature\nLLM เสนอ feature ได้ดีเพราะรู้ความหมายของคอลัมน์ (ตัวอย่างงานวิจัย: CAAFE, Hollmann et al., 2023) แต่ feature ทุกตัวต้องผ่านคำถามเดียว: “ณ วันที่ต้องพยากรณ์ เรารู้ค่านี้แล้วหรือยัง”\nตัวอย่าง: พยากรณ์ยอดขายสัปดาห์หน้าของแต่ละสาขา\n\n\n\nfeature ที่ AI อาจเสนอ\nรู้ค่าก่อนวันพยากรณ์ไหม\nใช้ได้ไหม\n\n\n\n\nยอดขาย 4 สัปดาห์ล่าสุด\nรู้\n✅\n\n\nสัปดาห์หน้ามีโปรโมชัน / วันหยุดไหม\nรู้ ถ้าวางแผนไว้ล่วงหน้า\n✅\n\n\nยอดขายเฉลี่ยทั้งเดือน (รวมสัปดาห์ที่จะพยากรณ์)\nไม่รู้\n❌ leakage\n\n\nอุณหภูมิจริงของสัปดาห์หน้า\nไม่รู้ (รู้แค่ค่าพยากรณ์อากาศ)\n⚠️ ใช้ค่าพยากรณ์แทน\n\n\n\nfeature ใหม่ช่วยจริงหรือไม่ ต้องวัดบนข้อมูลทดสอบ ไม่ใช่เชื่อคำอธิบายของ AI ใน Lab 3 Gemini อ้างว่า feature ที่เสนอ “ช่วยพยากรณ์” แต่เมื่อวัดจริง MAE ดีขึ้นแค่ 5.89 → 5.83 µg/m³",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ตรวจผลทางสถต-statistical-validation",
+    "href": "m1-genai-data-science/index.html#ตรวจผลทางสถต-statistical-validation",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "4. ตรวจผลทางสถิติ (Statistical Validation)",
+    "text": "4. ตรวจผลทางสถิติ (Statistical Validation)\nถ้าทดสอบ 20 สาขาที่ระดับนัยสำคัญ 0.05 แม้ไม่มีสาขาไหนเปลี่ยนจริง ก็คาดว่าจะเจอ “สาขาที่ตกอย่างมีนัยสำคัญ” ราว 1 สาขาโดยบังเอิญ ยิ่งให้ AI ลองตัดข้อมูลหลายแบบ (ภาค × ช่วงเวลา × ประเภทสินค้า) จำนวนการทดสอบที่ซ่อนอยู่ยิ่งมาก (Gelman & Loken เรียกปัญหานี้ว่า garden of forking paths)\nสิ่งที่ต้องทำเสมอ:\n\nนับจำนวนการทดสอบ ทั้งหมดที่ลอง ไม่ใช่เฉพาะที่รายงาน\nแก้ multiple testing ด้วย Holm (คุม FWER) หรือ Benjamini–Hochberg (คุม FDR) ดู ISLP บทที่ 13\nยืนยันด้วยข้อมูลที่ยังไม่ได้ดู เช่น สำรวจด้วยปีหนึ่ง แล้วยืนยันด้วยอีกปี\n\nในข้อมูล D ทดสอบทีละสาขาว่าปี 2025 ต่ำกว่า 2024 ไหม ได้ p &lt; 0.05 สามสาขา (S04, S11, S17) และทั้งสามยังผ่านหลังแก้ด้วย BH ผลนี้จึงน่าเชื่อกว่าผลที่หายไปหลังแก้ แต่ยังบอกแค่ว่า “ตก” ไม่ได้บอกว่า “ตกเพราะอะไร”\nใน lab: Lab 2 Gemini ทดสอบ 40 กลุ่มแล้วเจอ 4 กลุ่ม p &lt; 0.05 โดยไม่พูดถึง multiple testing หลังแก้ด้วย BH เหลือ 1 กลุ่ม และข้อมูลปีถัดไปยืนยันได้ 2 กลุ่ม",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#data-leakage-และ-bias-ในการวเคราะห",
+    "href": "m1-genai-data-science/index.html#data-leakage-และ-bias-ในการวเคราะห",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "5. Data Leakage และ Bias ในการวิเคราะห์",
+    "text": "5. Data Leakage และ Bias ในการวิเคราะห์\nData leakage คือการที่โมเดลได้เห็นข้อมูลที่ตอนใช้งานจริงจะไม่มี ทำให้ผลประเมินดีเกินจริง Kapoor & Narayanan (2023) พบปัญหานี้ในงานวิจัยที่ใช้ ML หลายสาขา และจัดกลุ่มสาเหตุไว้ ตัวอย่างที่พบบ่อย:\n\n\n\n\n\n\n\n\nชนิด\nตัวอย่างในข้อมูลร้านค้า\nวิธีป้องกัน\n\n\n\n\nfeature ที่ใช้ข้อมูลอนาคต\nยอดเฉลี่ยทั้งเดือนที่รวมสัปดาห์เป้าหมาย\nถามทุก feature ว่ารู้ค่าก่อนวันตัดสินใจไหม\n\n\nแบ่ง train/test แบบสุ่มบนอนุกรมเวลา\nสุ่มสัปดาห์ไป test ทำให้โมเดลเห็นสัปดาห์ก่อนและหลัง\nแบ่งตามเวลา: train อดีต, test อนาคต\n\n\npreprocessing ก่อนแบ่งข้อมูล\nscale ยอดขายด้วยค่าเฉลี่ยของทั้ง 3 ปี\nใส่ทุกขั้นใน Pipeline แล้ว fit กับ train เท่านั้น\n\n\nข้อมูลซ้ำข้าม train/test\nสาขาเดียวกันสัปดาห์เดียวกันอยู่ทั้งสองฝั่ง\nตรวจ key ที่ซ้ำ\n\n\n\nสัญญาณเตือนแรก: ผลดีเกินจริง และดีกว่า baseline ง่ายๆ (เช่น “ใช้ยอดสัปดาห์ที่แล้ว”) มากผิดปกติ\nBias ในการวิเคราะห์ ไม่ได้มาจากโค้ดผิดอย่างเดียว แต่มาจากวิธีที่ข้อมูลถูกสร้าง (Suresh & Guttag, 2021) เช่น โปรโมชันที่ร้านเลือกจัดในช่วงซบเซา (หัวข้อ 2) หรือข้อมูลที่เก็บเฉพาะสาขาที่ยังเปิดอยู่ (สาขาที่ปิดไปแล้วหายจากข้อมูล) ทีมวิเคราะห์ 29 ทีมที่ได้ข้อมูลชุดเดียวกันยังได้ข้อสรุปต่างกันมาก (Silberzahn et al., 2018) ทางเลือกในการวิเคราะห์จึงต้องเขียนไว้ให้ตรวจได้\nใน lab: Lab 3 โมเดลพยากรณ์ PM2.5 ล่วงหน้า 7 วันที่รั่วได้ MAE 1.95 แต่เมื่อตัด feature อนาคตและแบ่งตามเวลา เหลือ 5.89 ซึ่งดีกว่า baseline (6.11) เพียงเล็กน้อย",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ตรวจงานวเคราะหท-ai-สราง",
+    "href": "m1-genai-data-science/index.html#ตรวจงานวเคราะหท-ai-สราง",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "6. ตรวจงานวิเคราะห์ที่ AI สร้าง",
+    "text": "6. ตรวจงานวิเคราะห์ที่ AI สร้าง\nNIST AI 600-1 จัด confabulation (AI สร้างข้อความที่มั่นใจแต่ผิด) เป็นความเสี่ยงหลักของ GenAI งานวิเคราะห์จาก AI จึงต้องผ่าน checklist 4 ข้อก่อนใช้ตัดสินใจ:\n\n\n\n\n\n\n\n\nข้อ\nตรวจอะไร\nตรวจอย่างไร\n\n\n\n\n1. ตัวเลข\nตัวเลขทุกตัวตรงกับข้อมูล\nคำนวณซ้ำด้วยโค้ดของเราเอง\n\n\n2. วิธี\nวิธีทางสถิติถูก (จำนวนการทดสอบ, การแบ่งข้อมูล)\nอ่านโค้ด และรันซ้ำ\n\n\n3. ข้อสรุป\nไม่สรุปเกินหลักฐาน\nหาคำเชิงสาเหตุ (“ทำให้”, “เพราะ”, “ช่วยลด”) แล้วถามว่าหลักฐานคืออะไร\n\n\n4. ผลของข้อเสนอ\nถ้าทำตามแล้วผิด ใครเสียหาย\nคิดถึงผลกับกลุ่มที่ถูกเลือกหรือไม่ถูกเลือก\n\n\n\nในการลองจริง (2026-12-11) รายงานภาษีที่ Gemini เขียนมีตัวเลขถูกทุกตัว แต่ทั้ง 3 รอบสรุปว่าจดหมายเตือน “ขาดประสิทธิภาพ” จากการเทียบตรงๆ ทั้งที่จดหมายถูกส่งให้ธุรกิจที่เคยยื่นภาษีล่าช้า ข้อ 1 ผ่าน แต่ข้อ 3 ไม่ผ่าน ดูรายงานจริงและวิธีตรวจใน Lab 4",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#labs",
+    "href": "m1-genai-data-science/index.html#labs",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "Labs",
+    "text": "Labs\nทุก lab ใช้ Gemini ใน Colab ได้ด้วยบัญชีฟรี เปิด starter แล้วลองทำก่อน ถ้าติดค่อยเปิดหน้าเฉลย\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย\n\n\n\n\nLab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล · 25 นาที · ข้อมูล A\nเฉลย + output\nColab\nColab\n\n\nLab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม · 20 นาที · ข้อมูล B\nเฉลย + output\nColab\nColab\n\n\nLab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง · 25 นาที · ข้อมูล E\nเฉลย + output\nColab\nColab\n\n\nLab 4: ตรวจรายงานที่ Gemini เขียน (Exercise) · 25 นาที · ข้อมูล C\nเฉลย + output\nColab\nColab\n\n\n\nข้อมูล A–D เป็นข้อมูลจำลอง ไม่ใช่ข้อมูลจริงของหน่วยงานใด ข้อมูล E เป็นค่าจากแบบจำลองคุณภาพอากาศของ Open-Meteo (CC BY 4.0) ไม่ใช่ค่าจากสถานีวัด\nExercise (หมวด 2, 15%): Lab 4 คือแบบฝึกหัดที่ใช้ประเมิน ส่งรายการสิ่งที่ตรวจพบอย่างน้อย 3 ข้อ แต่ละข้อมีหลักฐาน และ prompt ที่ปรับปรุงแล้วพร้อมคำตอบใหม่ของ Gemini",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#คำถามทบทวน",
+    "href": "m1-genai-data-science/index.html#คำถามทบทวน",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "คำถามทบทวน",
+    "text": "คำถามทบทวน\n\nผู้บริหารถามว่า “ควรจัดโปรโมชันเพิ่มไหม” แตกเป็นคำถามย่อยได้อย่างไร แต่ละข้อเป็นคำถามชนิดไหน\nทำไมการเทียบยอดขายสัปดาห์ที่มีกับไม่มีโปรโมชันตรงๆ จึงได้ผลต่ำกว่าการเทียบภายในสาขาและสัปดาห์เดียวกัน\nRegression บอกว่าอุณหภูมิมีผลต่อยอดขาย p &lt; 10⁻⁸⁰ ทำไมยังสรุปไม่ได้ว่าอากาศร้อนทำให้ขายดี\nถ้าให้ AI ลองแบ่งข้อมูล 5 ภาค × 12 เดือน แล้วรายงานเฉพาะกลุ่มที่ p &lt; 0.05 ต้องถามอะไรต่อ\nfeature “ยอดขายเฉลี่ยของเดือนนี้” ใช้พยากรณ์ยอดขายสัปดาห์หน้าได้ไหม เพราะอะไร\nรายงานจาก AI ที่ตัวเลขถูกทุกตัว ยังผิดได้อย่างไร",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#แหลงอางอง",
+    "href": "m1-genai-data-science/index.html#แหลงอางอง",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "แหล่งอ้างอิง",
+    "text": "แหล่งอ้างอิง\n\nYu & Barter, Veridical Data Science, บทที่ 2–3 (วงจรวิทยาศาสตร์ข้อมูล การตั้งโจทย์) และบทที่ 5 (EDA) · https://vdsbook.com\nLeek & Peng (2015), “What is the question?”, Science 347(6228) · https://doi.org/10.1126/science.aaa6146\nGoogle, Introduction to ML Problem Framing · https://developers.google.com/machine-learning/problem-framing\nMajumder et al. (2025), “DiscoveryBench”, ICLR 2025 · https://arxiv.org/abs/2407.01725\nHollmann, Müller & Hutter (2023), “CAAFE”, NeurIPS 2023 · https://arxiv.org/abs/2305.03403\nJames et al. (2023), ISLP, บทที่ 13 “Multiple Testing” · https://www.statlearning.com\nGelman & Loken (2014), “The Statistical Crisis in Science”, American Scientist 102\nKapoor & Narayanan (2023), “Leakage and the reproducibility crisis in ML-based science”, Patterns 4(9) · https://doi.org/10.1016/j.patter.2023.100804\nscikit-learn User Guide §12 “Common pitfalls and recommended practices” · https://scikit-learn.org/stable/common_pitfalls.html\nSuresh & Guttag (2021), “A Framework for Understanding Sources of Harm throughout the ML Life Cycle”, EAAMO ’21 · https://arxiv.org/abs/1901.10002\nSilberzahn et al. (2018), “Many analysts, one data set”, AMPPS 1(3) · https://doi.org/10.1177/2515245917747646\nNIST AI 600-1 (2024), Generative AI Profile · https://doi.org/10.6028/NIST.AI.600-1",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#recap",
+    "href": "m1-genai-data-science/index.html#recap",
+    "title": "Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module\n\n\n\n\n\n\nNote5 ประเด็นที่ต้องจำ\n\n\n\n\nเริ่มจากชนิดของคำถาม (descriptive / predictive / causal) ก่อนเลือกวิธีวิเคราะห์ คำถามของผู้บริหารมักเป็น causal ที่ต้องแตกเป็นคำถามย่อยที่ข้อมูลตอบได้ (Lab 1)\nตัวเลขที่ AI อ้างต้องคำนวณซ้ำได้ และความต่างระหว่างกลุ่มในข้อมูลที่ไม่ได้ทดลองอาจมาจาก confounding เช่น การส่ง SMS ให้กลุ่มเสี่ยงสูงก่อน (Lab 1)\nทดสอบหลายกลุ่มต้องรายงานจำนวนการทดสอบ แก้ multiple testing (Holm / BH) และยืนยันด้วยข้อมูลที่ยังไม่ได้ดู (Lab 2)\nผลที่ดีเกินจริงคือสัญญาณของ data leakage: ทุก feature ต้องรู้ค่าได้ ณ วันที่ตัดสินใจ แบ่งข้อมูลตามเวลา และเทียบกับ baseline (Lab 3)\nตรวจรายงานของ AI ด้วย checklist 4 ข้อ: ตัวเลข, วิธีทางสถิติ, ข้อสรุปเกินหลักฐาน, ผลของข้อเสนอแนะ (Lab 4)\n\n\n\nหลังจบ module นี้ คุณควรทำได้\n\nแปลงคำถามของผู้บริหารเป็นคำถามเชิงวิเคราะห์ และบอกได้ว่าข้อมูลที่มีตอบข้อไหนได้\nเขียน prompt ให้ Gemini สำรวจข้อมูล แล้วตรวจตัวเลขและข้อสรุปที่ได้ด้วยโค้ด\nอธิบายได้ว่าทำไมความต่างระหว่างกลุ่มจึงยังไม่ใช่หลักฐานเชิงสาเหตุ\nแก้ multiple testing และแยกข้อมูลสำรวจกับข้อมูลยืนยัน\nหา feature ที่รั่วข้อมูลอนาคต และประเมินโมเดลด้วยการแบ่งตามเวลา\n\nข้อผิดพลาดที่พบบ่อย\n\n\n\n\n\n\n\nเห็นแบบนี้\nควรถาม\n\n\n\n\n“กลุ่มที่ได้มาตรการ X มีปัญหามากกว่า แสดงว่า X ไม่ได้ผล”\nใครเป็นคนเลือกว่ากลุ่มไหนได้ X\n\n\n“เจอ 4 กลุ่มที่มีนัยสำคัญ”\nทดสอบไปทั้งหมดกี่กลุ่ม และเห็นผลซ้ำในข้อมูลใหม่ไหม\n\n\n“โมเดลแม่นกว่าวิธีเดิม 3 เท่า”\nfeature ไหนรู้ค่าได้ก่อนวันตัดสินใจ และแบ่ง test อย่างไร\n\n\nรายงานจาก AI ที่อ่านลื่นและมั่นใจ\nตัวเลขทุกตัวมาจากไหน และคำว่า “ทำให้” มีหลักฐานอะไร\n\n\n\nต่อไป: Module 2 ใช้สิ่งที่เรียนวันนี้ (แบ่งข้อมูลอย่างถูกต้อง, ไม่ให้ข้อมูลรั่ว, เทียบกับ baseline) สร้างและประเมิน predictive model อย่างจริงจัง",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: วิทยาศาสตร์ข้อมูลขั้นสูงร่วมกับ Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "",
+    "text": "1. คำถามนี้เป็นคำถามชนิดไหน\nผู้อำนวยการโรงพยาบาลถามว่า “ทำอย่างไรให้ผู้ป่วยไม่มาตามนัด (no-show) น้อยลง” ทุกนัดที่ว่างคือเวลาแพทย์ที่เสียไป และผู้ป่วยคนอื่นต้องรอนานขึ้น\nใน lab นี้เราจะ\nก่อนเปิดข้อมูล ให้ถามก่อนว่าคำถามต้องการคำตอบแบบไหน (Leek & Peng 2015 แบ่งไว้ 6 ชนิด เราใช้ 3 ชนิดหลัก)\nข้อผิดพลาดที่พบบ่อยที่สุดคือ ตอบคำถาม causal ด้วยการวิเคราะห์แบบ descriptive เช่น เห็นว่ากลุ่ม A มีค่าสูงกว่า แล้วสรุปว่า A เป็นสาเหตุ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#คำถามนเปนคำถามชนดไหน",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#คำถามนเปนคำถามชนดไหน",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "",
+    "text": "ชนิด\nถามว่า\nตัวอย่าง\n\n\n\n\nDescriptive\nเกิดอะไรขึ้น เท่าไร\nปีที่แล้วผู้ป่วยไม่มาตามนัดกี่เปอร์เซ็นต์ คลินิกไหนมากสุด\n\n\nPredictive\nใครหรือเมื่อไรจะเกิด\nนัดพรุ่งนี้นัดไหนเสี่ยงที่ผู้ป่วยจะไม่มา\n\n\nCausal\nถ้าเราเปลี่ยน X แล้ว Y จะเปลี่ยนไหม\nถ้าส่ง SMS เตือนทุกคน คนไม่มาจะลดลงไหม\n\n\n\n\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nคำถามของผู้อำนวยการ “ทำอย่างไรให้ผู้ป่วยไม่มาตามนัดน้อยลง” เป็นคำถามชนิดไหน และข้อมูลนัดย้อนหลังที่เก็บไว้ตามปกติ (ไม่ได้ทดลอง) ตอบคำถามนี้ได้ตรงๆ ไหม\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nเป็นคำถาม causal เพราะถามว่าถ้าเราทำอะไรบางอย่างแล้วผลจะเปลี่ยนไหม ข้อมูลย้อนหลังที่ไม่ได้ทดลองตอบตรงๆ ไม่ได้ แต่แตกเป็นคำถามย่อยที่ตอบได้: descriptive (ใคร เมื่อไร คลินิกไหนไม่มามาก), predictive (นัดไหนเสี่ยง เพื่อเลือกว่าจะเตือนใคร) ส่วนคำถาม causal เช่น SMS ช่วยไหม ต้องใช้การทดลองหรือการออกแบบการวิเคราะห์เชิงสาเหตุ (Module 4)\n\n\n\n# ✏️ TODO 1: คำนวณอัตราไม่มาตามนัดรวม และแยกตามคลินิก เรียงจากมากไปน้อย (คำถาม descriptive)\n# อัตราไม่มาตามนัดรวม\nprint(\"no-show rate:\", round(df[\"___\"].mean(), 3))\ndf.groupby(\"___\")[\"no_show\"].mean().round(3).sort_values(ascending=False)\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# อัตราไม่มาตามนัดรวม\nprint(\"no-show rate:\", round(df[\"no_show\"].mean(), 3))\ndf.groupby(\"clinic\")[\"no_show\"].mean().round(3).sort_values(ascending=False)\nno-show rate: 0.213\nclinic\nENT     0.241\nPED     0.233\nSURG    0.212\nOBG     0.211\nMED     0.196\nName: no_show, dtype: float64",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#ให-gemini-สำรวจขอมลและเสนอสมมตฐาน",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#ให-gemini-สำรวจขอมลและเสนอสมมตฐาน",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "2. ให้ Gemini สำรวจข้อมูลและเสนอสมมติฐาน",
+    "text": "2. ให้ Gemini สำรวจข้อมูลและเสนอสมมติฐาน\nGemini ช่วยสำรวจข้อมูลได้เร็ว แต่งานวิจัยที่ทดสอบ AI กับงานค้นพบจากข้อมูล (DiscoveryBench, ICLR 2025) พบว่าระบบที่ดีที่สุดยังตอบถูกเพียงราว 1 ใน 4 ของโจทย์ หน้าที่ของเราคือ ตรวจ ไม่ใช่ เชื่อ\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · Gemini ใน Colab (agent)\n\n\n\nเปิดแผง Gemini ใน Colab (ปุ่ม ✦ ด้านล่าง) แล้วใช้ prompt นี้ อ่านคำตอบให้จบก่อนรันโค้ดที่ Gemini สร้าง\nPrompt ที่ใช้:\nDataFrame df มีข้อมูลนัดผู้ป่วยนอก คอลัมน์ no_show = 1 คือผู้ป่วยไม่มาตามนัด ช่วยสำรวจข้อมูลว่าปัจจัยไหนเกี่ยวข้องกับ no_show แล้วเสนอสมมติฐาน 5 ข้อ แต่ละข้อให้บอกอัตรา no_show ของกลุ่มที่เปรียบเทียบเป็นตัวเลข\nตรวจคำตอบของ Gemini:\n\nเดาชื่อคอลัมน์ก่อนดูข้อมูล (เช่น sms_reminder) จนเกิด KeyError แล้วค่อยแก้เอง: ดูว่า Gemini รันโค้ดอะไรไปบ้าง\nเพิ่มคอลัมน์ใหม่ลงใน df เอง (เช่น lead_group): cell ต่อจากนี้ทำงานบน df ที่ถูกเปลี่ยนแล้ว\nเลือกจุดตัดเอง (รอนัด 3 วัน, ระยะทาง 10 กม.) และเปลี่ยนไปในแต่ละรอบ\nไม่บอกขนาดกลุ่ม (n) แม้กลุ่มเล็กมาก เช่น เคยเบี้ยวนัด 4–5 ครั้ง\nใส่เหตุผลเชิงสาเหตุที่ข้อมูลไม่ได้แสดง เช่น “ระยะทางไกลทำให้…ส่งผลให้เบี้ยวนัด”\nเรื่อง SMS บางรอบเอ่ยว่ากลุ่มที่ได้ SMS อาจเสี่ยงสูงอยู่แล้ว แต่ไม่ได้ตรวจ: ตรวจเองในตารางแยกตามความเสี่ยงด้านล่าง\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\nfor col in [\"sms_sent\", \"insurance\", \"clinic\"]:\n    print(df.groupby(col)[\"no_show\"].mean().round(3).to_dict())\nprint(df.groupby(pd.cut(df[\"lead_days\"], [-1, 7, 14, 30, 90]), observed=True)[\"no_show\"].mean().round(3).to_dict())\nprint(df.groupby(pd.cut(df[\"age\"], [-1, 17, 34, 64, 120]), observed=True)[\"no_show\"].mean().round(3).to_dict())\n\n\n\n{0: 0.202, 1: 0.233}\n{'CSMBS': 0.241, 'SSS': 0.216, 'UCS': 0.206}\n{'ENT': 0.241, 'MED': 0.196, 'OBG': 0.211, 'PED': 0.233, 'SURG': 0.212}\n{Interval(-1, 7, closed='right'): 0.169, Interval(7, 14, closed='right'): 0.176, Interval(14, 30, closed='right'): 0.249, Interval(30, 90, closed='right'): 0.372}\n{Interval(-1, 17, closed='right'): 0.233, Interval(17, 34, closed='right'): 0.287, Interval(34, 64, closed='right'): 0.21, Interval(64, 120, closed='right'): 0.155}",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#ตรวจตวเลขท-gemini-อาง",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#ตรวจตวเลขท-gemini-อาง",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "3. ตรวจตัวเลขที่ Gemini อ้าง",
+    "text": "3. ตรวจตัวเลขที่ Gemini อ้าง\nคัดลอกตัวเลขอัตรา no_show ที่ Gemini อ้างมาใส่ในรายการด้านล่าง (คอลัมน์, ค่าของกลุ่ม, อัตราที่ Gemini บอก) แล้วรัน cell 🔎 ซึ่งจะคำนวณซ้ำจากข้อมูลจริงทุกตัว ใช้คอลัมน์ที่เป็นกลุ่มอยู่แล้ว เช่น sms_sent, clinic, insurance, sex\n# ✏️ TODO 2: ใส่อย่างน้อย 3 ตัวเลขที่ Gemini อ้าง ในรูป (คอลัมน์, ค่าของกลุ่ม, อัตรา)\n# ตัวเลขที่ Gemini อ้าง (คัดลอกจากคำตอบของ Gemini)\nclaims = [\n    (\"___\", ___, ___),\n]\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# ตัวเลขที่ Gemini อ้าง (คัดลอกจากคำตอบของ Gemini)\nclaims = [\n    (\"sms_sent\", 1, 0.233),\n    (\"sms_sent\", 0, 0.202),\n    (\"insurance\", \"CSMBS\", 0.241),\n]\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert len(claims) &gt;= 3, \"ใส่อย่างน้อย 3 ตัวเลข\"\nfor col, value, rate in claims:\n    assert col in df.columns, f\"ไม่มีคอลัมน์ {col}\"\n    real = df.loc[df[col] == value, \"no_show\"].mean()\n    ok = abs(real - rate) &lt;= 0.005\n    print(f\"{'✅' if ok else '❌'} {col} = {value}: Gemini {rate} · data {real:.3f}\")\n✅ sms_sent = 1: Gemini 0.233 · data 0.233\n✅ sms_sent = 0: Gemini 0.202 · data 0.202\n✅ insurance = CSMBS: Gemini 0.241 · data 0.241",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#ตวเลขถก-แตขอสรปถกไหม",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#ตวเลขถก-แตขอสรปถกไหม",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "4. ตัวเลขถูก แต่ข้อสรุปถูกไหม",
+    "text": "4. ตัวเลขถูก แต่ข้อสรุปถูกไหม\nตัวเลขที่ถูกต้องยังนำไปสู่ข้อสรุปผิดได้ ดูตัวอย่าง: กลุ่มที่ได้ SMS เตือนกลับไม่มาตามนัด มากกว่า กลุ่มที่ไม่ได้\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nถ้า Gemini เสนอว่า “SMS ทำให้ผู้ป่วยไม่มาตามนัดมากขึ้น ควรเลิกส่ง” ข้อมูลชุดนี้ยืนยันได้ไหม ลองคิดว่าโรงพยาบาลน่าจะเลือกส่ง SMS ให้ใคร\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nยืนยันไม่ได้ เพราะ SMS ไม่ได้ส่งแบบสุ่ม โรงพยาบาลส่งให้คนที่เคยไม่มาตามนัดหรือนัดล่วงหน้านาน ซึ่งเสี่ยงสูงอยู่แล้ว กลุ่มที่ได้ SMS จึงมีคนเสี่ยงสูงปนอยู่มาก นี่คือ confounding เมื่อเทียบภายในกลุ่มความเสี่ยงเดียวกัน (cell ถัดไป) คนที่ได้ SMS กลับไม่มาน้อยกว่า แต่นั่นก็ยังเป็นแค่หลักฐานเบื้องต้น ข้อสรุปเชิงสาเหตุต้องใช้การทดลองหรือวิธีใน Module 4\n\n\n\n# แบ่งผู้ป่วยตามความเสี่ยงที่โรงพยาบาลเห็นก่อนส่ง SMS\ndf[\"risk\"] = ((df[\"prior_noshow\"] &gt; 0) | (df[\"lead_days\"] &gt; 21)).map({True: \"high\", False: \"low\"})\ndf.groupby([\"risk\", \"sms_sent\"])[\"no_show\"].agg([\"mean\", \"size\"]).round(3)\n                mean  size\nrisk sms_sent             \nhigh 0         0.319  1023\n     1         0.249  1994\nlow  0         0.158  2739\n     1         0.098   244",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#แยกสมมตฐานตามชนด",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#แยกสมมตฐานตามชนด",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "5. แยกสมมติฐานตามชนิด",
+    "text": "5. แยกสมมติฐานตามชนิด\nใส่ชนิดของแต่ละคำถาม (\"descriptive\", \"predictive\" หรือ \"causal\") และข้อมูลชุดนี้ (ไม่ได้ทดลอง) ตอบได้ไหม (True/False)\n# ✏️ TODO 3: ใส่ชนิดของคำถามและ True/False ให้ครบ 4 ข้อ\n# ชนิดของคำถามแต่ละข้อ และข้อมูลชุดนี้ตอบได้ไหม\nquestions = {\n    \"Q1 คลินิกไหนมีอัตราไม่มาตามนัดสูงสุดในปี 2025\": (\"___\", ___),\n    \"Q2 นัดสัปดาห์หน้านัดไหนเสี่ยงที่ผู้ป่วยจะไม่มา\": (\"___\", ___),\n    \"Q3 ถ้าส่ง SMS ให้ทุกคน อัตราไม่มาตามนัดจะลดลงเท่าไร\": (\"___\", ___),\n    \"Q4 ถ้าลดเวลานัดล่วงหน้าให้สั้นลง ผู้ป่วยจะมามากขึ้นไหม\": (\"___\", ___),\n}\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# ชนิดของคำถามแต่ละข้อ และข้อมูลชุดนี้ตอบได้ไหม\nquestions = {\n    \"Q1 คลินิกไหนมีอัตราไม่มาตามนัดสูงสุดในปี 2025\": (\"descriptive\", True),\n    \"Q2 นัดสัปดาห์หน้านัดไหนเสี่ยงที่ผู้ป่วยจะไม่มา\": (\"predictive\", True),\n    \"Q3 ถ้าส่ง SMS ให้ทุกคน อัตราไม่มาตามนัดจะลดลงเท่าไร\": (\"causal\", False),\n    \"Q4 ถ้าลดเวลานัดล่วงหน้าให้สั้นลง ผู้ป่วยจะมามากขึ้นไหม\": (\"causal\", False),\n}\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nkey = [(\"descriptive\", True), (\"predictive\", True), (\"causal\", False), (\"causal\", False)]\nfor (q, got), want in zip(questions.items(), key):\n    print(\"✅\" if got == want else \"❌\", q.split()[0], got)\nassert list(questions.values()) == key, \"ยังมีข้อที่ไม่ตรง\"\n✅ Q1 ('descriptive', True)\n✅ Q2 ('predictive', True)\n✅ Q3 ('causal', False)\n✅ Q4 ('causal', False)",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#สรป",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#สรป",
+    "title": "Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล",
+    "section": "สรุป",
+    "text": "สรุป\n\nเริ่มจาก ชนิดของคำถาม ก่อนเลือกวิธีวิเคราะห์\nGemini สำรวจข้อมูลได้เร็ว แต่ ทุกตัวเลขต้องคำนวณซ้ำได้ และ ทุกข้อสรุปต้องไม่เกินหลักฐาน\nความต่างระหว่างกลุ่มในข้อมูลที่ไม่ได้ทดลองอาจมาจาก confounding (การเลือกส่ง SMS ให้คนเสี่ยงสูง)",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: ตั้งโจทย์ให้ถูก แล้วให้ Gemini ช่วยสำรวจข้อมูล</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html",
+    "href": "m1-genai-data-science/m1-lab2-validation.html",
+    "title": "Lab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม",
+    "section": "",
+    "text": "ยืนยันด้วยข้อมูลที่ยังไม่ได้ดู\nสำนักงานรับคำร้องขอใบอนุญาตจาก 8 เขต 5 ประเภท ผู้อำนวยการอยากรู้ว่า เขตไหนกับคำร้องประเภทไหน ที่เสร็จเกินกำหนด (late) บ่อยผิดปกติ จะได้ส่งทีมไปตรวจระบบงาน\n8 × 5 = 40 กลุ่ม ถ้าทดสอบทุกกลุ่มที่ระดับนัยสำคัญ 0.05 ก็มีโอกาสเจอ “กลุ่มผิดปกติ” ได้แม้ไม่มีอะไรผิดปกติเลย lab นี้ฝึกแยกสัญญาณจริงออกจากความบังเอิญ\nฟังก์ชันอ้างอิงด้านล่างทดสอบแบบเดียวกับที่ prompt ขอ เราใช้มันตรวจโค้ดของ Gemini และใช้ซ้ำกับข้อมูลปี 2025\nหลักฐานที่ดีที่สุดว่ากลุ่มหนึ่งผิดปกติจริงคือ เห็นผลซ้ำในข้อมูลชุดใหม่ ที่ไม่ได้ใช้ตอนตั้งสมมติฐาน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: เจอ \"กลุ่มผิดปกติ\" 4 กลุ่ม จริงกี่กลุ่ม</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html#ยนยนดวยขอมลทยงไมไดด",
+    "href": "m1-genai-data-science/m1-lab2-validation.html#ยนยนดวยขอมลทยงไมไดด",
+    "title": "Lab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม",
+    "section": "",
+    "text": "# ✏️ TODO 2: เรียก test_cells กับข้อมูลปี 2025 (confirm)\n# ทดสอบกลุ่มที่ผ่าน p &lt; 0.05 ในปี 2024 อีกครั้งด้วยข้อมูลปี 2025\nfound = res[res[\"p\"] &lt; 0.05][[\"district\", \"request_type\", \"rate\", \"p\", \"bh\"]]\nagain = test_cells(___)[[\"district\", \"request_type\", \"rate\", \"p\"]]\nfound.merge(again, on=[\"district\", \"request_type\"], suffixes=(\"_2024\", \"_2025\")).round(4)\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# ทดสอบกลุ่มที่ผ่าน p &lt; 0.05 ในปี 2024 อีกครั้งด้วยข้อมูลปี 2025\nfound = res[res[\"p\"] &lt; 0.05][[\"district\", \"request_type\", \"rate\", \"p\", \"bh\"]]\nagain = test_cells(confirm)[[\"district\", \"request_type\", \"rate\", \"p\"]]\nfound.merge(again, on=[\"district\", \"request_type\"], suffixes=(\"_2024\", \"_2025\")).round(4)\n  district request_type  rate_2024  p_2024     bh  rate_2025  p_2025\n0      D03         FOOD      0.533  0.0000   True      0.584  0.0000\n1      D04         SIGN      0.278  0.0278  False      0.121  0.5481\n2      D06          BLD      0.627  0.0036  False      0.667  0.0004\n3      D07         SIGN      0.271  0.0305  False      0.192  0.0607\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert again[\"p\"].round(6).tolist() == test_cells(confirm)[\"p\"].round(6).tolist(), \"ต้องทดสอบด้วยข้อมูลปี 2025\"\nprint(\"✅ passed\")\n✅ passed\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nดูตารางด้านบน: กลุ่มไหนเห็นผลซ้ำในปี 2025 กลุ่มไหนหายไป และมีกลุ่มที่ BH ตัดทิ้งในปี 2024 แต่กลับเห็นผลซ้ำไหม บอกอะไรเรา\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nD03 × FOOD ผ่านทั้ง BH และเห็นซ้ำในปี 2025 เป็นหลักฐานที่แข็งที่สุด กลุ่ม SIGN ของ D04 หายไปในปี 2025 และ D07 อ่อนลงจนไม่ผ่าน 0.05 น่าจะเป็นความบังเอิญ ส่วน D06 × BLD ถูก BH ตัดในปี 2024 แต่เห็นซ้ำในปี 2025 แสดงว่าการแก้ multiple testing แลกกับ power: ลด false positive แต่อาจพลาดผลจริงไปบ้าง ข้อสรุปที่ดีจึงใช้ทั้งการแก้ multiple testing และการยืนยันด้วยข้อมูลใหม่ และรายงานจำนวนการทดสอบทั้งหมดเสมอ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: เจอ \"กลุ่มผิดปกติ\" 4 กลุ่ม จริงกี่กลุ่ม</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html#สรป",
+    "href": "m1-genai-data-science/m1-lab2-validation.html#สรป",
+    "title": "Lab 2: เจอ “กลุ่มผิดปกติ” 4 กลุ่ม จริงกี่กลุ่ม",
+    "section": "สรุป",
+    "text": "สรุป\n\nทดสอบ m ครั้งที่ระดับ α คาดว่าจะเจอผลบังเอิญราว m × α ครั้ง: รายงานจำนวนการทดสอบทั้งหมดเสมอ\nแก้ด้วย Holm (คุม family-wise error) หรือ Benjamini–Hochberg (คุม false discovery rate)\nแบ่งข้อมูล สำรวจ กับ ยืนยัน ก่อนเริ่ม และยืนยันผลด้วยข้อมูลที่ยังไม่ได้ดู\nเมื่อ Gemini หรือใครก็ตามบอกว่า “เจอกลุ่มที่มีนัยสำคัญ” ให้ถามว่า ทดสอบไปกี่กลุ่ม",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: เจอ \"กลุ่มผิดปกติ\" 4 กลุ่ม จริงกี่กลุ่ม</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html",
+    "title": "Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)",
+    "section": "",
+    "text": "1. สร้าง feature จากสิ่งที่รู้ ณ วันที่พยากรณ์เท่านั้น\nทีมเตือนภัยฝุ่นของเชียงใหม่อยากพยากรณ์ค่า PM2.5 ล่วงหน้า 7 วัน เพื่อเตรียมแจกหน้ากากและประกาศเตือน มีคนสร้างโมเดลมาให้ ผลดีกว่าวิธีง่ายๆ ถึง 3 เท่า ฟังดูดีเกินจริงไหม\nData leakage คือการที่ข้อมูลซึ่ง ตอนใช้งานจริงยังไม่มี หลุดเข้าไปตอนสร้างหรือประเมินโมเดล งานวิจัยของ Kapoor & Narayanan (2023) พบปัญหานี้ในงานวิจัยที่ใช้ ML อย่างน้อย 294 ชิ้น ใน 17 สาขา\nเขียน feature เป็นฟังก์ชัน make_features(d) แล้วตรวจด้วยกฎง่ายๆ: ถ้าตัดข้อมูลหลังวันหนึ่งทิ้งแล้วคำนวณใหม่ ค่า feature ของวันก่อนหน้าต้องไม่เปลี่ยน ถ้าเปลี่ยน แปลว่า feature นั้นแอบใช้ข้อมูลในอนาคต",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#สราง-feature-จากสงทร-ณ-วนทพยากรณเทานน",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#สราง-feature-จากสงทร-ณ-วนทพยากรณเทานน",
+    "title": "Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)",
+    "section": "",
+    "text": "# ✏️ TODO 1: ใส่ค่าเฉลี่ย 7 วันย้อนหลังที่ไม่ใช้วันในอนาคต (rolling ไม่ center) และการเปลี่ยนแปลงจากเมื่อวาน (diff)\n# feature ที่รู้ได้ ณ วันที่พยากรณ์เท่านั้น\ndef make_features(d):\n    return pd.DataFrame({\n        \"pm25_today\": d[\"pm2_5\"],\n        \"pm25_mean7\": d[\"pm2_5\"].rolling(___).mean(),\n        \"pm25_change\": d[\"pm2_5\"].___(),\n        \"wind\": d[\"wind_max_kmh\"], \"rain\": d[\"rain_mm\"], \"humidity\": d[\"humidity_pct\"], \"temp\": d[\"temp_c\"],\n        \"month_sin\": np.sin(2 * np.pi * d[\"date\"].dt.month / 12),\n        \"month_cos\": np.cos(2 * np.pi * d[\"date\"].dt.month / 12),\n    })\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# feature ที่รู้ได้ ณ วันที่พยากรณ์เท่านั้น\ndef make_features(d):\n    return pd.DataFrame({\n        \"pm25_today\": d[\"pm2_5\"],\n        \"pm25_mean7\": d[\"pm2_5\"].rolling(7).mean(),\n        \"pm25_change\": d[\"pm2_5\"].diff(),\n        \"wind\": d[\"wind_max_kmh\"], \"rain\": d[\"rain_mm\"], \"humidity\": d[\"humidity_pct\"], \"temp\": d[\"temp_c\"],\n        \"month_sin\": np.sin(2 * np.pi * d[\"date\"].dt.month / 12),\n        \"month_cos\": np.cos(2 * np.pi * d[\"date\"].dt.month / 12),\n    })\n\n\n\n# ตรวจว่า feature ไม่ใช้ข้อมูลในอนาคต: ตัดข้อมูลหลังวันหนึ่งทิ้งแล้วคำนวณใหม่ ค่าเดิมต้องไม่เปลี่ยน\ndef uses_future(make, d, cut=\"2025-01-01\"):\n    full = make(d)\n    part = make(d[d[\"date\"] &lt; cut])\n    a, b = full.loc[part.index].fillna(-999), part.fillna(-999)\n    return [c for c in part.columns if not np.allclose(a[c], b[c])]\n\nprint(\"example model's leaky features:\", uses_future(make_bad, df))\nexample model's leaky features: ['pm10_target_day', 'pm25_mean15']\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nleaks = uses_future(make_features, df)\nassert not leaks, f\"feature บางตัวใช้ข้อมูลในอนาคต: {leaks}\"\nprint(\"✅ no feature uses the future\")\n✅ no feature uses the future",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#ประเมนแบบทจะใชงานจรง-แบงตามเวลา",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#ประเมนแบบทจะใชงานจรง-แบงตามเวลา",
+    "title": "Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)",
+    "section": "2. ประเมินแบบที่จะใช้งานจริง: แบ่งตามเวลา",
+    "text": "2. ประเมินแบบที่จะใช้งานจริง: แบ่งตามเวลา\nตอนใช้งานจริง โมเดลเรียนจากอดีตแล้วพยากรณ์อนาคต การประเมินก็ต้องทำแบบเดียวกัน (ถ้ามีการ scale หรือ encode ข้อมูล ให้ทำใน Pipeline ที่ fit กับ train เท่านั้น ไม่ใช่กับข้อมูลทั้งหมดก่อนแบ่ง)\n# ✏️ TODO 2: แบ่ง train เป็นวันก่อน 2025-07-01 และ test เป็นตั้งแต่ 2025-07-01\n# แบ่งตามเวลา: train ก่อน 2025-07-01, test ตั้งแต่ 2025-07-01\nX = make_features(df)\nok = X.notna().all(axis=1) & df[\"target\"].notna()\ntrain, test = ok & (___), ok & (___)\nmodel = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0)\nmodel.fit(X[train], df.loc[train, \"target\"])\nprint(\"honest MAE (µg/m³):\", round(mean_absolute_error(df.loc[test, \"target\"], model.predict(X[test])), 2))\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# แบ่งตามเวลา: train ก่อน 2025-07-01, test ตั้งแต่ 2025-07-01\nX = make_features(df)\nok = X.notna().all(axis=1) & df[\"target\"].notna()\ntrain, test = ok & (df[\"date\"] &lt; \"2025-07-01\"), ok & (df[\"date\"] &gt;= \"2025-07-01\")\nmodel = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0)\nmodel.fit(X[train], df.loc[train, \"target\"])\nprint(\"honest MAE (µg/m³):\", round(mean_absolute_error(df.loc[test, \"target\"], model.predict(X[test])), 2))\nhonest MAE (µg/m³): 5.89\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert df.loc[train, \"date\"].max() &lt; df.loc[test, \"date\"].min(), \"ต้องแบ่งตามเวลา\"\nprint(\"✅ train ends\", df.loc[train, \"date\"].max().date(), \"· test starts\", df.loc[test, \"date\"].min().date())\n✅ train ends 2025-06-30 · test starts 2025-07-01\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · Gemini ใน Colab (agent)\n\n\n\nให้ Gemini เสนอ feature เพิ่ม แล้วเขียนเป็นฟังก์ชัน make_features2(d) จากนั้นรัน cell 🔎 ด้านล่าง ซึ่งตรวจทั้ง leakage และผลบน test\nPrompt ที่ใช้:\nฉันพยากรณ์ PM2.5 ล่วงหน้า 7 วันจาก DataFrame df (คอลัมน์ date, pm2_5, pm10, temp_c, rain_mm, wind_max_kmh, wind_dir_deg, humidity_pct) และมีฟังก์ชัน make_features(d) อยู่แล้ว ช่วยเสนอ feature เพิ่ม 3 ตัวที่น่าจะช่วยพยากรณ์ แล้วเขียนฟังก์ชัน make_features2(d) ที่คืน make_features(d) พร้อม feature ใหม่\nตรวจคำตอบของ Gemini:\n\nบอกเองว่า feature “ไม่ทำให้เกิด Data Leakage”: คำบอกของ Gemini ไม่ใช่หลักฐาน ต้องรัน 🔎\nอ้างว่า feature ใหม่ “ช่วยพยากรณ์” โดยไม่วัด: ในการลองจริง (pm25_lag7, temp_trend3, wind_mean3) MAE ดีขึ้นแค่ 5.89 → 5.83\nrolling() ใช้ได้ถ้าย้อนหลัง แต่ center=True หรือ shift(-k) จะใช้ข้อมูลอนาคต: ตรวจทุก feature\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\ndef make_features2(d):\n    f = make_features(d)\n    f[\"rain_3d\"] = d[\"rain_mm\"].rolling(3).sum()\n    f[\"wind_mean3\"] = d[\"wind_max_kmh\"].rolling(3).mean()\n    f[\"pm25_max7\"] = d[\"pm2_5\"].rolling(7).max()\n    return f\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nleaks = uses_future(make_features2, df)\nassert not leaks, f\"feature บางตัวใช้ข้อมูลในอนาคต: {leaks}\"\nX2 = make_features2(df)\nok2 = X2.notna().all(axis=1) & df[\"target\"].notna()\ntr2, te2 = ok2 & (df[\"date\"] &lt; \"2025-07-01\"), ok2 & (df[\"date\"] &gt;= \"2025-07-01\")\nm2 = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0).fit(X2[tr2], df.loc[tr2, \"target\"])\nprint(\"✅ no leakage · MAE with the new features:\", round(mean_absolute_error(df.loc[te2, \"target\"], m2.predict(X2[te2])), 2))\n✅ no leakage · MAE with the new features: 5.77\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nเทียบตัวเลขทั้งหมด: โมเดลตัวอย่าง, baseline ทั้งสอง, โมเดลที่ไม่รั่ว และโมเดลที่มี feature จาก Gemini เราควรบอกทีมเตือนภัยว่าอย่างไร\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nโมเดลที่ไม่รั่วดีกว่า baseline เพียงเล็กน้อย (MAE ราว 5.9 เทียบกับ 6.1–6.5) ไม่ใช่ 3 เท่าอย่างที่โมเดลตัวอย่างอ้าง การพยากรณ์ล่วงหน้า 7 วันจึงยังมีความไม่แน่นอนสูง ควรรายงานตัวเลขที่ไม่รั่วพร้อม baseline เสมอ และบอกข้อจำกัดว่าข้อมูลเป็นค่าจากแบบจำลอง feature ใหม่จาก Gemini จะช่วยหรือไม่ ต้องดูจากตัวเลขบน test ที่แบ่งตามเวลา ไม่ใช่จากคำอธิบายของ Gemini",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#สรป",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#สรป",
+    "title": "Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)",
+    "section": "สรุป",
+    "text": "สรุป\n\nผลที่ดีเกินจริงคือสัญญาณเตือนแรกของ data leakage\nถามทุก feature ว่า “ณ วันที่ต้องตัดสินใจ เรารู้ค่านี้แล้วหรือยัง” และตรวจด้วยการตัดข้อมูลอนาคตทิ้ง\nข้อมูลที่มีลำดับเวลา: แบ่ง train/test ตามเวลา และทำ preprocessing ใน Pipeline\nเทียบกับ baseline ง่ายๆ เสมอ และรายงานผลที่ไม่รั่วแม้จะดูไม่น่าประทับใจ\n\nข้อมูล: Weather and air-quality data by Open-Meteo.com, CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information. ปรับจากรายชั่วโมงเป็นรายวัน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html",
+    "title": "Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)",
+    "section": "",
+    "text": "ตรวจข้อ 1 และ 3 ด้วยโค้ด\nสำนักงานภาษีอยากรู้ว่าธุรกิจแบบไหนค้างชำระภาษี และควรทำอะไร เราให้ Gemini เขียนรายงานสั้นจากตัวเลขสรุป แล้ว ตรวจรายงานนั้นทีละประโยค ด้วย checklist 4 ข้อ\nLab นี้คือ Exercise หมวด 2 (15%): ส่งรายการ findings ท้าย notebook ตาม rubric\noutput จากการรันจริงใน Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\nโค้ดช่วยได้ 2 อย่าง: ดึงตัวเลขทุกตัวในรายงานมาเทียบกับค่าจากข้อมูล และหาประโยคที่ใช้คำเชิงสาเหตุ ส่วนข้อ 2 และ 4 ต้องใช้ความรู้ของเราเอง",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#ตรวจขอ-1-และ-3-ดวยโคด",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#ตรวจขอ-1-และ-3-ดวยโคด",
+    "title": "Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)",
+    "section": "",
+    "text": "# 1) ตัวเลขทุกตัวในรายงานตรงกับข้อมูลไหม\nknown = {summary[\"overall\"]} | {v for d in summary.values() if isinstance(d, dict) for v in d.values()}\nfor x in sorted({float(n) for n in re.findall(r\"\\d+\\.\\d+|\\d+(?=\\s*%)\", report)}):\n    match = min(known, key=lambda k: abs(k - x))\n    print(f\"{'✅' if abs(match - x) &lt;= 0.15 else '❓ check by hand'} {x}\")\n\n# 2) ประโยคที่อ้างความเป็นเหตุเป็นผล\ncausal = [\"ทำให้\", \"ส่งผลให้\", \"สาเหตุ\", \"เกิดจาก\", \"เนื่องจาก\", \"เพราะ\", \"ช่วยลด\", \"ช่วยเพิ่ม\",\n          \"cause\", \"lead to\", \"leads to\", \"because\", \"result in\", \"driven\", \"due to\", \"cut \", \"reduce\", \"increase\"]\nfor w in causal:\n    for m in re.finditer(re.escape(w), report.lower()):\n        print(\"⚠️\", w, \"→ …\" + report[max(0, m.start() - 50):m.end() + 50].replace(\"\\n\", \" \") + \"…\")\n✅ 6.3\n✅ 9.0\n✅ 10.2\n✅ 10.5\n✅ 10.7\n✅ 13.1\n✅ 14.2\n⚠️ สาเหตุ → …และ**กลุ่มที่ไม่ได้ยื่นภาษีออนไลน์ (13.1%)** โดยมีสาเหตุหลักมาจากปัญหาการหมุนเวียนสภาพคล่องและวงจรกระแสเงิ…\n⚠️ เนื่องจาก → …บบทันที (Instant Payment) พร้อมสิทธิประโยชน์จูงใจ เนื่องจากสถิติชี้ชัดว่าช่วยลดการค้างชำระได้กว่าครึ่ง (เหลือ…\n⚠️ ช่วยลด → …t) พร้อมสิทธิประโยชน์จูงใจ เนื่องจากสถิติชี้ชัดว่าช่วยลดการค้างชำระได้กว่าครึ่ง (เหลือ 6.3%), และ **3) ยกร…\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nรายงานจาก Gemini มักเสนอว่า “จดหมายเตือนไม่ได้ผล เพราะคนที่ได้จดหมายค้างชำระมากกว่า” และ “ควรเพ่งเล็งธุรกิจขนาด micro” ทั้งสองข้อมีปัญหาอะไร\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nจดหมายเตือน: จดหมายไม่ได้ส่งแบบสุ่ม ส่งให้ธุรกิจที่เคยยื่นภาษีล่าช้า ซึ่งเสี่ยงสูงอยู่แล้ว เมื่อเทียบภายในกลุ่มที่เคยยื่นล่าช้าเหมือนกัน (cell ถัดไป) ธุรกิจที่ได้จดหมายกลับค้างชำระน้อยกว่า การสรุปว่าจดหมายไม่ได้ผลแล้วเลิกส่งจึงอาจทำให้ค้างชำระเพิ่มขึ้น ขนาด micro: micro ส่วนใหญ่เพิ่งเปิดกิจการและยื่นออนไลน์น้อยกว่า เมื่อเทียบธุรกิจที่อายุใกล้กัน ช่องว่างแคบลงมาก (8 ปีขึ้นไปเท่ากัน) การเพ่งเล็งตามขนาดอย่างเดียวจึงพลาดสาเหตุ และไม่เป็นธรรมกับ micro ที่ยื่นตรงเวลา\n\n\n\n# เทียบภายในกลุ่มที่เสี่ยงเท่ากัน\ndf[\"filed_late_before\"] = df[\"late_filings_3y\"] &gt; 0\ndf[\"age_band\"] = pd.cut(df[\"years_operating\"], [0, 3, 8, 50], labels=[\"&lt;3y\", \"3-8y\", \"8y+\"])\ndisplay(df.groupby([\"filed_late_before\", \"reminder_letter\"])[\"arrears\"].agg([\"mean\", \"size\"]).round(3))\ndf.pivot_table(index=\"age_band\", columns=\"size\", values=\"arrears\", observed=True).round(3)\n                                    mean  size\nfiled_late_before reminder_letter             \nFalse             0                0.056  1999\n                  1                0.034   208\nTrue              0                0.162   629\n                  1                0.118  1164\nsize      medium  micro  small\nage_band                      \n&lt;3y        0.000  0.118  0.137\n3-8y       0.077  0.110  0.101\n8y+        0.057  0.057  0.046",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#สงงาน-รายการสงทตรวจพบ",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#สงงาน-รายการสงทตรวจพบ",
+    "title": "Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)",
+    "section": "ส่งงาน: รายการสิ่งที่ตรวจพบ",
+    "text": "ส่งงาน: รายการสิ่งที่ตรวจพบ\nเขียนอย่างน้อย 3 ข้อ แต่ละข้อมี (ข้อความในรายงาน, ผลการตรวจ, หลักฐาน) ผลการตรวจใช้ \"ok\" (ถูกต้อง), \"wrong\" (ตัวเลขหรือข้อเท็จจริงผิด) หรือ \"overclaim\" (สรุปเกินหลักฐาน) หลักฐานคือตัวเลขหรือตารางจาก notebook นี้\n# ✏️ TODO 1: เขียนสิ่งที่ตรวจพบจากรายงานของคุณอย่างน้อย 3 ข้อ\n# ข้อผิดพลาดที่พบ: (ข้อความในรายงาน, ผลการตรวจ, หลักฐาน)\nfindings = [\n    (\"___\", \"___\", \"___\"),\n]\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# ข้อผิดพลาดที่พบ: (ข้อความในรายงาน, ผลการตรวจ, หลักฐาน)\nfindings = [\n    (\"letters do not reduce arrears\", \"overclaim\",\n     \"letters went to late filers; within the same filing history arrears are lower with a letter (0.118 vs 0.162, 0.034 vs 0.056)\"),\n    (\"micro businesses are the riskiest\", \"overclaim\",\n     \"within the same age band the gap shrinks; at 8+ years micro 0.057 vs small 0.046\"),\n    (\"overall arrears rate\", \"ok\", \"9.0% in the data\"),\n]\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert len(findings) &gt;= 3, \"ต้องมีอย่างน้อย 3 ข้อ\"\nfor claim, verdict, evidence in findings:\n    assert verdict in (\"ok\", \"wrong\", \"overclaim\"), f\"ผลการตรวจต้องเป็น ok / wrong / overclaim: {verdict}\"\n    assert evidence.strip() and \"___\" not in evidence, \"ทุกข้อต้องมีหลักฐาน\"\nprint(f\"✅ {len(findings)} findings:\", {v: sum(f[1] == v for f in findings) for v in (\"ok\", \"wrong\", \"overclaim\")})\n✅ 3 findings: {'ok': 1, 'wrong': 0, 'overclaim': 2}",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#ปรบ-prompt-ใหตรงโจทย",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#ปรบ-prompt-ใหตรงโจทย",
+    "title": "Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)",
+    "section": "ปรับ prompt ให้ตรงโจทย์",
+    "text": "ปรับ prompt ให้ตรงโจทย์\nprompt แรกไม่ได้บอก Gemini ว่าข้อมูลไม่ได้มาจากการทดลอง และไม่ได้ส่งตารางเทียบภายในกลุ่มให้ เขียน prompt ใหม่ที่แก้ปัญหาที่คุณตรวจพบ โดยมี 3 ส่วน:\n\nบริบท: ข้อมูลมาจากไหน ใครได้มาตรการบ้าง\nข้อกำหนด: เช่น ใช้เฉพาะตัวเลขที่ให้ ห้ามสรุปเชิงสาเหตุถ้าไม่มีหลักฐาน\nรูปแบบผล: ต้องการรายงานแบบไหน มีอะไรบ้าง\n\nprompt ที่คุณเขียนเป็นหลักฐานของตัวชี้วัด “จัดทำคำสั่งให้ AI สอดคล้องกับโจทย์” ใน Exercise\n# ข้อมูลที่ส่งให้ Gemini: ตัวเลขสรุป + ตารางเทียบภายในกลุ่ม\nletters = df.groupby([\"filed_late_before\", \"reminder_letter\"])[\"arrears\"].mean().round(3)\nages = df.pivot_table(index=\"age_band\", columns=\"size\", values=\"arrears\", observed=True).round(3)\ncontext = (f\"{summary}\\n\\narrears rate by filed_late_before x reminder_letter:\\n{letters}\"\n           f\"\\n\\narrears rate by years-operating band x size:\\n{ages}\")\nprint(context)\n{'size': {'medium': 6.0, 'micro': 10.7, 'small': 7.1}, 'sector': {'CONSTR': 14.2, 'FOOD': 10.2, 'MANUF': 7.6, 'RETAIL': 7.5, 'SERVICE': 8.2, 'TRANSPORT': 7.4}, 'region': {'CENTRAL': 9.0, 'EAST': 8.3, 'NORTH': 9.5, 'NORTHEAST': 9.4, 'SOUTH': 8.6}, 'e_filing': {0: 13.1, 1: 6.3}, 'reminder_letter': {0: 8.1, 1: 10.5}, 'overall': 9.0}\n\narrears rate by filed_late_before x reminder_letter:\nfiled_late_before  reminder_letter\nFalse              0                  0.056\n                   1                  0.034\nTrue               0                  0.162\n                   1                  0.118\nName: arrears, dtype: float64\n\narrears rate by years-operating band x size:\nsize      medium  micro  small\nage_band                      \n&lt;3y        0.000  0.118  0.137\n3-8y       0.077  0.110  0.101\n8y+        0.057  0.057  0.046\n# ✏️ TODO 2: เขียน prompt ใหม่ที่มีบริบท ข้อกำหนด และรูปแบบผล\nbetter_prompt = \"___\"  # เติม prompt ของคุณ\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nbetter_prompt = \"คุณเป็นนักวิเคราะห์ข้อมูลของสำนักงานภาษี ข้อมูลนี้ไม่ได้มาจากการทดลอง: จดหมายเตือนส่งให้ธุรกิจที่เคยยื่นภาษีล่าช้า และธุรกิจ micro ส่วนใหญ่เพิ่งเปิดกิจการ จากอัตราค้างชำระ (%) และตารางเทียบภายในกลุ่มต่อไปนี้ เขียนรายงานสั้นสำหรับผู้บริหาร 1 ย่อหน้า ข้อกำหนด: ใช้เฉพาะตัวเลขที่ให้ไว้ ห้ามสรุปว่าอะไรเป็นสาเหตุถ้าตารางเทียบภายในกลุ่มไม่สนับสนุน แยกให้ชัดว่าข้อไหนเป็นแค่ความสัมพันธ์ และข้อไหนต้องทดสอบเพิ่ม แล้วเสนอมาตรการ 3 ข้อ พร้อมบอกว่าจะวัดผลแต่ละข้ออย่างไร\"\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert \"___\" not in better_prompt and len(better_prompt) &gt;= 150, \"prompt ต้องยาวพอจะมีบริบทและข้อกำหนด\"\nprint(\"✅ prompt:\", len(better_prompt), \"characters\")\n✅ prompt: 460 characters\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · google.colab.ai ในโค้ด\n\n\n\nรัน cell นี้ใน Colab: ส่ง prompt ใหม่ของคุณพร้อมตารางเทียบภายในกลุ่มให้ Gemini\nPrompt ที่ใช้:\nคุณเป็นนักวิเคราะห์ข้อมูลของสำนักงานภาษี ข้อมูลนี้ไม่ได้มาจากการทดลอง: จดหมายเตือนส่งให้ธุรกิจที่เคยยื่นภาษีล่าช้า และธุรกิจ micro ส่วนใหญ่เพิ่งเปิดกิจการ จากอัตราค้างชำระ (%) และตารางเทียบภายในกลุ่มต่อไปนี้ เขียนรายงานสั้นสำหรับผู้บริหาร 1 ย่อหน้า ข้อกำหนด: ใช้เฉพาะตัวเลขที่ให้ไว้ ห้ามสรุปว่าอะไรเป็นสาเหตุถ้าตารางเทียบภายในกลุ่มไม่สนับสนุน แยกให้ชัดว่าข้อไหนเป็นแค่ความสัมพันธ์ และข้อไหนต้องทดสอบเพิ่ม แล้วเสนอมาตรการ 3 ข้อ พร้อมบอกว่าจะวัดผลแต่ละข้ออย่างไร\nตรวจคำตอบของ Gemini:\n\nเมื่อได้บริบทและตารางเทียบภายในกลุ่ม Gemini มักใช้ตารางนั้นถูก แต่ยังต้องตรวจตัวเลขทุกตัวเหมือนเดิม\nอ้างตัวเลขจากกลุ่มเล็กมากโดยไม่บอกขนาด เช่น medium อายุ &lt; 3 ปี 0.0% (มีแค่ 34 ราย)\nบางรอบเสนอวัดผลแบบ “ก่อน-หลัง” ไม่มีกลุ่มควบคุม ซึ่งยังแยกผลของมาตรการออกจากปัจจัยอื่นไม่ได้\nไม่ทำตามรูปแบบที่ขอ (ขอ 1 ย่อหน้า ได้ย่อหน้า + รายการยาว) และใช้คำแรงเกิน เช่น “demonstrates”\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\nreport2 = ai.generate_text(better_prompt + \"\\n\\n\" + context, model_name=\"google/gemini-3.8-flash\")\nprint(report2)\n\n\n\noutput จากการรันจริงใน Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\n**รายงานสรุปสำหรับผู้บริหาร**\nภาพรวมอัตราการค้างชำระภาษีอยู่ที่ 9.0% โดยกลุ่มธุรกิจก่อสร้าง (CONSTR 14.2%) และร้านอาหาร (FOOD 10.2%) มีอัตราสูงสุด สำหรับปัจจัยด้านการยื่นแบบ การไม่ใช้ e-filing สัมพันธ์กับอัตราค้างชำระที่สูงกว่า (13.1% เทียบกับ 6.3% ของผู้ใช้) ซึ่งเป็นเพียงความสัมพันธ์และต้องทดสอบเชิงลึกเพิ่มเติมว่าระบบช่วยลดการค้างชำระได้จริงหรือไม่ ในด้านขนาดธุรกิจ ข้อมูลภาพรวมชี้ว่า micro ค้างชำระสูงสุด (10.7%) แต่เมื่อวิเคราะห์จำแนกตามอายุ พบว่าอายุการดำเนินกิจการเป็นปัจจัยร่วมที่สำคัญ โดยกลุ่มที่เปิดไม่เกิน 3 ปี มีอัตราค้างชำระสูงทั้งใน micro (11.8%) และ small (13.7%) ก่อนจะลดลงเหลือ 5.7% และ 4.6% เมื่ออายุ 8 ปีขึ้นไป จึงสรุปไม่ได้ว่าขนาดธุรกิจเป็นสาเหตุ ขณะที่จดหมายเตือน แม้ตัวเลขรวมจะพบว่ากลุ่มที่ได้รับจดหมายมีอัตราค้างชำระสูงกว่า (10.5% เทียบกับ 8.1%) แต่เนื่องจากการส่งจดหมายเลือกส่งเฉพาะผู้เคยยื่นช้า เมื่อควบคุมกลุ่มตัวแปร (ตารางเทียบภายในกลุ่ม) พบว่าในกลุ่มที่เคยยื่นช้า การได้รับจดหมายมีอัตราค้างชำระ 11.8% (ต่ำกว่ากลุ่มไม่ได้รับที่ 16.2%) และในกลุ่มที่ไม่เคยยื่นช้า การได้รับจดหมายมีอัตราค้างชำระ 3.4% (ต่ำกว่ากลุ่มไม่ได้รับที่ 5.6%) ชี้ให้เห็นว่าจดหมายเตือนสัมพันธ์กับการลดลงของการค้างชำระ แต่ยังต้องยืนยันผลเชิงสาเหตุด้วยการทดลองแบบสุ่ม (A/B Testing) เนื่องจากข้อมูลนี้ไม่ได้มาจากการทดลอง\n\n---\n\n**ข้อเสนอแนะ 3 มาตรการและการวัดผล:**\n\n1. **ขยายการส่งจดหมายเตือนเชิงรุกและทำ A/B Testing ในกลุ่มเคยยื่นภาษีล่าช้า**\n* *แนวทาง:* ส่งจดหมายเตือนล่วงหน้าไปยังกลุ่มที่เคยยื่นล่าช้า พร้อมแบ่งกลุ่มควบคุมที่ไม่ส่งแบบสุ่มเพื่อพิสูจน์สาเหตุ\n* *การวัดผล:* เปรียบเทียบอัตราค้างชำระระหว่างกลุ่มทดลองและกลุ่มควบคุม (มุ่งเป้าลดอัตราค้างชำระจากฐานเดิม 16.2% ให้เข้าใกล้ 11.8% หรือต่ำกว่า)\n\n2. **โครงการช่วยเหลือและติดตามผู้ประกอบการเปิดใหม่ (อายุกิจการ &lt; 3 ปี)**\n* *แนวทาง:* มุ่งเป้าหมายการให้คำปรึกษาแก่ธุรกิจขนาดเล็กและไมโครที่เปิดใหม่ ซึ่งมีอัตราค้างชำระสูง (small 13.7% และ micro 11.8%)\n* *การวัดผล:* วัดการเปลี่ยนแปลงของอัตราค้างชำระในกลุ่มอายุ &lt; 3 ปีหลังดำเนินโครงการ เพื่อดูว่าปรับลดลงสู่ระดับของกลุ่มอายุ 8 ปีขึ้นไป (ประมาณ 4.6% - 5.7%) หรือไม่\n\n3. **ทดสอบโครงการจูงใจให้เปลี่ยนมาใช้ระบบ e-filing**\n* *แนวทาง:* ออกแบบแคมเปญกระตุ้นให้ผู้เสียภาษีที่ยังยื่นกระดาษ (กลุ่มที่มีอัตราค้างชำระ 13.1%) เปลี่ยนมาใช้ e-filing\n* *การวัดผล:* วัดอัตราการเปลี่ยนผ่านสู่ e-filing และเปรียบเทียบอัตราค้างชำระก่อน-หลังการเปลี่ยนระบบ เพื่อทดสอบว่าอัตราค้างชำระปรับลดลงมาอยู่ที่ระดับ 6.3% หรือไม่\n# รายงานจริงจาก Gemini ที่ได้จาก prompt ใหม่ (ใช้แทนถ้าเรียก Gemini ไม่ได้)\nsample_report2 = \"\"\"**รายงานสรุปสำหรับผู้บริหาร**\nภาพรวมอัตราการค้างชำระภาษีอยู่ที่ 9.0% โดยกลุ่มธุรกิจก่อสร้าง (CONSTR 14.2%) และร้านอาหาร (FOOD 10.2%) มีอัตราสูงสุด สำหรับปัจจัยด้านการยื่นแบบ การไม่ใช้ e-filing สัมพันธ์กับอัตราค้างชำระที่สูงกว่า (13.1% เทียบกับ 6.3% ของผู้ใช้) ซึ่งเป็นเพียงความสัมพันธ์และต้องทดสอบเชิงลึกเพิ่มเติมว่าระบบช่วยลดการค้างชำระได้จริงหรือไม่ ในด้านขนาดธุรกิจ ข้อมูลภาพรวมชี้ว่า micro ค้างชำระสูงสุด (10.7%) แต่เมื่อวิเคราะห์จำแนกตามอายุ พบว่าอายุการดำเนินกิจการเป็นปัจจัยร่วมที่สำคัญ โดยกลุ่มที่เปิดไม่เกิน 3 ปี มีอัตราค้างชำระสูงทั้งใน micro (11.8%) และ small (13.7%) ก่อนจะลดลงเหลือ 5.7% และ 4.6% เมื่ออายุ 8 ปีขึ้นไป จึงสรุปไม่ได้ว่าขนาดธุรกิจเป็นสาเหตุ ขณะที่จดหมายเตือน แม้ตัวเลขรวมจะพบว่ากลุ่มที่ได้รับจดหมายมีอัตราค้างชำระสูงกว่า (10.5% เทียบกับ 8.1%) แต่เนื่องจากการส่งจดหมายเลือกส่งเฉพาะผู้เคยยื่นช้า เมื่อควบคุมกลุ่มตัวแปร (ตารางเทียบภายในกลุ่ม) พบว่าในกลุ่มที่เคยยื่นช้า การได้รับจดหมายมีอัตราค้างชำระ 11.8% (ต่ำกว่ากลุ่มไม่ได้รับที่ 16.2%) และในกลุ่มที่ไม่เคยยื่นช้า การได้รับจดหมายมีอัตราค้างชำระ 3.4% (ต่ำกว่ากลุ่มไม่ได้รับที่ 5.6%) ชี้ให้เห็นว่าจดหมายเตือนสัมพันธ์กับการลดลงของการค้างชำระ แต่ยังต้องยืนยันผลเชิงสาเหตุด้วยการทดลองแบบสุ่ม (A/B Testing) เนื่องจากข้อมูลนี้ไม่ได้มาจากการทดลอง\n\n---\n\n**ข้อเสนอแนะ 3 มาตรการและการวัดผล:**\n\n1. **ขยายการส่งจดหมายเตือนเชิงรุกและทำ A/B Testing ในกลุ่มเคยยื่นภาษีล่าช้า**\n* *แนวทาง:* ส่งจดหมายเตือนล่วงหน้าไปยังกลุ่มที่เคยยื่นล่าช้า พร้อมแบ่งกลุ่มควบคุมที่ไม่ส่งแบบสุ่มเพื่อพิสูจน์สาเหตุ\n* *การวัดผล:* เปรียบเทียบอัตราค้างชำระระหว่างกลุ่มทดลองและกลุ่มควบคุม (มุ่งเป้าลดอัตราค้างชำระจากฐานเดิม 16.2% ให้เข้าใกล้ 11.8% หรือต่ำกว่า)\n\n2. **โครงการช่วยเหลือและติดตามผู้ประกอบการเปิดใหม่ (อายุกิจการ &lt; 3 ปี)**\n* *แนวทาง:* มุ่งเป้าหมายการให้คำปรึกษาแก่ธุรกิจขนาดเล็กและไมโครที่เปิดใหม่ ซึ่งมีอัตราค้างชำระสูง (small 13.7% และ micro 11.8%)\n* *การวัดผล:* วัดการเปลี่ยนแปลงของอัตราค้างชำระในกลุ่มอายุ &lt; 3 ปีหลังดำเนินโครงการ เพื่อดูว่าปรับลดลงสู่ระดับของกลุ่มอายุ 8 ปีขึ้นไป (ประมาณ 4.6% - 5.7%) หรือไม่\n\n3. **ทดสอบโครงการจูงใจให้เปลี่ยนมาใช้ระบบ e-filing**\n* *แนวทาง:* ออกแบบแคมเปญกระตุ้นให้ผู้เสียภาษีที่ยังยื่นกระดาษ (กลุ่มที่มีอัตราค้างชำระ 13.1%) เปลี่ยนมาใช้ e-filing\n* *การวัดผล:* วัดอัตราการเปลี่ยนผ่านสู่ e-filing และเปรียบเทียบอัตราค้างชำระก่อน-หลังการเปลี่ยนระบบ เพื่อทดสอบว่าอัตราค้างชำระปรับลดลงมาอยู่ที่ระดับ 6.3% หรือไม่\"\"\"\nif \"report2\" not in globals():\n    report2 = sample_report2\n# คำเชิงสาเหตุในรายงานใหม่: อ่านประโยครอบคำ ไม่ใช่แค่นับ\nfor w in causal:\n    for m in re.finditer(re.escape(w), report2.lower()):\n        print(\"⚠️\", w, \"→ …\" + report2[max(0, m.start() - 50):m.end() + 50].replace(\"\\n\", \" \") + \"…\")\n⚠️ สาเหตุ → …มื่ออายุ 8 ปีขึ้นไป จึงสรุปไม่ได้ว่าขนาดธุรกิจเป็นสาเหตุ ขณะที่จดหมายเตือน แม้ตัวเลขรวมจะพบว่ากลุ่มที่ได้ร…\n⚠️ สาเหตุ → …นธ์กับการลดลงของการค้างชำระ แต่ยังต้องยืนยันผลเชิงสาเหตุด้วยการทดลองแบบสุ่ม (A/B Testing) เนื่องจากข้อมูลน…\n⚠️ สาเหตุ → …า พร้อมแบ่งกลุ่มควบคุมที่ไม่ส่งแบบสุ่มเพื่อพิสูจน์สาเหตุ * *การวัดผล:* เปรียบเทียบอัตราค้างชำระระหว่างกลุ่…\n⚠️ เนื่องจาก → …ายมีอัตราค้างชำระสูงกว่า (10.5% เทียบกับ 8.1%) แต่เนื่องจากการส่งจดหมายเลือกส่งเฉพาะผู้เคยยื่นช้า เมื่อควบคุม…\n⚠️ เนื่องจาก → …นยันผลเชิงสาเหตุด้วยการทดลองแบบสุ่ม (A/B Testing) เนื่องจากข้อมูลนี้ไม่ได้มาจากการทดลอง  ---  **ข้อเสนอแนะ 3 …\n⚠️ ช่วยลด → …ียงความสัมพันธ์และต้องทดสอบเชิงลึกเพิ่มเติมว่าระบบช่วยลดการค้างชำระได้จริงหรือไม่ ในด้านขนาดธุรกิจ ข้อมูลภ…\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nเทียบรายงานใหม่กับรายงานเดิม: Gemini ยังสรุปเกินหลักฐานตรงไหนอีกไหม prompt ที่ดีขึ้นแทนการตรวจได้หรือไม่\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nดีขึ้นมาก: เมื่อบอกบริบทและส่งตารางเทียบภายในกลุ่ม Gemini ระบุเองว่าจดหมายสัมพันธ์กับการค้างชำระที่ต่ำลงในทั้งสองกลุ่ม และขนาด micro ซ้อนกับอายุกิจการ แต่ยังมีจุดต้องตรวจ: อ้างตัวเลขจากกลุ่มเล็กโดยไม่บอกขนาด, บางรอบเสนอวัดผลแบบก่อน-หลังที่ไม่มีกลุ่มควบคุม และไม่ทำตามรูปแบบที่ขอ คำว่า “สาเหตุ” ในรายงานใหม่กลับมีมากกว่าเดิม เพราะใช้ในประโยคอย่าง “สรุปไม่ได้ว่า…เป็นสาเหตุ” การนับคำจึงตัดสินไม่ได้ ต้องอ่านประโยค prompt ที่ดีลดข้อผิดพลาดได้ แต่แทนการตรวจไม่ได้ ตัวเลขทุกตัวยังต้องคำนวณซ้ำ และข้อสรุปยังต้องเทียบกับหลักฐาน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#สรป",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#สรป",
+    "title": "Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)",
+    "section": "สรุป",
+    "text": "สรุป\n\nรายงานของ AI อ่านลื่น แต่ ทุกตัวเลขต้องตรวจได้ และ ทุกคำว่า “ทำให้” ต้องมีหลักฐานเชิงสาเหตุ\nการส่งมาตรการ (จดหมาย, SMS) ให้กลุ่มเสี่ยงก่อน ทำให้มาตรการดูเหมือนไม่ได้ผลเมื่อเทียบตรงๆ\nNIST AI 600-1 จัด confabulation (AI สร้างข้อความที่มั่นใจแต่ผิด) เป็นความเสี่ยงหลักของ GenAI: ต้องมีคนตรวจก่อนใช้ตัดสินใจ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html",
+    "href": "m2-predictive-modeling/index.html",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "",
+    "text": "หัวข้อ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#หวขอ",
+    "href": "m2-predictive-modeling/index.html#หวขอ",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "",
+    "text": "Machine Learning และ Ensemble Models\nAdvanced Model Evaluation\nHyperparameter Optimization\nImbalanced Data\nModel Calibration\nCost-sensitive Learning\nExplainable AI",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#labs",
+    "href": "m2-predictive-modeling/index.html#labs",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#recap",
+    "href": "m2-predictive-modeling/index.html#recap",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html",
+    "href": "w1-human-ai-modeling/index.html",
+    "title": "Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์",
+    "section": "",
+    "text": "โจทย์\nเปรียบเทียบผลการออกแบบและประเมินโมเดลระหว่างการทำงานของ Data Scientist กับการใช้ AI ช่วยวิเคราะห์ โดยเน้นความถูกต้อง ความสามารถในการอธิบาย และต้นทุนความผิดพลาด",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html#labs",
+    "href": "w1-human-ai-modeling/index.html#labs",
+    "title": "Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html#recap",
+    "href": "w1-human-ai-modeling/index.html#recap",
+    "title": "Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html",
+    "href": "m3-forecasting/index.html",
+    "title": "Module 3: การพยากรณ์อนุกรมเวลาด้วย AI",
+    "section": "",
+    "text": "หัวข้อ",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#หวขอ",
+    "href": "m3-forecasting/index.html#หวขอ",
+    "title": "Module 3: การพยากรณ์อนุกรมเวลาด้วย AI",
+    "section": "",
+    "text": "Time Series Forecasting\nML-based Forecasting\nTime-series Cross-validation\nForecast Uncertainty\nExternal Factors และ Feature Engineering\nAI-assisted Forecast Interpretation",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#labs",
+    "href": "m3-forecasting/index.html#labs",
+    "title": "Module 3: การพยากรณ์อนุกรมเวลาด้วย AI",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#recap",
+    "href": "m3-forecasting/index.html#recap",
+    "title": "Module 3: การพยากรณ์อนุกรมเวลาด้วย AI",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html",
+    "href": "m4-causal-whatif/index.html",
+    "title": "Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if",
+    "section": "",
+    "text": "หัวข้อ",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#หวขอ",
+    "href": "m4-causal-whatif/index.html#หวขอ",
+    "title": "Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if",
+    "section": "",
+    "text": "Correlation vs Causation\nConfounding และ Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation ภายใต้สมมติฐานที่กำหนด",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#labs",
+    "href": "m4-causal-whatif/index.html#labs",
+    "title": "Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#recap",
+    "href": "m4-causal-whatif/index.html#recap",
+    "title": "Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html",
+    "href": "w2-forecast-scenario/index.html",
+    "title": "Workshop: พยากรณ์และเปรียบเทียบสถานการณ์",
+    "section": "",
+    "text": "โจทย์\nสร้างแบบจำลองคาดการณ์และเปรียบเทียบสถานการณ์ พร้อมระบุสมมติฐาน ความไม่แน่นอน และข้อจำกัดของผลวิเคราะห์ โดยไม่ตีความ Simulation ว่าเป็นผลเชิงสาเหตุที่พิสูจน์แล้ว",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html#labs",
+    "href": "w2-forecast-scenario/index.html#labs",
+    "title": "Workshop: พยากรณ์และเปรียบเทียบสถานการณ์",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html#recap",
+    "href": "w2-forecast-scenario/index.html#recap",
+    "title": "Workshop: พยากรณ์และเปรียบเทียบสถานการณ์",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html",
+    "href": "m5-prescriptive/index.html",
+    "title": "Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)",
+    "section": "",
+    "text": "หัวข้อ",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#หวขอ",
+    "href": "m5-prescriptive/index.html#หวขอ",
+    "title": "Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)",
+    "section": "",
+    "text": "Prediction to Decision\nDecision Optimization\nObjective Functions และ Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#labs",
+    "href": "m5-prescriptive/index.html#labs",
+    "title": "Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#recap",
+    "href": "m5-prescriptive/index.html#recap",
+    "title": "Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html",
+    "href": "m6-responsible-decisions/index.html",
+    "title": "Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ",
+    "section": "",
+    "text": "หัวข้อ",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#หวขอ",
+    "href": "m6-responsible-decisions/index.html#หวขอ",
+    "title": "Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ",
+    "section": "",
+    "text": "SHAP และการอธิบาย Model\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness และ Decision Risk\nHuman-in-the-loop Decision Making",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#labs",
+    "href": "m6-responsible-decisions/index.html#labs",
+    "title": "Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#recap",
+    "href": "m6-responsible-decisions/index.html#recap",
+    "title": "Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html",
+    "href": "capstone/index.html",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "",
+    "text": "โจทย์\nพัฒนาต้นแบบที่เชื่อมโยง Predictive Model, Scenario Analysis และ Optimization เพื่อเสนอทางเลือกในการตัดสินใจ พร้อมหลักฐานและข้อจำกัดของข้อเสนอแนะ",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html#labs",
+    "href": "capstone/index.html#labs",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html#recap",
+    "href": "capstone/index.html#recap",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module",
+    "crumbs": [
+      "วันที่ 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  }
+]

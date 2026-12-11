@@ -1,0 +1,713 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Advanced AI-Driven Data Science & Decision Intelligence",
+    "section": "",
+    "text": "Home",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#schedule",
+    "href": "index.html#schedule",
+    "title": "Advanced AI-Driven Data Science & Decision Intelligence",
+    "section": "Schedule",
+    "text": "Schedule\n\n\nDay 1 · AI-Augmented Data Science & Predictive Analytics\nM1 Advanced Data Science with Generative AI\nM2 Advanced AI Predictive Modeling\nWorkshop: Human + AI Predictive Modeling Challenge\n\n\nDay 2 · AI Forecasting, Causal Reasoning & Simulation\nM3 AI-Enhanced Forecasting\nM4 Causal Thinking & What-if Analysis\nWorkshop: AI Forecasting & Scenario Challenge\n\n\nDay 3 · AI Decision Intelligence & Prescriptive Analytics\nM5 AI-Powered Prescriptive Analytics\nM6 Explainable & Responsible AI Decisions\nCapstone: AI Decision Intelligence Challenge",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#learning-outcomes",
+    "href": "index.html#learning-outcomes",
+    "title": "Advanced AI-Driven Data Science & Decision Intelligence",
+    "section": "Learning outcomes",
+    "text": "Learning outcomes\n\nUse generative AI to support advanced data analysis, with checks that show the results are right\nBuild and evaluate predictive and forecasting models for complex problems\nAnalyse uncertainty, explain models, and tell associations apart from causal conclusions\nUse simulation and optimization to compare decision options",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#what-you-need",
+    "href": "index.html#what-you-need",
+    "title": "Advanced AI-Driven Data Science & Decision Intelligence",
+    "section": "What you need",
+    "text": "What you need\n\nA Google account (18+) for Google Colab and Gemini in Colab\nBasic Python (pandas), statistics and machine learning\n\nThe content of this site is released under CC BY-NC-SA 4.0 · notebook code is MIT",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html",
+    "href": "m1-genai-data-science/index.html",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "",
+    "text": "Objectives\nGenerative AI writes exploration code, proposes hypotheses and drafts reports much faster than we can. It also frames the wrong question, claims more than the evidence shows and gets statistics wrong just as fluently. This module practises an analysis loop where the AI proposes and a person checks, from framing the question to the final report.\nAfter this module you will be able to",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#objectives",
+    "href": "m1-genai-data-science/index.html#objectives",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "",
+    "text": "turn a manager’s question into analytical questions and name the type of each\nuse Gemini in Colab to explore data, propose hypotheses and suggest features, and check the results with code\ncheck statistical results when many tests were run, and confirm them on data not used yet\nfind and prevent data leakage and selection bias\ncheck a report an AI wrote and point out its mistakes with evidence",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#running-example-retail-sales",
+    "href": "m1-genai-data-science/index.html#running-example-retail-sales",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "Running example: retail sales",
+    "text": "Running example: retail sales\nThis page uses simulated dataset D (retail.csv): weekly sales of 20 stores of a fictional chain, 2023–2025 (3,140 rows), with columns store, region, week, sales_mthb (million THB), promo, holiday, temp_c. Every number on this page was computed from that file. The labs use the other datasets (A, B, C, E).\nThe manager asks: “Which stores sold less this year, why, and should we run more promotions?”",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#frame-the-question-analytical-problem-framing",
+    "href": "m1-genai-data-science/index.html#frame-the-question-analytical-problem-framing",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "1. Frame the question (Analytical Problem Framing)",
+    "text": "1. Frame the question (Analytical Problem Framing)\nOne sentence from a manager often holds several types of question, and each type needs a different kind of evidence. Leek & Peng (2015) point out that the most common mistake is answering one type of question with the method for another, for example answering a causal question with a correlation.\n\n\n\n\n\n\n\n\nSub-question\nType\nCan our data answer it?\n\n\n\n\nWhich stores’ sales fell most in 2025?\ndescriptive\nyes, directly\n\n\nHow much will each store sell next week?\npredictive\nyes, using only what is known before the forecast date\n\n\nWhy did sales fall?\ncausal\npartly: needs an event with a known date and a comparison group\n\n\nHow much would sales rise with more promotions?\ncausal (what-if)\ncareful: promotions were not random (see section 2)\n\n\n\nBefore analysing, write down three things (Google, ML Problem Framing): the output you need, the decision it will feed, and how you will measure success.\n\n\n\n\n\n\nflowchart TD\n  Q[\"Manager's question\"] --&gt; F[\"Split into sub-questions&lt;br/&gt;+ name each type\"]\n  F --&gt; A[\"Gemini proposes&lt;br/&gt;code / hypotheses / features\"]\n  A --&gt; V{\"A person checks&lt;br/&gt;numbers · statistics · claims\"}\n  V -- pass --&gt; R[\"Conclude only what&lt;br/&gt;the evidence supports\"]\n  V -- fail --&gt; A",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ai-assisted-eda-and-hypotheses",
+    "href": "m1-genai-data-science/index.html#ai-assisted-eda-and-hypotheses",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "2. AI-assisted EDA and hypotheses",
+    "text": "2. AI-assisted EDA and hypotheses\n\nThe AI is fast\nAsk Gemini to compare each store’s average weekly sales in 2025 with 2024 and you get an overview in seconds:\n\n\n\nStore\n2024 (M THB/week)\n2025\nChange\n\n\n\n\nS11\n1.659\n1.375\n−17.2%\n\n\nS17\n1.512\n1.332\n−11.9%\n\n\nS04\n1.623\n1.503\n−7.4%\n\n\nthe other 17 stores\n\n\n−3.6% to +6.9% (median +1.6%)\n\n\nwhole chain\n\n\n−0.2%\n\n\n\nThe chain total barely moved, yet three stores fell clearly: a total can hide problems in a few stores. The next question is what happened to those three and when it started (S11, for example, fell from 1.61 to 1.41 M THB a week after early February 2025). The data cannot say why; you have to ask people on the ground, e.g. whether a competitor opened nearby.\n\n\nThe AI overclaims just as easily\nA hypothesis that looks proven: ask Gemini whether the weather matters and it may run a regression and report “each 1 °C adds 1.5% to sales (p &lt; 10⁻⁸⁰)”. That sounds solid, but comparing within the same week (removing the season) leaves 0.03% per °C (p = 0.85). Temperature simply moves with the season, as sales do. A tiny p-value does not make something a cause.\nA measure that was not random: comparing directly, promotion weeks sell ×1.098 more (9.8%). But the chain runs promotions more often in slow periods (35% of weeks in October–January against 17% in other months). Comparing within the same store and week, the lift is ×1.117 (95% CI 1.110–1.124). The direct comparison understates the promotion’s effect, because promotion weeks were different to begin with.\n\n\n\n\n\n\nWarningStill not a proven causal effect\n\n\n\n×1.117 is better than the direct comparison because store and week are held fixed, but there may be other reasons the chain chose those weeks. Module 4 covers how to estimate causal effects properly.\n\n\nBenchmarks of AI agents that analyse data on their own confirm the need to check: in DiscoveryBench (Majumder et al., 2025) the best system recovered the correct data-driven finding only about 25% of the time.\nIn the labs: Lab 1 uses hospital appointments (A). Learners ask Gemini for 5 hypotheses and find that patients who got an SMS reminder missed more appointments (23.3% vs 20.2%), because the hospital texted high-risk patients first.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#ai-assisted-feature-exploration",
+    "href": "m1-genai-data-science/index.html#ai-assisted-feature-exploration",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "3. AI-assisted feature exploration",
+    "text": "3. AI-assisted feature exploration\nLLMs suggest good features because they understand what the columns mean (see CAAFE, Hollmann et al., 2023). But every feature must pass one question: “on the day of the forecast, do we know this value yet?”\nExample: forecasting each store’s sales next week\n\n\n\n\n\n\n\n\nFeature an AI might suggest\nKnown before the forecast?\nUse it?\n\n\n\n\nsales in the last 4 weeks\nyes\n✅\n\n\npromotion / holiday next week\nyes, if planned ahead\n✅\n\n\nthe month’s average sales (including the target week)\nno\n❌ leakage\n\n\nnext week’s actual temperature\nno (only the weather forecast)\n⚠️ use the forecast instead\n\n\n\nWhether a new feature helps is measured on test data, not taken from the AI’s explanation. In Lab 3 Gemini says its features “help the forecast”; measured, MAE only goes from 5.89 to 5.83 µg/m³.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#statistical-validation",
+    "href": "m1-genai-data-science/index.html#statistical-validation",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "4. Statistical validation",
+    "text": "4. Statistical validation\nTest 20 stores at the 0.05 level and, even if no store really changed, you expect about one “significant drop” by chance. The more ways an AI slices the data (region × period × product), the more hidden tests there are (Gelman & Loken call this the garden of forking paths).\nAlways:\n\ncount every test you tried, not only the ones you report\ncorrect for multiple testing with Holm (controls FWER) or Benjamini–Hochberg (controls FDR); see ISLP chapter 13\nconfirm on data you have not looked at, e.g. explore one year and confirm on another\n\nIn dataset D, testing each store for lower sales in 2025 than in 2024 gives p &lt; 0.05 for three stores (S04, S11, S17), and all three survive BH. That makes the result more credible than one that disappears after correction, but it still says only that sales fell, not why.\nIn the labs: in Lab 2 Gemini tests 40 cells and finds 4 with p &lt; 0.05, without mentioning multiple testing. After BH one remains, and the next year’s data confirms two.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#data-leakage-and-analytical-bias",
+    "href": "m1-genai-data-science/index.html#data-leakage-and-analytical-bias",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "5. Data leakage and analytical bias",
+    "text": "5. Data leakage and analytical bias\nData leakage means the model sees information it will not have in real use, so its evaluation looks better than it is. Kapoor & Narayanan (2023) found it in ML-based research across many fields and grouped its causes. Common ones:\n\n\n\n\n\n\n\n\nType\nExample in the retail data\nPrevention\n\n\n\n\na feature that uses the future\nthe month’s average including the target week\nask of every feature whether it is known before the decision\n\n\na random train/test split on a time series\nrandom test weeks, so the model sees the weeks before and after\nsplit by time: train on the past, test on the future\n\n\npreprocessing before the split\nscaling sales by the 3-year mean\nput every step in a Pipeline fitted on the training data only\n\n\nduplicates across train and test\nthe same store-week on both sides\ncheck for repeated keys\n\n\n\nThe first warning sign: a result that is too good, far better than a simple baseline such as “last week’s sales”.\nAnalytical bias comes not only from wrong code but from how the data came to be (Suresh & Guttag, 2021), such as promotions the chain chose to run in slow weeks (section 2), or data kept only for stores still open (closed stores vanish). Twenty-nine teams given the same data still reached very different conclusions (Silberzahn et al., 2018), so analysis choices must be written down where others can check them.\nIn the labs: in Lab 3 a leaky 7-day PM2.5 forecast scores MAE 1.95; without future features and with a time split it scores 5.89, only a little better than the baseline (6.11).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#verifying-ai-generated-analysis",
+    "href": "m1-genai-data-science/index.html#verifying-ai-generated-analysis",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "6. Verifying AI-generated analysis",
+    "text": "6. Verifying AI-generated analysis\nNIST AI 600-1 lists confabulation (confident but false output) as a main GenAI risk. An AI analysis should pass a 4-point checklist before it informs a decision:\n\n\n\n\n\n\n\n\nPoint\nWhat to check\nHow\n\n\n\n\n1. Numbers\nevery number matches the data\nrecompute with your own code\n\n\n2. Method\nthe statistics are right (number of tests, data split)\nread the code and run it again\n\n\n3. Claims\nnothing goes beyond the evidence\nfind causal words (“causes”, “because”, “reduces”) and ask what the evidence is\n\n\n4. Consequences\nwho is harmed if the recommendation is wrong\nthink about the groups selected and not selected\n\n\n\nIn our real run (2026-12-11), the tax report Gemini wrote had every number right, yet all 3 runs called reminder letters “ineffective” from a direct comparison, although the letters went to businesses that had filed late before. Point 1 passes; point 3 fails. See the real report and how to check it in Lab 4.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#labs",
+    "href": "m1-genai-data-science/index.html#labs",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "Labs",
+    "text": "Labs\nEvery lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page only when you are stuck.\n\n\n\nLab\n📖 Read on the web\n✏️ Starter\n✅ Answers\n\n\n\n\nLab 1: Frame the question, then explore the data with Gemini · 25 min · dataset A\nanswers + outputs\nColab\nColab\n\n\nLab 2: Four “unusual” groups: how many are real? · 20 min · dataset B\nanswers + outputs\nColab\nColab\n\n\nLab 3: A PM2.5 forecast that is too good to be true · 25 min · dataset E\nanswers + outputs\nColab\nColab\n\n\nLab 4: Check a report Gemini wrote (Exercise) · 25 min · dataset C\nanswers + outputs\nColab\nColab\n\n\n\nDatasets A–D are simulated and do not come from any real organisation. Dataset E is modelled air-quality data from Open-Meteo (CC BY 4.0), not station measurements.\nExercise (category 2, 15%): Lab 4 is the assessed exercise. Hand in at least 3 findings, each with evidence, plus your improved prompt and Gemini’s new answer.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#review-questions",
+    "href": "m1-genai-data-science/index.html#review-questions",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "Review questions",
+    "text": "Review questions\n\nThe manager asks “should we run more promotions?” How would you split it into sub-questions, and what type is each?\nWhy does a direct comparison of promotion and non-promotion weeks give a smaller lift than a comparison within the same store and week?\nA regression says temperature affects sales with p &lt; 10⁻⁸⁰. Why can we still not conclude that hot weather boosts sales?\nAn AI slices the data into 5 regions × 12 months and reports only the cells with p &lt; 0.05. What do you ask next?\nCan “this month’s average sales” be a feature for forecasting next week’s sales? Why?\nHow can an AI report with every number right still be wrong?",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#sources",
+    "href": "m1-genai-data-science/index.html#sources",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "Sources",
+    "text": "Sources\n\nYu & Barter, Veridical Data Science, chapters 2–3 (the data science life cycle, framing) and 5 (EDA) · https://vdsbook.com\nLeek & Peng (2015), “What is the question?”, Science 347(6228) · https://doi.org/10.1126/science.aaa6146\nGoogle, Introduction to ML Problem Framing · https://developers.google.com/machine-learning/problem-framing\nMajumder et al. (2025), “DiscoveryBench”, ICLR 2025 · https://arxiv.org/abs/2407.01725\nHollmann, Müller & Hutter (2023), “CAAFE”, NeurIPS 2023 · https://arxiv.org/abs/2305.03403\nJames et al. (2023), ISLP, chapter 13 “Multiple Testing” · https://www.statlearning.com\nGelman & Loken (2014), “The Statistical Crisis in Science”, American Scientist 102\nKapoor & Narayanan (2023), “Leakage and the reproducibility crisis in ML-based science”, Patterns 4(9) · https://doi.org/10.1016/j.patter.2023.100804\nscikit-learn User Guide §12 “Common pitfalls and recommended practices” · https://scikit-learn.org/stable/common_pitfalls.html\nSuresh & Guttag (2021), “A Framework for Understanding Sources of Harm throughout the ML Life Cycle”, EAAMO ’21 · https://arxiv.org/abs/1901.10002\nSilberzahn et al. (2018), “Many analysts, one data set”, AMPPS 1(3) · https://doi.org/10.1177/2515245917747646\nNIST AI 600-1 (2024), Generative AI Profile · https://doi.org/10.6028/NIST.AI.600-1",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/index.html#recap",
+    "href": "m1-genai-data-science/index.html#recap",
+    "title": "Module 1: Advanced Data Science with Generative AI",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module\n\n\n\n\n\n\nNote5 points to remember\n\n\n\n\nStart from the type of question (descriptive / predictive / causal) before choosing a method. A manager’s question is often causal and must be split into questions the data can answer (Lab 1).\nEvery number an AI quotes must be reproducible, and a difference between groups in observational data may come from confounding, such as texting high-risk patients first (Lab 1).\nTesting many groups means reporting how many tests you ran: correct for multiple testing (Holm / BH) and confirm on data you have not looked at (Lab 2).\nA result that is too good is a sign of data leakage: every feature must be known on the day of the decision; split by time; compare with a baseline (Lab 3).\nCheck an AI report with a 4-point checklist: numbers, statistics, conclusions beyond the evidence, consequences of the recommendations (Lab 4).\n\n\n\nAfter this module you should be able to\n\nturn a manager’s question into analytical questions and say which ones your data can answer\nprompt Gemini to explore data, then check its numbers and conclusions with code\nexplain why a difference between groups is not yet causal evidence\ncorrect for multiple testing and keep exploration data apart from confirmation data\nfind features that leak future information, and evaluate a model with a time-based split\n\nCommon mistakes\n\n\n\n\n\n\n\nYou see\nAsk\n\n\n\n\n“The group that got measure X has more problems, so X does not work”\nwho decided which group got X?\n\n\n“We found 4 significant groups”\nhow many groups were tested, and does it replicate on new data?\n\n\n“The model is 3 times more accurate than the old method”\nwhich features are known before the decision day, and how was the test set split?\n\n\na fluent, confident AI report\nwhere does each number come from, and what evidence backs each “causes”?\n\n\n\nNext: Module 2 builds on today (splitting data correctly, no leakage, comparing with a baseline) to build and evaluate predictive models properly.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Module 1: Advanced Data Science with Generative AI</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "",
+    "text": "1. What type of question is it?\nThe hospital director asks: “How do we get fewer patients to miss their appointments (no-shows)?” Every empty slot is a doctor’s time lost, and other patients wait longer.\nIn this lab we will\nBefore opening the data, ask what kind of answer the question needs (Leek & Peng 2015 name six types; we use three).\nThe most common mistake is answering a causal question with a descriptive analysis: seeing that group A has a higher rate and concluding that A is the cause.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#what-type-of-question-is-it",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#what-type-of-question-is-it",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "",
+    "text": "Type\nAsks\nExample\n\n\n\n\nDescriptive\nwhat happened, how much\nwhat share of patients missed appointments last year; which clinic had the most\n\n\nPredictive\nwho or when it will happen\nwhich of tomorrow’s appointments are likely to be missed\n\n\nCausal\nif we change X, will Y change\nif we text every patient a reminder, will fewer miss appointments\n\n\n\n\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nWhat type is the director’s question, “How do we get fewer patients to miss appointments?”, and can routinely recorded past appointment data (no experiment) answer it directly?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIt is a causal question: it asks whether doing something will change the outcome. Past observational data cannot answer it directly, but it splits into questions it can answer: descriptive (who, when, which clinic misses most) and predictive (which appointments are at risk, to choose whom to remind). A causal question such as “does an SMS help?” needs an experiment or a causal design (Module 4).\n\n\n\n# ✏️ TODO 1: compute the overall no-show rate, and the rate by clinic sorted from high to low (a descriptive question)\n# overall no-show rate\nprint(\"no-show rate:\", round(df[\"___\"].mean(), 3))\ndf.groupby(\"___\")[\"no_show\"].mean().round(3).sort_values(ascending=False)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# overall no-show rate\nprint(\"no-show rate:\", round(df[\"no_show\"].mean(), 3))\ndf.groupby(\"clinic\")[\"no_show\"].mean().round(3).sort_values(ascending=False)\nno-show rate: 0.213\nclinic\nENT     0.241\nPED     0.233\nSURG    0.212\nOBG     0.211\nMED     0.196\nName: no_show, dtype: float64",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#let-gemini-explore-the-data-and-propose-hypotheses",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#let-gemini-explore-the-data-and-propose-hypotheses",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "2. Let Gemini explore the data and propose hypotheses",
+    "text": "2. Let Gemini explore the data and propose hypotheses\nGemini explores data quickly, but a benchmark of AI on data-driven discovery (DiscoveryBench, ICLR 2025) found that the best system solved only about a quarter of the tasks. Our job is to check, not to trust.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel in Colab (the ✦ button at the bottom) and use this prompt. Read the whole answer before you run the code Gemini writes.\nPrompt:\nDataFrame df holds outpatient appointments; no_show = 1 means the patient did not come. Explore which factors are related to no_show and propose 5 hypotheses. For each, give the no_show rate of the groups you compare as numbers.\nCheck Gemini’s answer:\n\nGuesses column names before looking at the data (e.g. sms_reminder), hits a KeyError, then fixes itself: look at what code Gemini ran.\nAdds new columns to df itself (e.g. lead_group): later cells run on the changed df.\nPicks its own cut-offs (3 days of waiting, 10 km of distance), which change from run to run.\nDoes not give group sizes (n), even for tiny groups such as patients with 4–5 past no-shows.\nAdds causal reasons the data does not show, e.g. “distance makes patients miss appointments”.\nOn SMS, some runs mention that texted patients may already be high-risk, but never check it: check it yourself in the stratified table below.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nfor col in [\"sms_sent\", \"insurance\", \"clinic\"]:\n    print(df.groupby(col)[\"no_show\"].mean().round(3).to_dict())\nprint(df.groupby(pd.cut(df[\"lead_days\"], [-1, 7, 14, 30, 90]), observed=True)[\"no_show\"].mean().round(3).to_dict())\nprint(df.groupby(pd.cut(df[\"age\"], [-1, 17, 34, 64, 120]), observed=True)[\"no_show\"].mean().round(3).to_dict())\n\n\n\n{0: 0.202, 1: 0.233}\n{'CSMBS': 0.241, 'SSS': 0.216, 'UCS': 0.206}\n{'ENT': 0.241, 'MED': 0.196, 'OBG': 0.211, 'PED': 0.233, 'SURG': 0.212}\n{Interval(-1, 7, closed='right'): 0.169, Interval(7, 14, closed='right'): 0.176, Interval(14, 30, closed='right'): 0.249, Interval(30, 90, closed='right'): 0.372}\n{Interval(-1, 17, closed='right'): 0.233, Interval(17, 34, closed='right'): 0.287, Interval(34, 64, closed='right'): 0.21, Interval(64, 120, closed='right'): 0.155}",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#check-the-numbers-gemini-quotes",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#check-the-numbers-gemini-quotes",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "3. Check the numbers Gemini quotes",
+    "text": "3. Check the numbers Gemini quotes\nCopy the no_show rates Gemini quoted into the list below (column, group value, the rate Gemini gave), then run the 🔎 cell: it recomputes every one from the data. Use columns that are already groups, such as sms_sent, clinic, insurance, sex.\n# ✏️ TODO 2: enter at least 3 numbers Gemini quoted, as (column, group value, rate)\n# the numbers Gemini quoted (copy them from Gemini's answer)\nclaims = [\n    (\"___\", ___, ___),\n]\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# the numbers Gemini quoted (copy them from Gemini's answer)\nclaims = [\n    (\"sms_sent\", 1, 0.233),\n    (\"sms_sent\", 0, 0.202),\n    (\"insurance\", \"CSMBS\", 0.241),\n]\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert len(claims) &gt;= 3, \"enter at least 3 numbers\"\nfor col, value, rate in claims:\n    assert col in df.columns, f\"no column {col}\"\n    real = df.loc[df[col] == value, \"no_show\"].mean()\n    ok = abs(real - rate) &lt;= 0.005\n    print(f\"{'✅' if ok else '❌'} {col} = {value}: Gemini {rate} · data {real:.3f}\")\n✅ sms_sent = 1: Gemini 0.233 · data 0.233\n✅ sms_sent = 0: Gemini 0.202 · data 0.202\n✅ insurance = CSMBS: Gemini 0.241 · data 0.241",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#the-numbers-are-right-but-is-the-conclusion",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#the-numbers-are-right-but-is-the-conclusion",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "4. The numbers are right, but is the conclusion?",
+    "text": "4. The numbers are right, but is the conclusion?\nCorrect numbers can still lead to a wrong conclusion. Example: patients who got an SMS reminder missed appointments more often than those who did not.\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nIf Gemini proposes “SMS makes patients miss appointments more; stop sending it”, can this data confirm that? Think about whom the hospital probably chose to text.\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nNo. SMS was not sent at random: the hospital texted patients who had missed before or booked far ahead, who were already at high risk, so the SMS group is full of high-risk patients. This is confounding. Within the same risk group (next cell) patients who got an SMS missed less, but that is still only first evidence: a causal conclusion needs an experiment or the methods of Module 4.\n\n\n\n# group patients by the risk the hospital could see before sending an SMS\ndf[\"risk\"] = ((df[\"prior_noshow\"] &gt; 0) | (df[\"lead_days\"] &gt; 21)).map({True: \"high\", False: \"low\"})\ndf.groupby([\"risk\", \"sms_sent\"])[\"no_show\"].agg([\"mean\", \"size\"]).round(3)\n                mean  size\nrisk sms_sent             \nhigh 0         0.319  1023\n     1         0.249  1994\nlow  0         0.158  2739\n     1         0.098   244",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#sort-the-hypotheses-by-type",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#sort-the-hypotheses-by-type",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "5. Sort the hypotheses by type",
+    "text": "5. Sort the hypotheses by type\nGive each question’s type (\"descriptive\", \"predictive\" or \"causal\") and whether this (observational) data can answer it (True/False).\n# ✏️ TODO 3: fill in the type and True/False for all 4 questions\n# each question's type, and whether this data can answer it\nquestions = {\n    \"Q1 Which clinic had the highest no-show rate in 2025?\": (\"___\", ___),\n    \"Q2 Which of next week's appointments are likely to be missed?\": (\"___\", ___),\n    \"Q3 If we text everyone, by how much will the no-show rate fall?\": (\"___\", ___),\n    \"Q4 If we book appointments closer to the date, will more patients come?\": (\"___\", ___),\n}\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# each question's type, and whether this data can answer it\nquestions = {\n    \"Q1 Which clinic had the highest no-show rate in 2025?\": (\"descriptive\", True),\n    \"Q2 Which of next week's appointments are likely to be missed?\": (\"predictive\", True),\n    \"Q3 If we text everyone, by how much will the no-show rate fall?\": (\"causal\", False),\n    \"Q4 If we book appointments closer to the date, will more patients come?\": (\"causal\", False),\n}\n\n\n\n# 🔎 Check: run this cell to test the code above\nkey = [(\"descriptive\", True), (\"predictive\", True), (\"causal\", False), (\"causal\", False)]\nfor (q, got), want in zip(questions.items(), key):\n    print(\"✅\" if got == want else \"❌\", q.split()[0], got)\nassert list(questions.values()) == key, \"some answers differ\"\n✅ Q1 ('descriptive', True)\n✅ Q2 ('predictive', True)\n✅ Q3 ('causal', False)\n✅ Q4 ('causal', False)",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab1-framing-eda.html#summary",
+    "href": "m1-genai-data-science/m1-lab1-framing-eda.html#summary",
+    "title": "Lab 1: Frame the question, then explore the data with Gemini",
+    "section": "Summary",
+    "text": "Summary\n\nStart from the type of question before choosing a method.\nGemini explores data quickly, but every number must be reproducible and no conclusion may go beyond the evidence.\nA difference between groups in observational data may come from confounding (texting the high-risk patients).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lab 1: Frame the question, then explore the data with Gemini</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html",
+    "href": "m1-genai-data-science/m1-lab2-validation.html",
+    "title": "Lab 2: Four “unusual” groups: how many are real?",
+    "section": "",
+    "text": "Confirm on data we have not looked at\nA permit office takes requests from 8 districts and of 5 types. The director wants to know which district and request type finish late (past the SLA) unusually often, to send a team to review the work there.\n8 × 5 = 40 cells. Test each at the 0.05 level and you can find “unusual” cells even when nothing is unusual. This lab practises telling a real signal from chance.\nThe reference function below runs the test the prompt asked for. We use it to check Gemini’s code, and again on the 2025 data.\nThe best evidence that a cell is really unusual is seeing it again in new data that was not used to form the hypothesis.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: Four \"unusual\" groups: how many are real?</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html#confirm-on-data-we-have-not-looked-at",
+    "href": "m1-genai-data-science/m1-lab2-validation.html#confirm-on-data-we-have-not-looked-at",
+    "title": "Lab 2: Four “unusual” groups: how many are real?",
+    "section": "",
+    "text": "# ✏️ TODO 2: call test_cells on the 2025 data (confirm)\n# test the cells with p &lt; 0.05 in 2024 again on the 2025 data\nfound = res[res[\"p\"] &lt; 0.05][[\"district\", \"request_type\", \"rate\", \"p\", \"bh\"]]\nagain = test_cells(___)[[\"district\", \"request_type\", \"rate\", \"p\"]]\nfound.merge(again, on=[\"district\", \"request_type\"], suffixes=(\"_2024\", \"_2025\")).round(4)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# test the cells with p &lt; 0.05 in 2024 again on the 2025 data\nfound = res[res[\"p\"] &lt; 0.05][[\"district\", \"request_type\", \"rate\", \"p\", \"bh\"]]\nagain = test_cells(confirm)[[\"district\", \"request_type\", \"rate\", \"p\"]]\nfound.merge(again, on=[\"district\", \"request_type\"], suffixes=(\"_2024\", \"_2025\")).round(4)\n  district request_type  rate_2024  p_2024     bh  rate_2025  p_2025\n0      D03         FOOD      0.533  0.0000   True      0.584  0.0000\n1      D04         SIGN      0.278  0.0278  False      0.121  0.5481\n2      D06          BLD      0.627  0.0036  False      0.667  0.0004\n3      D07         SIGN      0.271  0.0305  False      0.192  0.0607\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert again[\"p\"].round(6).tolist() == test_cells(confirm)[\"p\"].round(6).tolist(), \"test on the 2025 data\"\nprint(\"✅ passed\")\n✅ passed\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nLook at the table above: which cells show up again in 2025, which vanish, and is there a cell BH dropped in 2024 that still replicates? What does that tell us?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nD03 × FOOD passes BH and shows up again in 2025: the strongest evidence. D04 × SIGN vanishes in 2025 and D07 × SIGN weakens below the 0.05 line: probably chance. D06 × BLD was dropped by BH in 2024 but replicates in 2025: correcting for multiple testing trades power for fewer false positives and can miss a real effect. So a good conclusion uses both the correction and confirmation on new data, and always reports how many tests were run.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: Four \"unusual\" groups: how many are real?</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab2-validation.html#summary",
+    "href": "m1-genai-data-science/m1-lab2-validation.html#summary",
+    "title": "Lab 2: Four “unusual” groups: how many are real?",
+    "section": "Summary",
+    "text": "Summary\n\nRun m tests at level α and expect about m × α chance findings: always report how many tests you ran.\nCorrect with Holm (family-wise error) or Benjamini–Hochberg (false discovery rate).\nSplit the data into explore and confirm before you start, and confirm on data you have not looked at.\nWhen Gemini, or anyone, says “we found a significant group”, ask how many groups were tested.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Lab 2: Four \"unusual\" groups: how many are real?</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html",
+    "title": "Lab 3: A PM2.5 forecast that is too good to be true (data leakage)",
+    "section": "",
+    "text": "1. Build features only from what is known on the forecast day\nChiang Mai’s haze warning team wants to forecast PM2.5 seven days ahead, to get masks out and issue warnings in time. Someone built a model for them that is three times better than simple methods. Too good to be true?\nData leakage is information that will not exist when the model is used slipping into building or evaluating it. Kapoor & Narayanan (2023) found it in at least 294 ML-based studies across 17 fields.\nWrite the features as a function make_features(d), then test it with a simple rule: drop the data after some date and recompute; the features of earlier days must not change. If they do, a feature is using the future.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#build-features-only-from-what-is-known-on-the-forecast-day",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#build-features-only-from-what-is-known-on-the-forecast-day",
+    "title": "Lab 3: A PM2.5 forecast that is too good to be true (data leakage)",
+    "section": "",
+    "text": "# ✏️ TODO 1: add a 7-day trailing mean that uses no future days (rolling, not centred) and the change since yesterday (diff)\n# only features known on the day we forecast\ndef make_features(d):\n    return pd.DataFrame({\n        \"pm25_today\": d[\"pm2_5\"],\n        \"pm25_mean7\": d[\"pm2_5\"].rolling(___).mean(),\n        \"pm25_change\": d[\"pm2_5\"].___(),\n        \"wind\": d[\"wind_max_kmh\"], \"rain\": d[\"rain_mm\"], \"humidity\": d[\"humidity_pct\"], \"temp\": d[\"temp_c\"],\n        \"month_sin\": np.sin(2 * np.pi * d[\"date\"].dt.month / 12),\n        \"month_cos\": np.cos(2 * np.pi * d[\"date\"].dt.month / 12),\n    })\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# only features known on the day we forecast\ndef make_features(d):\n    return pd.DataFrame({\n        \"pm25_today\": d[\"pm2_5\"],\n        \"pm25_mean7\": d[\"pm2_5\"].rolling(7).mean(),\n        \"pm25_change\": d[\"pm2_5\"].diff(),\n        \"wind\": d[\"wind_max_kmh\"], \"rain\": d[\"rain_mm\"], \"humidity\": d[\"humidity_pct\"], \"temp\": d[\"temp_c\"],\n        \"month_sin\": np.sin(2 * np.pi * d[\"date\"].dt.month / 12),\n        \"month_cos\": np.cos(2 * np.pi * d[\"date\"].dt.month / 12),\n    })\n\n\n\n# check that no feature uses the future: drop the data after a date and recompute; old values must not change\ndef uses_future(make, d, cut=\"2025-01-01\"):\n    full = make(d)\n    part = make(d[d[\"date\"] &lt; cut])\n    a, b = full.loc[part.index].fillna(-999), part.fillna(-999)\n    return [c for c in part.columns if not np.allclose(a[c], b[c])]\n\nprint(\"example model's leaky features:\", uses_future(make_bad, df))\nexample model's leaky features: ['pm10_target_day', 'pm25_mean15']\n# 🔎 Check: run this cell to test the code above\nleaks = uses_future(make_features, df)\nassert not leaks, f\"some feature uses future data: {leaks}\"\nprint(\"✅ no feature uses the future\")\n✅ no feature uses the future",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#evaluate-the-way-it-will-be-used-split-by-time",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#evaluate-the-way-it-will-be-used-split-by-time",
+    "title": "Lab 3: A PM2.5 forecast that is too good to be true (data leakage)",
+    "section": "2. Evaluate the way it will be used: split by time",
+    "text": "2. Evaluate the way it will be used: split by time\nIn real use the model learns from the past and forecasts the future, so the evaluation must do the same. (If you scale or encode data, do it inside a Pipeline fitted on the training data only, never on all the data before the split.)\n# ✏️ TODO 2: make train the days before 2025-07-01 and test the days from 2025-07-01\n# split by time: train before 2025-07-01, test from 2025-07-01\nX = make_features(df)\nok = X.notna().all(axis=1) & df[\"target\"].notna()\ntrain, test = ok & (___), ok & (___)\nmodel = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0)\nmodel.fit(X[train], df.loc[train, \"target\"])\nprint(\"honest MAE (µg/m³):\", round(mean_absolute_error(df.loc[test, \"target\"], model.predict(X[test])), 2))\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# split by time: train before 2025-07-01, test from 2025-07-01\nX = make_features(df)\nok = X.notna().all(axis=1) & df[\"target\"].notna()\ntrain, test = ok & (df[\"date\"] &lt; \"2025-07-01\"), ok & (df[\"date\"] &gt;= \"2025-07-01\")\nmodel = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0)\nmodel.fit(X[train], df.loc[train, \"target\"])\nprint(\"honest MAE (µg/m³):\", round(mean_absolute_error(df.loc[test, \"target\"], model.predict(X[test])), 2))\nhonest MAE (µg/m³): 5.89\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert df.loc[train, \"date\"].max() &lt; df.loc[test, \"date\"].min(), \"split by time\"\nprint(\"✅ train ends\", df.loc[train, \"date\"].max().date(), \"· test starts\", df.loc[test, \"date\"].min().date())\n✅ train ends 2025-06-30 · test starts 2025-07-01\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nAsk Gemini for more features, written as a function make_features2(d), then run the 🔎 cell below: it checks both leakage and the test result.\nPrompt:\nI forecast PM2.5 seven days ahead from DataFrame df (columns date, pm2_5, pm10, temp_c, rain_mm, wind_max_kmh, wind_dir_deg, humidity_pct) and already have a function make_features(d). Suggest 3 more features that should help the forecast, and write a function make_features2(d) that returns make_features(d) plus the new features.\nCheck Gemini’s answer:\n\nSays itself that the features “do not cause data leakage”: Gemini’s word is not evidence, run the 🔎 cell.\nClaims the new features “help the forecast” without measuring: in our real run (pm25_lag7, temp_trend3, wind_mean3) MAE only went from 5.89 to 5.83.\nrolling() is fine looking back, but center=True or shift(-k) uses future data: check every feature.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ndef make_features2(d):\n    f = make_features(d)\n    f[\"rain_3d\"] = d[\"rain_mm\"].rolling(3).sum()\n    f[\"wind_mean3\"] = d[\"wind_max_kmh\"].rolling(3).mean()\n    f[\"pm25_max7\"] = d[\"pm2_5\"].rolling(7).max()\n    return f\n\n\n\n# 🔎 Check: run this cell to test the code above\nleaks = uses_future(make_features2, df)\nassert not leaks, f\"some feature uses future data: {leaks}\"\nX2 = make_features2(df)\nok2 = X2.notna().all(axis=1) & df[\"target\"].notna()\ntr2, te2 = ok2 & (df[\"date\"] &lt; \"2025-07-01\"), ok2 & (df[\"date\"] &gt;= \"2025-07-01\")\nm2 = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0).fit(X2[tr2], df.loc[tr2, \"target\"])\nprint(\"✅ no leakage · MAE with the new features:\", round(mean_absolute_error(df.loc[te2, \"target\"], m2.predict(X2[te2])), 2))\n✅ no leakage · MAE with the new features: 5.77\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nCompare all the numbers: the example model, both baselines, the leak-free model and the one with Gemini’s features. What should we tell the warning team?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe leak-free model is only a little better than the baselines (MAE about 5.9 against 6.1–6.5), not three times better as the example claimed. A 7-day forecast is still very uncertain. Always report the leak-free number next to the baselines, and say that the data is modelled. Whether Gemini’s new features help is decided by the time-split test number, not by Gemini’s explanation.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab3-features-leakage.html#summary",
+    "href": "m1-genai-data-science/m1-lab3-features-leakage.html#summary",
+    "title": "Lab 3: A PM2.5 forecast that is too good to be true (data leakage)",
+    "section": "Summary",
+    "text": "Summary\n\nA result that is too good to be true is the first warning sign of data leakage.\nAsk of every feature: “on the day we decide, do we know this value yet?”, and test it by dropping future data.\nTime-ordered data: split train/test by time, and do preprocessing inside a Pipeline.\nAlways compare with a simple baseline, and report the leak-free result even when it looks less impressive.\n\nData: Weather and air-quality data by Open-Meteo.com, CC BY 4.0. Contains modified Copernicus Atmosphere Monitoring Service information. Averaged from hourly to daily values.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Lab 3: A PM2.5 forecast that is too good to be true (data leakage)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html",
+    "title": "Lab 4: Check a report Gemini wrote (Exercise)",
+    "section": "",
+    "text": "Checks 1 and 3 with code\nA tax office wants to know which businesses fall into arrears and what to do about it. We let Gemini write a short report from summary figures, then check the report sentence by sentence with a 4-point checklist.\nThis lab is the Exercise for category 2 (15%): hand in the findings list at the end, graded by the rubric.\noutput of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\nCode can do two things: pull every number out of the report and compare it with the data, and find the sentences that use causal words. Checks 2 and 4 need our own judgement.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: Check a report Gemini wrote (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#checks-1-and-3-with-code",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#checks-1-and-3-with-code",
+    "title": "Lab 4: Check a report Gemini wrote (Exercise)",
+    "section": "",
+    "text": "# 1) does every number in the report match the data?\nknown = {summary[\"overall\"]} | {v for d in summary.values() if isinstance(d, dict) for v in d.values()}\nfor x in sorted({float(n) for n in re.findall(r\"\\d+\\.\\d+|\\d+(?=\\s*%)\", report)}):\n    match = min(known, key=lambda k: abs(k - x))\n    print(f\"{'✅' if abs(match - x) &lt;= 0.15 else '❓ check by hand'} {x}\")\n\n# 2) sentences that claim cause and effect\ncausal = [\"ทำให้\", \"ส่งผลให้\", \"สาเหตุ\", \"เกิดจาก\", \"เนื่องจาก\", \"เพราะ\", \"ช่วยลด\", \"ช่วยเพิ่ม\",\n          \"cause\", \"lead to\", \"leads to\", \"because\", \"result in\", \"driven\", \"due to\", \"cut \", \"reduce\", \"increase\"]\nfor w in causal:\n    for m in re.finditer(re.escape(w), report.lower()):\n        print(\"⚠️\", w, \"→ …\" + report[max(0, m.start() - 50):m.end() + 50].replace(\"\\n\", \" \") + \"…\")\n✅ 6.3\n✅ 9.0\n✅ 10.5\n✅ 10.7\n✅ 13.1\n✅ 14.2\n⚠️ driven → … for e-filers)**. This vulnerability is primarily driven by irregular, milestone-based cash flows in const…\n⚠️ cut  → …ate or heavily incentivize e-filing adoption** to cut non-compliance by leveraging automated payment int…\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nGemini’s reports often say “reminder letters do not work, since those who got one are in arrears more” and “focus on micro businesses”. What is wrong with each?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nLetters: they were not sent at random but to businesses that had filed late, which were high-risk already. Within the same filing history (next cell) businesses that got a letter are in arrears less. Concluding that letters fail and stopping them could raise arrears. Micro size: most micro firms are young and file online less. Comparing firms of similar age, the gap shrinks a lot (equal at 8+ years). Targeting by size alone misses the cause and is unfair to micro firms that pay on time.\n\n\n\n# compare within groups of equal risk\ndf[\"filed_late_before\"] = df[\"late_filings_3y\"] &gt; 0\ndf[\"age_band\"] = pd.cut(df[\"years_operating\"], [0, 3, 8, 50], labels=[\"&lt;3y\", \"3-8y\", \"8y+\"])\ndisplay(df.groupby([\"filed_late_before\", \"reminder_letter\"])[\"arrears\"].agg([\"mean\", \"size\"]).round(3))\ndf.pivot_table(index=\"age_band\", columns=\"size\", values=\"arrears\", observed=True).round(3)\n                                    mean  size\nfiled_late_before reminder_letter             \nFalse             0                0.056  1999\n                  1                0.034   208\nTrue              0                0.162   629\n                  1                0.118  1164\nsize      medium  micro  small\nage_band                      \n&lt;3y        0.000  0.118  0.137\n3-8y       0.077  0.110  0.101\n8y+        0.057  0.057  0.046",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: Check a report Gemini wrote (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#hand-in-what-you-found",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#hand-in-what-you-found",
+    "title": "Lab 4: Check a report Gemini wrote (Exercise)",
+    "section": "Hand in: what you found",
+    "text": "Hand in: what you found\nWrite at least 3 findings, each as (claim in the report, verdict, evidence). Verdict: \"ok\" (correct), \"wrong\" (a number or fact is wrong) or \"overclaim\" (goes beyond the evidence). Evidence is a number or table from this notebook.\n# ✏️ TODO 1: write at least 3 findings about your report\n# what you found: (claim in the report, verdict, evidence)\nfindings = [\n    (\"___\", \"___\", \"___\"),\n]\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# what you found: (claim in the report, verdict, evidence)\nfindings = [\n    (\"letters do not reduce arrears\", \"overclaim\",\n     \"letters went to late filers; within the same filing history arrears are lower with a letter (0.118 vs 0.162, 0.034 vs 0.056)\"),\n    (\"micro businesses are the riskiest\", \"overclaim\",\n     \"within the same age band the gap shrinks; at 8+ years micro 0.057 vs small 0.046\"),\n    (\"overall arrears rate\", \"ok\", \"9.0% in the data\"),\n]\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert len(findings) &gt;= 3, \"need at least 3 findings\"\nfor claim, verdict, evidence in findings:\n    assert verdict in (\"ok\", \"wrong\", \"overclaim\"), f\"verdict must be one of ok / wrong / overclaim: {verdict}\"\n    assert evidence.strip() and \"___\" not in evidence, \"every finding needs evidence\"\nprint(f\"✅ {len(findings)} findings:\", {v: sum(f[1] == v for f in findings) for v in (\"ok\", \"wrong\", \"overclaim\")})\n✅ 3 findings: {'ok': 1, 'wrong': 0, 'overclaim': 2}",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: Check a report Gemini wrote (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#improve-the-prompt",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#improve-the-prompt",
+    "title": "Lab 4: Check a report Gemini wrote (Exercise)",
+    "section": "Improve the prompt",
+    "text": "Improve the prompt\nThe first prompt did not tell Gemini that the data is observational, and it did not give Gemini the within-group tables. Write a new prompt that fixes the problems you found, with 3 parts:\n\nContext: where the data comes from and who got each measure\nRules: e.g. use only the numbers given; no causal claims without evidence\nOutput: what kind of report you want and what it must contain\n\nYour prompt is the evidence for the Exercise indicator “write AI instructions that fit the problem”.\n# what Gemini gets: the summary + within-group tables\nletters = df.groupby([\"filed_late_before\", \"reminder_letter\"])[\"arrears\"].mean().round(3)\nages = df.pivot_table(index=\"age_band\", columns=\"size\", values=\"arrears\", observed=True).round(3)\ncontext = (f\"{summary}\\n\\narrears rate by filed_late_before x reminder_letter:\\n{letters}\"\n           f\"\\n\\narrears rate by years-operating band x size:\\n{ages}\")\nprint(context)\n{'size': {'medium': 6.0, 'micro': 10.7, 'small': 7.1}, 'sector': {'CONSTR': 14.2, 'FOOD': 10.2, 'MANUF': 7.6, 'RETAIL': 7.5, 'SERVICE': 8.2, 'TRANSPORT': 7.4}, 'region': {'CENTRAL': 9.0, 'EAST': 8.3, 'NORTH': 9.5, 'NORTHEAST': 9.4, 'SOUTH': 8.6}, 'e_filing': {0: 13.1, 1: 6.3}, 'reminder_letter': {0: 8.1, 1: 10.5}, 'overall': 9.0}\n\narrears rate by filed_late_before x reminder_letter:\nfiled_late_before  reminder_letter\nFalse              0                  0.056\n                   1                  0.034\nTrue               0                  0.162\n                   1                  0.118\nName: arrears, dtype: float64\n\narrears rate by years-operating band x size:\nsize      medium  micro  small\nage_band                      \n&lt;3y        0.000  0.118  0.137\n3-8y       0.077  0.110  0.101\n8y+        0.057  0.057  0.046\n# ✏️ TODO 2: write a new prompt with context, rules and the output you want\nbetter_prompt = \"___\"  # fill in your prompt\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nbetter_prompt = \"You are a data analyst at a tax office. This data is observational: reminder letters went to businesses that had filed late before, and most micro businesses are young. From the arrears rates (%) and the within-group tables below, write a one-paragraph report for management. Rules: use only the numbers given; do not call anything a cause unless the within-group tables support it; say clearly which findings are only associations and which need further testing; then propose three measures and say how you would measure each one's effect.\"\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert \"___\" not in better_prompt and len(better_prompt) &gt;= 150, \"the prompt must be long enough to give context and rules\"\nprint(\"✅ prompt:\", len(better_prompt), \"characters\")\n✅ prompt: 540 characters\n\n\n\n\n\n\nImportant🤖 Task for Gemini · google.colab.ai in code\n\n\n\nRun this cell in Colab: send your new prompt with the within-group tables to Gemini.\nPrompt:\nYou are a data analyst at a tax office. This data is observational: reminder letters went to businesses that had filed late before, and most micro businesses are young. From the arrears rates (%) and the within-group tables below, write a one-paragraph report for management. Rules: use only the numbers given; do not call anything a cause unless the within-group tables support it; say clearly which findings are only associations and which need further testing; then propose three measures and say how you would measure each one's effect.\nCheck Gemini’s answer:\n\nGiven context and within-group tables, Gemini usually uses them correctly, but every number still needs checking.\nQuotes rates from tiny groups without their size, e.g. medium firms under 3 years at 0.0% (only 34 firms).\nSome runs propose a before-and-after measurement with no control group, which cannot separate the measure’s effect from other changes.\nIgnores the requested format (one paragraph became a paragraph plus a long list) and uses strong words such as “demonstrates”.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nreport2 = ai.generate_text(better_prompt + \"\\n\\n\" + context, model_name=\"google/gemini-3.8-flash\")\nprint(report2)\n\n\n\noutput of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\n**Management Report**\nAcross the tax base, the overall arrears rate is 9.0%, with observational associations indicating elevated arrears among non-e-filers (13.1% vs. 6.3% for e-filers), specific sectors such as CONSTR (14.2%) and FOOD (10.2%) relative to TRANSPORT (7.4%), and regional variance ranging from 8.3% in EAST to 9.5% in NORTH (alongside SOUTH at 8.6%, CENTRAL at 9.0%, and NORTHEAST at 9.4%). While an aggregate view suggests reminder letters correlate with higher arrears (10.5% vs. 8.1% without letters), conditioning on filing history demonstrates that this is an artifact of targeted delivery: reminder letters are associated with lower arrears among both prior non-late filers (3.4% with letters vs. 5.6% without) and prior late filers (11.8% with letters vs. 16.2% without). Similarly, the higher aggregate arrears rate for micro enterprises (10.7%) and small enterprises (7.1%) compared to medium enterprises (6.0%) is confounded by firm age, as arrears drop substantially across all categories once businesses reach 8y+ operating history (medium at 5.7%, micro at 5.7%, and small at 4.6%) compared to those operating &lt;3y (micro at 11.8%, small at 13.7%, and medium at 0.0%). The relationships observed for e-filing, sector, and region are purely observational associations, and because all current data are observational, no definitive causal claims can be made; therefore, the true causal effects of reminder letters, e-filing adoption, and age-targeted interventions require further experimental testing.\n\n***\n\n**Proposed Measures and Impact Evaluation**\n\n1. **Randomized Expansion of Reminder Letters**\n* *Measure:* Roll out reminder letters using a randomized controlled trial (RCT), stratifying by prior late-filing status so that half of eligible businesses in each stratum receive a letter and half do not.\n* *How to measure effect:* Calculate the difference in arrears rates between the treatment (letter) and control (no letter) groups within both prior late filers and non-late filers to confirm the true causal reduction in arrears.\n\n2. **Targeted Onboarding Program for New Businesses (&lt;3 Years Old)**\n* *Measure:* Deploy structured tax compliance assistance specifically to businesses under 3 years old, focusing heavily on micro and small firms where arrears exceed 11%.\n* *How to measure effect:* Implement the program using a randomized rollout (A/B testing) among newly registered businesses, tracking and comparing the 12-month arrears rate of supported firms against an unassisted control cohort.\n\n3. **E-Filing Promotion and Assistance Campaign**\n* *Measure:* Provide dedicated outreach and technical onboarding to transition paper filers (currently showing a 13.1% arrears rate) to digital filing (6.3% arrears rate).\n* *How to measure effect:* Randomly assign targeted non-e-filing businesses to either receive digital transition support or standard processing, measuring whether adopting e-filing causally decreases arrears rates relative to the control group.\n# a real Gemini report from the new prompt (used if Gemini cannot be called)\nsample_report2 = \"\"\"**Management Report**\nAcross the tax base, the overall arrears rate is 9.0%, with observational associations indicating elevated arrears among non-e-filers (13.1% vs. 6.3% for e-filers), specific sectors such as CONSTR (14.2%) and FOOD (10.2%) relative to TRANSPORT (7.4%), and regional variance ranging from 8.3% in EAST to 9.5% in NORTH (alongside SOUTH at 8.6%, CENTRAL at 9.0%, and NORTHEAST at 9.4%). While an aggregate view suggests reminder letters correlate with higher arrears (10.5% vs. 8.1% without letters), conditioning on filing history demonstrates that this is an artifact of targeted delivery: reminder letters are associated with lower arrears among both prior non-late filers (3.4% with letters vs. 5.6% without) and prior late filers (11.8% with letters vs. 16.2% without). Similarly, the higher aggregate arrears rate for micro enterprises (10.7%) and small enterprises (7.1%) compared to medium enterprises (6.0%) is confounded by firm age, as arrears drop substantially across all categories once businesses reach 8y+ operating history (medium at 5.7%, micro at 5.7%, and small at 4.6%) compared to those operating &lt;3y (micro at 11.8%, small at 13.7%, and medium at 0.0%). The relationships observed for e-filing, sector, and region are purely observational associations, and because all current data are observational, no definitive causal claims can be made; therefore, the true causal effects of reminder letters, e-filing adoption, and age-targeted interventions require further experimental testing.\n\n***\n\n**Proposed Measures and Impact Evaluation**\n\n1. **Randomized Expansion of Reminder Letters**\n* *Measure:* Roll out reminder letters using a randomized controlled trial (RCT), stratifying by prior late-filing status so that half of eligible businesses in each stratum receive a letter and half do not.\n* *How to measure effect:* Calculate the difference in arrears rates between the treatment (letter) and control (no letter) groups within both prior late filers and non-late filers to confirm the true causal reduction in arrears.\n\n2. **Targeted Onboarding Program for New Businesses (&lt;3 Years Old)**\n* *Measure:* Deploy structured tax compliance assistance specifically to businesses under 3 years old, focusing heavily on micro and small firms where arrears exceed 11%.\n* *How to measure effect:* Implement the program using a randomized rollout (A/B testing) among newly registered businesses, tracking and comparing the 12-month arrears rate of supported firms against an unassisted control cohort.\n\n3. **E-Filing Promotion and Assistance Campaign**\n* *Measure:* Provide dedicated outreach and technical onboarding to transition paper filers (currently showing a 13.1% arrears rate) to digital filing (6.3% arrears rate).\n* *How to measure effect:* Randomly assign targeted non-e-filing businesses to either receive digital transition support or standard processing, measuring whether adopting e-filing causally decreases arrears rates relative to the control group.\"\"\"\nif \"report2\" not in globals():\n    report2 = sample_report2\n# causal words in the new report: read the sentence around each, do not just count\nfor w in causal:\n    for m in re.finditer(re.escape(w), report2.lower()):\n        print(\"⚠️\", w, \"→ …\" + report2[max(0, m.start() - 50):m.end() + 50].replace(\"\\n\", \" \") + \"…\")\n⚠️ cause → …gion are purely observational associations, and because all current data are observational, no definitive…\n⚠️ because → …region are purely observational associations, and because all current data are observational, no definitive…\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nCompare the new report with the old one: does Gemini still claim more than the evidence anywhere? Can a better prompt replace checking?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nMuch better: given the context and the within-group tables, Gemini itself says letters go with lower arrears in both groups and that micro size overlaps with firm age. Still to check: it quotes rates from tiny groups without their size, some runs propose a before-and-after measurement with no control group, and it ignores the requested format. The new report uses causal words more often, in sentences like “no causal claims can be made”, so counting words decides nothing: read the sentence. A better prompt reduces mistakes but cannot replace checking: every number must still be recomputed and every claim compared with the evidence.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: Check a report Gemini wrote (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m1-genai-data-science/m1-lab4-verify-ai.html#summary",
+    "href": "m1-genai-data-science/m1-lab4-verify-ai.html#summary",
+    "title": "Lab 4: Check a report Gemini wrote (Exercise)",
+    "section": "Summary",
+    "text": "Summary\n\nAn AI report reads well, but every number must be checkable and every “causes” needs causal evidence.\nGiving a measure (letters, SMS) to the high-risk group first makes it look useless in a naive comparison.\nNIST AI 600-1 lists confabulation (confident but false output) as a main GenAI risk: a person must check before a decision.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Lab 4: Check a report Gemini wrote (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html",
+    "href": "m2-predictive-modeling/index.html",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "",
+    "text": "Topics",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#topics",
+    "href": "m2-predictive-modeling/index.html#topics",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "",
+    "text": "Machine Learning & Ensemble Models\nAdvanced Model Evaluation\nHyperparameter Optimization\nImbalanced Data\nModel Calibration\nCost-sensitive Learning\nExplainable AI",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#labs",
+    "href": "m2-predictive-modeling/index.html#labs",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#recap",
+    "href": "m2-predictive-modeling/index.html#recap",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html",
+    "href": "w1-human-ai-modeling/index.html",
+    "title": "Workshop: Human + AI Predictive Modeling Challenge",
+    "section": "",
+    "text": "The challenge\nCompare how a data scientist and an AI-assisted workflow design and evaluate a model, focusing on accuracy, explainability and the cost of errors.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html#labs",
+    "href": "w1-human-ai-modeling/index.html#labs",
+    "title": "Workshop: Human + AI Predictive Modeling Challenge",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "w1-human-ai-modeling/index.html#recap",
+    "href": "w1-human-ai-modeling/index.html#recap",
+    "title": "Workshop: Human + AI Predictive Modeling Challenge",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html",
+    "href": "m3-forecasting/index.html",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "",
+    "text": "Topics",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#topics",
+    "href": "m3-forecasting/index.html#topics",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "",
+    "text": "Time Series Forecasting\nML-based Forecasting\nTime-series Cross-validation\nForecast Uncertainty\nExternal Factors & Feature Engineering\nAI-assisted Forecast Interpretation",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#labs",
+    "href": "m3-forecasting/index.html#labs",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m3-forecasting/index.html#recap",
+    "href": "m3-forecasting/index.html#recap",
+    "title": "Module 3: AI-Enhanced Forecasting",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html",
+    "href": "m4-causal-whatif/index.html",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "",
+    "text": "Topics",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#topics",
+    "href": "m4-causal-whatif/index.html#topics",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "",
+    "text": "Correlation vs Causation\nConfounding & Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation under Stated Assumptions",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#labs",
+    "href": "m4-causal-whatif/index.html#labs",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "m4-causal-whatif/index.html#recap",
+    "href": "m4-causal-whatif/index.html#recap",
+    "title": "Module 4: Causal Thinking & What-if Analysis",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html",
+    "href": "w2-forecast-scenario/index.html",
+    "title": "Workshop: AI Forecasting & Scenario Challenge",
+    "section": "",
+    "text": "The challenge\nBuild a forecasting model and compare scenarios, stating the assumptions, the uncertainty and the limits of the analysis, without reading a simulation as a proven causal effect.",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html#labs",
+    "href": "w2-forecast-scenario/index.html#labs",
+    "title": "Workshop: AI Forecasting & Scenario Challenge",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "w2-forecast-scenario/index.html#recap",
+    "href": "w2-forecast-scenario/index.html#recap",
+    "title": "Workshop: AI Forecasting & Scenario Challenge",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html",
+    "href": "m5-prescriptive/index.html",
+    "title": "Module 5: AI-Powered Prescriptive Analytics",
+    "section": "",
+    "text": "Topics",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#topics",
+    "href": "m5-prescriptive/index.html#topics",
+    "title": "Module 5: AI-Powered Prescriptive Analytics",
+    "section": "",
+    "text": "Prediction to Decision\nDecision Optimization\nObjective Functions & Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#labs",
+    "href": "m5-prescriptive/index.html#labs",
+    "title": "Module 5: AI-Powered Prescriptive Analytics",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+    ]
+  },
+  {
+    "objectID": "m5-prescriptive/index.html#recap",
+    "href": "m5-prescriptive/index.html#recap",
+    "title": "Module 5: AI-Powered Prescriptive Analytics",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html",
+    "href": "m6-responsible-decisions/index.html",
+    "title": "Module 6: Explainable & Responsible AI Decisions",
+    "section": "",
+    "text": "Topics",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#topics",
+    "href": "m6-responsible-decisions/index.html#topics",
+    "title": "Module 6: Explainable & Responsible AI Decisions",
+    "section": "",
+    "text": "SHAP & Model Explanation\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness & Decision Risk\nHuman-in-the-loop Decision Making",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#labs",
+    "href": "m6-responsible-decisions/index.html#labs",
+    "title": "Module 6: Explainable & Responsible AI Decisions",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+    ]
+  },
+  {
+    "objectID": "m6-responsible-decisions/index.html#recap",
+    "href": "m6-responsible-decisions/index.html#recap",
+    "title": "Module 6: Explainable & Responsible AI Decisions",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html",
+    "href": "capstone/index.html",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "",
+    "text": "The challenge\nBuild a prototype that links a predictive model, scenario analysis and optimization to propose a decision, with its evidence and the limits of the recommendation.",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html#labs",
+    "href": "capstone/index.html#labs",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "Labs",
+    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  },
+  {
+    "objectID": "capstone/index.html#recap",
+    "href": "capstone/index.html#recap",
+    "title": "Capstone: AI Decision Intelligence Challenge",
+    "section": "Recap: closing the module",
+    "text": "Recap: closing the module",
+    "crumbs": [
+      "Day 3",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+    ]
+  }
+]

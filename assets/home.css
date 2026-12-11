@@ -1,0 +1,55 @@
+/* Course site styles (Thai + English books). Adapted from cogito-space's course template (MIT). */
+/* Course home page (index.qmd, Thai + English). Everything is scoped to body.course-home. */
+.course-home #title-block-header { display: none; }
+.course-home main { --home-accent: #2780e3; --home-ink: #1f2933; --home-muted: #5f6b7a; --home-line: #e3e8ee;
+                    --home-soft: #f5f8fc; --home-live: #1b8a5a; --home-live-bg: #e6f5ee; }
+
+/* Hero */
+.course-home .hero { padding: 2.2rem 1.6rem 1.8rem; margin: .5rem 0 1.8rem; border-radius: 18px;
+  background: linear-gradient(135deg, #eaf3fd 0%, #f6f1ff 100%); border: 1px solid var(--home-line); }
+.course-home .hero .hero-title { display: block; font-size: clamp(1.9rem, 4.5vw, 2.7rem); font-weight: 600; line-height: 1.2;
+  color: var(--home-ink); margin: 0 0 .7rem; border: 0; }
+.course-home .hero .lead { font-size: 1.08rem; color: #3b4652; max-width: 46rem; margin-bottom: 1.2rem; }
+.course-home .hero .cta a { display: inline-block; margin: 0 .45rem .5rem 0; padding: .5rem 1rem; border-radius: 999px;
+  text-decoration: none; font-weight: 600; font-size: .95rem; border: 1px solid var(--home-accent); }
+.course-home .hero .cta a:first-child { background: var(--home-accent); color: #fff; }
+.course-home .hero .cta a:not(:first-child) { background: #fff; color: var(--home-accent); }
+.course-home .hero .cta a:hover { filter: brightness(.95); }
+
+/* Stats */
+.course-home .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin: 0 0 2rem; }
+.course-home .stat { padding: .8rem .9rem; border: 1px solid var(--home-line); border-radius: 12px; background: #fff; }
+.course-home .stat strong { display: block; font-size: 1.5rem; color: var(--home-ink); line-height: 1.2; }
+.course-home .stat span { font-size: .85rem; color: var(--home-muted); }
+
+/* Generic card grids */
+.course-home .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: .6rem 0 1.6rem; }
+.course-home .card-item { padding: 1rem 1.1rem; border: 1px solid var(--home-line); border-radius: 12px; background: #fff; }
+.course-home .card-item p { margin: 0; color: #3b4652; font-size: .95rem; }
+.course-home .card-item p:first-child { font-size: 1.6rem; margin-bottom: .3rem; }
+.course-home .card-item p strong { color: var(--home-ink); }
+
+
+/* Day → module list on the home page */
+.course-home .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin: .8rem 0 1.4rem; }
+.course-home .day { border: 1px solid var(--home-line); border-radius: 14px; padding: .9rem 1rem .6rem; background: #fff; }
+.course-home .day p { margin: 0 0 .45rem; }
+.course-home .day p:first-child { font-weight: 600; color: var(--home-ink); }
+.course-home .badge-soon { font-size: .72rem; padding: .08rem .5rem; border-radius: 999px; white-space: nowrap;
+  background: #f1f3f5; color: #7a8591; margin-left: .3rem; }
+@media (max-width: 900px) { .course-home .days, .course-home .cards { grid-template-columns: 1fr; }
+  .course-home .stats { grid-template-columns: repeat(2, 1fr); } }
+.course-home main section.level1 > h1 { display: none; }
+.course-home .stat p, .course-home .card-item p:last-child { margin-bottom: 0; }
+
+/* lab pages (<module>/<lab id>.qmd, ids contain "-lab") follow their module page in the sidebar, indented
+   and smaller, so each module reads as: module page, then its labs */
+.sidebar-item:has(> .sidebar-item-container > a[href*="-lab"]) { padding-left: .9rem; font-size: .9em; }
+.sidebar-item:has(> .sidebar-item-container > a[href*="-lab"]) .menu-text::before { content: "✏️ "; }
+
+/* Gemini task cards and lab outputs */
+.lab-output { font-size: .85rem; }
+main a { overflow-wrap: anywhere; }
+main :not(pre) > code { overflow-wrap: anywhere; white-space: normal; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+@media (max-width: 576px) { main table { display: block; overflow-x: auto; } }
