@@ -68,6 +68,15 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: ช่วงพยากรณ์ที่เชื่อได้ ตรวจ coverage ด้วย CV | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab3-uncertainty.ipynb) |
 | Lab 4: ให้ Gemini พยากรณ์และอธิบาย แล้วตรวจด้วยข้อมูล | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m3-forecasting/m3-lab4-ai-interpretation.ipynb) |
 
+### Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Lab 1: SMS เตือนนัดทำให้คนไม่มามากขึ้นจริงหรือ (Confounding) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab1-confounding.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab1-confounding.ipynb) |
+| Lab 2: วาด causal diagram แล้วเลือกตัวแปรที่ต้องปรับ | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab2-causal-diagrams.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab2-causal-diagrams.ipynb) |
+| Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.ipynb) |
+| Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.ipynb) |
+
 ## ข้อมูลที่ใช้
 
 notebook โหลดข้อมูลจากโฟลเดอร์ [`data/`](data/) ผ่าน URL โดยอัตโนมัติ ไม่ต้องดาวน์โหลดเอง
