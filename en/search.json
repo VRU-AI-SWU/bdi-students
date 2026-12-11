@@ -396,18 +396,106 @@
     "href": "m2-predictive-modeling/index.html",
     "title": "Module 2: Advanced AI Predictive Modeling",
     "section": "",
-    "text": "Topics",
+    "text": "Objectives\nGemini can build and tune a random forest in seconds, but a model that runs is not yet a model you can decide with. This module asks the questions AI tends to skip: is it really better than a simple approach, is it measured with the right metric, can its probabilities be trusted, at what threshold should we act, and what can an explanation of the model tell us?\nAfter this module, learners will be able to",
     "crumbs": [
       "Day 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
     ]
   },
   {
-    "objectID": "m2-predictive-modeling/index.html#topics",
-    "href": "m2-predictive-modeling/index.html#topics",
+    "objectID": "m2-predictive-modeling/index.html#objectives",
+    "href": "m2-predictive-modeling/index.html#objectives",
     "title": "Module 2: Advanced AI Predictive Modeling",
     "section": "",
-    "text": "Machine Learning & Ensemble Models\nAdvanced Model Evaluation\nHyperparameter Optimization\nImbalanced Data\nModel Calibration\nCost-sensitive Learning\nExplainable AI",
+    "text": "build a baseline and compare ensemble models with it fairly, stating the uncertainty of the result\ntune hyperparameters with cross-validation on the training data, without the test set leaking in\nchoose metrics that suit imbalanced data (PR-AUC, recall) and handle imbalance without leaking data\ncheck and fix the calibration of predicted probabilities, then set a threshold from the costs of the decision\nread feature importance and partial dependence correctly, without turning them into causes",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#running-example-choosing-businesses-to-audit",
+    "href": "m2-predictive-modeling/index.html#running-example-choosing-businesses-to-audit",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "Running example: choosing businesses to audit",
+    "text": "Running example: choosing businesses to audit\nThis page uses simulated dataset C (tax.csv): 4,000 small businesses registered with a fictional tax office, with columns region, sector, size, years_operating, revenue_mthb, revenue_change, e_filing, late_filings_3y (late filings in the past 3 years), reminder_letter (received a reminder letter) and arrears (1 = in arrears). 9.0% of businesses are in arrears. Every number on this page is computed from this file: 25% is set aside as a test set first, and models are evaluated on the 3,000 training businesses with 5-fold cross-validation (CV). The labs use datasets A (patient appointments) and B (permits).\nThe question: “The office can only audit so many. Which businesses should it audit?”",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#ensemble-models-and-the-baseline",
+    "href": "m2-predictive-modeling/index.html#ensemble-models-and-the-baseline",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "1. Ensemble models and the baseline",
+    "text": "1. Ensemble models and the baseline\nAn ensemble combines many decision trees (ISLP §8.2).\n\nBagging / random forest: grow many trees on resampled data and average them, which reduces the variance of a single tree.\nBoosting (e.g. HistGradientBoosting, XGBoost, LightGBM): grow trees one at a time, each correcting what the previous ones got wrong.\n\nOn tabular data gradient boosting usually beats deep learning (Grinsztajn et al., 2022). But “usually wins” does not mean “always wins”: compare with a baseline first.\n\n\n\nModel (default settings)\nCV ROC-AUC (± sd across folds)\n\n\n\n\nPredict that nobody is in arrears (DummyClassifier)\n0.500\n\n\nLogistic regression\n0.692 ± 0.029\n\n\nRandom forest\n0.668 ± 0.037\n\n\nHistGradientBoosting\n0.633 ± 0.036\n\n\n\nHere the risk rises with each factor in a fairly simple way, so logistic regression beats the untuned ensembles. Without the first two rows we would have no idea whether the random forest is any good.\nIn the lab: in Lab 1 (dataset B) logistic regression gets a CV AUC of 0.736 ± 0.019 and the untuned GBM 0.701. The tuned GBM gets 0.738, and 0.724 on the test set against 0.721 for logistic regression: a smaller difference than the CV variation.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#evaluation-you-can-trust-advanced-model-evaluation",
+    "href": "m2-predictive-modeling/index.html#evaluation-you-can-trust-advanced-model-evaluation",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "2. Evaluation you can trust (advanced model evaluation)",
+    "text": "2. Evaluation you can trust (advanced model evaluation)\nThe ± in the table matters as much as the mean: logistic regression and the random forest differ by 0.024, but the sd across folds is about 0.03, so we cannot say which is better (Bates, Hastie & Tibshirani, 2024 also show that intervals from CV tend to be too narrow).\nThe data play three roles, and the test set is used once, at the end:\n\n\n\n\n\n\nflowchart TD\n  D[\"all data\"] --&gt; TR[\"train 75%\"]\n  D --&gt; TE[\"test 25%&lt;br/&gt;set aside\"]\n  TR --&gt; CV[\"CV on train&lt;br/&gt;compare · tune · pick threshold\"]\n  CV --&gt; F[\"final model&lt;br/&gt;fit on all of train\"]\n  F --&gt; E[\"evaluate on test&lt;br/&gt;once\"]\n  TE --&gt; E\n\n\n\n\n\n\nChoosing a model from test results again and again quietly turns the test set into tuning data, and the reported result becomes too good (Cawley & Talbot, 2010). With little data, use nested CV: an inner CV tunes, an outer CV evaluates.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#hyperparameter-optimization",
+    "href": "m2-predictive-modeling/index.html#hyperparameter-optimization",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "3. Hyperparameter optimization",
+    "text": "3. Hyperparameter optimization\nHyperparameters are the settings chosen before fitting, such as the number of trees, the depth or the learning rate (sklearn §3.2, Bischl et al., 2023).\n\nGrid search tries every combination, and the count grows fast: 3 × 4 × 3 × 3 = 108 combinations × 5 folds = 540 fits.\nRandom search tries a fixed number of random combinations (n_iter) and usually gets close in much less time.\nSmarter methods (successive halving, Hyperband, Optuna) drop poor settings early.\n\nThe one rule you must not break: all tuning happens in CV on the training data, never by looking at the test score.\nIn the lab: in our run (2026-12-11) Gemini chose a 108-combination grid for a random forest, which took 6 minutes in Colab, and reported a test AUC of 0.726 without a baseline; the logistic regression in Lab 1 gets 0.721.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#imbalanced-data",
+    "href": "m2-predictive-modeling/index.html#imbalanced-data",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "4. Imbalanced data",
+    "text": "4. Imbalanced data\nWith only 9% in arrears, a model that predicts “nobody is in arrears” gets an accuracy of 91.0% and catches no one. Even logistic regression at threshold 0.5 gets 90.9% accuracy and a recall of only 1.5%.\n\n\n\n\n\n\n\n\n\nMetric\nPredict nobody\nLogistic @0.5\nMeaning\n\n\n\n\nAccuracy\n0.910\n0.909\nshare correct overall: dominated by the large class\n\n\nRecall\n0.000\n0.015\nshare of businesses in arrears that are caught\n\n\nROC-AUC\n0.500\n0.692\nhow well risky businesses are ranked first\n\n\nPR-AUC\n0.090\n0.227\nlike ROC-AUC but focused on the small class; baseline = 0.09\n\n\n\nPR-AUC is more informative than ROC-AUC when the class of interest is small (Saito & Rehmsmeier, 2015).\nThere are three ways to handle imbalance: resampling (e.g. SMOTE), weighting (class_weight=\"balanced\"), or moving the threshold. Here a balanced logistic regression reaches 59% recall, but its ROC-AUC stays at 0.691: it ranks no better. Its real effect is the same as lowering the threshold, paid for with wrong probabilities (section 5; van den Goorbergh et al., 2022).\n\n\n\n\n\n\nWarningResampling before the split = data leakage\n\n\n\nSMOTE creates new points by mixing existing ones. Done before the train/test split, test points become mixtures of training points. In Lab 2 this pushes the AUC to 0.900; with SMOTE inside a Pipeline (training folds only) it is 0.606.\n\n\nIn the lab: in Lab 2 (dataset A) Gemini applied SMOTE correctly after the split, but predicted at 0.5, caught only 5% of no-shows, and reported the task as done although the goal was not met.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#model-calibration",
+    "href": "m2-predictive-modeling/index.html#model-calibration",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "5. Model calibration",
+    "text": "5. Model calibration\nA calibrated model is one where, among cases it gives 20%, about 20% really are positive (sklearn §1.16). Check it with a reliability curve: group cases by predicted probability and compare with the observed rate.\n\n\n\nTop 20% by predicted risk\nMean predicted\nActually in arrears\n\n\n\n\nLogistic regression\n0.21\n0.20\n\n\nLogistic regression, class_weight=\"balanced\"\n0.71\n0.20\n\n\n\nThe balanced model predicts 0.44 on average while the true rate is 0.09, so its Brier score (lower is better) worsens from 0.078 to 0.213. If the probabilities feed a cost calculation or a risk report, fix them with CalibratedClassifierCV (Platt / isotonic) on data not used for fitting.\nIn the lab: in Lab 3 (dataset B) the balanced model predicts 0.77 for a group whose real late rate is 0.58 (Brier 0.2062); after calibration it is 0.1741, the same as plain logistic regression.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#cost-sensitive-learning-the-threshold-comes-from-costs",
+    "href": "m2-predictive-modeling/index.html#cost-sensitive-learning-the-threshold-comes-from-costs",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "6. Cost-sensitive learning: the threshold comes from costs",
+    "text": "6. Cost-sensitive learning: the threshold comes from costs\nSay auditing one business costs 1 unit of resources, and a business in arrears that is not audited loses 5 units of tax. Audit when the audit cost ≤ probability × loss, i.e. 1 ≤ 5p, or p ≥ 0.2 (Elkan, 2001). The formula holds only if the probabilities are calibrated.\n\n\n\n\n\n\n\n\n\nPolicy (3,000 training businesses, 269 in arrears)\nAudited\nCaught\nTotal cost\n\n\n\n\nAudit nobody\n0\n0\n1,345\n\n\nAudit everyone\n3,000\n269\n3,000\n\n\nLogistic @0.5\n11\n4\n1,336\n\n\nLogistic @0.2\n224\n61\n1,264\n\n\nBalanced logistic @0.5\n1,011\n159\n1,561\n\n\nBalanced logistic @0.2\n2,760\n260\n2,805\n\n\n\nThreshold 0.5 is barely better than auditing nobody, and the balanced model that “catches more” costs more than auditing nobody, because its inflated probabilities lead to too many audits. When unsure about calibration, find the cost-minimizing threshold with CV (TunedThresholdClassifierCV, sklearn §3.3) and report the test cost once.\nIn the lab: Lab 3 is the module’s Exercise: the CV threshold is 0.204 and the test cost 1,158, against 1,498 at 0.5. Gemini answered 0.20 correctly from the formula but never asked whether the probabilities were calibrated.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#explainable-ai-explaining-the-model-not-the-world",
+    "href": "m2-predictive-modeling/index.html#explainable-ai-explaining-the-model-not-the-world",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "7. Explainable AI: explaining the model, not the world",
+    "text": "7. Explainable AI: explaining the model, not the world\nThe main tools (Molnar, Interpretable Machine Learning Ch. 19, 23; sklearn §5):\n\nPermutation importance: shuffle one column on the test set and see how much the AUC drops. Use it instead of impurity importance, which overrates columns with many distinct values.\nPartial dependence (PDP): if every case had the same value of this feature, what would the model predict on average?\n\nPermutation importance of HistGradientBoosting on the test set: late_filings_3y 0.071, years_operating 0.046, revenue_change 0.037; reminder_letter is about 0 (−0.005).\nDo reminder letters help? Looked at directly, businesses that got a letter are in arrears 10.5% of the time against 8.1% for those that did not, as if letters made things worse. But the office sends letters to businesses that filed late before, so the PDP of reminder_letter changes with the features in the model:\n\n\n\nModel\nPDP: no letter → letter\n\n\n\n\nwith late_filings_3y\n0.098 → 0.072 (down)\n\n\nwithout late_filings_3y\n0.085 → 0.092 (up)\n\n\n\nA PDP shows how the model uses a feature, not what would happen if we sent more letters in the real world. That question needs causal methods (Module 4) or a randomized trial. For high-stakes decisions Rudin (2019) argues for models that are interpretable from the start rather than explaining a black box afterwards.\nIn the lab: in Lab 4 (dataset A) Gemini read the numbers of a model without the patients’ no-show history and, in both Thai runs, advised the director to suspend the SMS reminders, although once the model knows the history the SMS PDP goes down (0.220 → 0.211).",
     "crumbs": [
       "Day 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
@@ -418,7 +506,29 @@
     "href": "m2-predictive-modeling/index.html#labs",
     "title": "Module 2: Advanced AI Predictive Modeling",
     "section": "Labs",
-    "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
+    "text": "Labs\nEvery lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.\n\n\n\nLab\n📖 Read on the web\n✏️ Starter\n✅ Answers\n\n\n\n\nLab 1: Ensembles against a baseline, and tuning without touching the test set · 30 min · dataset B\nanswers + outputs\nColab\nColab\n\n\nLab 2: A 79% accuracy that means nothing · 30 min · dataset A\nanswers + outputs\nColab\nColab\n\n\nLab 3: Probabilities you can trust, and a threshold from costs (Exercise) · 35 min · dataset B\nanswers + outputs\nColab\nColab\n\n\nLab 4: Explaining the model, not the world · 25 min · dataset A\nanswers + outputs\nColab\nColab\n\n\n\nDatasets A–C are simulated, not real data from any organization.\nExercise (category 3, 15%): Lab 3 is the graded exercise. Hand in your answer to its last 🤔 question: the model and threshold you choose with your reasons, compared with a baseline and with policies that use no model, without using the test set to choose.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#review-questions",
+    "href": "m2-predictive-modeling/index.html#review-questions",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "Review questions",
+    "text": "Review questions\n\nA random forest gets a ROC-AUC of 0.668. What else do you need to know before calling it “good”?\nLogistic regression gets 0.692 ± 0.029 and a random forest 0.668 ± 0.037. Can we say logistic regression is better?\nWhy does choosing hyperparameters from test results make the reported result too good?\nWhat does 91% accuracy tell you on data where 9% are in arrears? Which metrics should you look at instead?\nWhat happens to the test result if SMOTE is applied to all the data before the train/test split?\nAn audit costs 1 unit and missing a business in arrears costs 5. What should the threshold be, and what does the formula assume?\nThe PDP of reminder letters changes direction when late_filings_3y is removed. What does that say about using XAI to decide policy?",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#sources",
+    "href": "m2-predictive-modeling/index.html#sources",
+    "title": "Module 2: Advanced AI Predictive Modeling",
+    "section": "Sources",
+    "text": "Sources\n\nJames et al. (2023), ISLP, §8.2 “Bagging, Random Forests, Boosting” · https://www.statlearning.com\nscikit-learn User Guide §1.11 Ensembles, §1.16 Probability calibration, §3.1 Cross-validation, §3.2 Tuning hyper-parameters, §3.3 Tuning the decision threshold, §3.4 Metrics, §5 Inspection · https://scikit-learn.org/stable/user_guide.html\nGrinsztajn, Oyallon & Varoquaux (2022), “Why do tree-based models still outperform deep learning on typical tabular data?”, NeurIPS · https://arxiv.org/abs/2207.08815\nCawley & Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, JMLR 11 · https://jmlr.org/papers/v11/cawley10a.html\nBates, Hastie & Tibshirani (2024), “Cross-validation: what does it estimate and how well does it do it?”, JASA 119(546) · https://arxiv.org/abs/2104.00673\nBischl et al. (2023), “Hyperparameter optimization: Foundations, algorithms, best practices, and open challenges”, WIREs DMKD 13 · https://arxiv.org/abs/2107.05847\nSaito & Rehmsmeier (2015), “The Precision-Recall Plot Is More Informative than the ROC Plot…”, PLOS ONE · https://doi.org/10.1371/journal.pone.0118432\nimbalanced-learn User Guide §2 Over-sampling, §9 Common pitfalls · https://imbalanced-learn.org/stable/user_guide.html\nvan den Goorbergh et al. (2022), “The harm of class imbalance corrections for risk prediction models”, JAMIA 29(9) · https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395\nSilva Filho et al. (2023), “Classifier calibration: a survey on how to assess and improve predicted class probabilities”, Machine Learning 112 · https://doi.org/10.1007/s10994-023-06336-7\nElkan (2001), “The Foundations of Cost-Sensitive Learning”, IJCAI-01 · https://www.ijcai.org/proceedings/2001/133\nMolnar, Interpretable Machine Learning (3rd ed.), Ch. 19 PDP, Ch. 23 Permutation Feature Importance (CC BY-NC-SA 4.0) · https://christophm.github.io/interpretable-ml-book\nRudin (2019), “Stop explaining black box machine learning models for high stakes decisions…”, Nature Machine Intelligence 1(5) · https://doi.org/10.1038/s42256-019-0048-x",
     "crumbs": [
       "Day 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
@@ -429,10 +539,230 @@
     "href": "m2-predictive-modeling/index.html#recap",
     "title": "Module 2: Advanced AI Predictive Modeling",
     "section": "Recap: closing the module",
-    "text": "Recap: closing the module",
+    "text": "Recap: closing the module\n\n\n\n\n\n\nNote4 points to remember\n\n\n\n\nAlways compare with a baseline, and keep the test set out of tuning. Ensembles do not always win, and a difference smaller than the CV variation is not evidence (Lab 1).\nAccuracy misleads when classes are imbalanced. Use PR-AUC and recall, and resample only the training data, inside a Pipeline (Lab 2).\nProbabilities must be calibrated, and the threshold comes from costs, not 0.5; find it with CV, not the test set (Lab 3).\nImportance and PDPs explain the model, not causes. Explanations change with the features included, and AI easily turns them into policy advice (Lab 4).\n\n\n\nAfter this module you should be able to\n\nbuild a baseline and report other models against it, with ± from CV\ntune hyperparameters with RandomizedSearchCV on the training data and evaluate on the test set once\nchoose metrics for imbalanced data and keep SMOTE inside a Pipeline\ndraw a reliability curve, compute the Brier score and calibrate a model\nset a threshold from costs and compare the cost with policies that use no model\nread permutation importance and PDPs without concluding causes\n\nCommon mistakes\n\n\n\n\n\n\n\nWhen you see\nAsk\n\n\n\n\n“The model has 91% accuracy”\nWhat is the rate of the class we care about, and what does predicting the large class for everyone get?\n\n\n“After tuning, the test AUC improved”\nWas the test set used to pick hyperparameters, and how far above the baseline is it compared with the CV ±?\n\n\n“We fixed imbalance with SMOTE and got AUC 0.90”\nWas resampling done before or after the split, and does the test set keep the real rate?\n\n\n“We use threshold 0.5”\nWhat does each kind of mistake cost, and are the probabilities calibrated?\n\n\n“Feature X matters most, so we should change X”\nOn which data was importance computed, and who decided who gets X in the first place?\n\n\n\nNext: in Workshop 1 groups compete to build models as human + AI teams and use the checklist above to review each other’s models.",
     "crumbs": [
       "Day 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: Advanced AI Predictive Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html",
+    "title": "Lab 1: Ensembles against a baseline, and tuning without touching the test set",
+    "section": "",
+    "text": "1. Always start with a baseline\nA permit office wants to know, on the day a request is submitted, which requests are likely to finish after their deadline (SLA), so it can send staff to help early. We build a model for late (1 = finished after the deadline) in this order:\nWe measure ROC-AUC (the chance that the model scores a late request above an on-time one; 0.5 = guessing) with 5-fold cross-validation on the training set only, which gives both the mean and how much it varies between folds.\nBaselines to always have: a model with no skill (predict the majority class) and a simple model you can explain (logistic regression).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensembles against a baseline, and tuning without touching the test set</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#always-start-with-a-baseline",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#always-start-with-a-baseline",
+    "title": "Lab 1: Ensembles against a baseline, and tuning without touching the test set",
+    "section": "",
+    "text": "# every model is evaluated with 5-fold CV on the training set only\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nonehot = make_column_transformer((OneHotEncoder(handle_unknown=\"ignore\"), CAT), remainder=\"passthrough\")\nscaled = make_column_transformer((OneHotEncoder(handle_unknown=\"ignore\"), CAT), (StandardScaler(), NUM))\n\ndef cv_auc(model):\n    s = cross_val_score(model, X_train, y_train, cv=cv, scoring=\"roc_auc\")\n    return f\"{s.mean():.3f} ± {s.std():.3f}\"\n# ✏️ TODO 1: build two baselines: DummyClassifier() and a logistic regression in a Pipeline that scales the data (`scaled`)\n# baselines: always predict the majority class, and logistic regression\nbaselines = {\n    \"majority class\": ___,\n    \"logistic\": make_pipeline(___, LogisticRegression(max_iter=1000)),\n}\nfor name, m in baselines.items():\n    print(f\"{name:16s} CV AUC {cv_auc(m)}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# baselines: always predict the majority class, and logistic regression\nbaselines = {\n    \"majority class\": DummyClassifier(),\n    \"logistic\": make_pipeline(scaled, LogisticRegression(max_iter=1000)),\n}\nfor name, m in baselines.items():\n    print(f\"{name:16s} CV AUC {cv_auc(m)}\")\nmajority class   CV AUC 0.500 ± 0.000\nlogistic         CV AUC 0.736 ± 0.019\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert len(baselines) == 2 and \"___\" not in str(baselines), \"both baselines are needed\"\nprint(\"✅ baselines ready\")\n✅ baselines ready\n# ensembles: Random Forest (bagging) and gradient boosting (boosting)\nensembles = {\n    \"random forest\": make_pipeline(onehot, RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=0, n_jobs=-1)),\n    \"gradient boosting\": make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0)),\n}\nfor name, m in ensembles.items():\n    print(f\"{name:18s} CV AUC {cv_auc(m)}\")\nrandom forest      CV AUC 0.725 ± 0.020\ngradient boosting  CV AUC 0.701 ± 0.028\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nDefault gradient boosting is no better than logistic regression, and the gap is within the fold-to-fold variation (about ± 0.02). How can that be, and which model should we pick?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nEnsembles win when the relationship is complex (non-linear, many interactions). Here the risk of being late rises with each feature in a fairly simple way, so logistic regression captures almost all of it, while default boosting learns too much detail and starts to overfit. When the gap is within the CV variation, treat the models as equal and pick the simpler one you can explain, unless the next step (tuning) gives evidence that the complex model really is better.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensembles against a baseline, and tuning without touching the test set</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#tune-hyperparameters-without-touching-the-test-set",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#tune-hyperparameters-without-touching-the-test-set",
+    "title": "Lab 1: Ensembles against a baseline, and tuning without touching the test set",
+    "section": "2. Tune hyperparameters without touching the test set",
+    "text": "2. Tune hyperparameters without touching the test set\nRandom search tries randomly drawn sets of hyperparameter values and scores each with CV on the training set (Bischl et al. 2023 recommend starting with random search: it is simple and often good enough). The test set stays locked away: if we picked values by their test score, the test result would be too optimistic, because the test set would have become part of training.\n# ✏️ TODO 2: fit the random search on the training data (`X_train`, `y_train`)\n# tune with random search + CV on the training set only\ngbm = make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0))\nspace = {\n    \"histgradientboostingclassifier__learning_rate\": [0.02, 0.05, 0.1, 0.2],\n    \"histgradientboostingclassifier__max_leaf_nodes\": [7, 15, 31, 63],\n    \"histgradientboostingclassifier__min_samples_leaf\": [10, 20, 50, 100],\n    \"histgradientboostingclassifier__l2_regularization\": [0, 0.1, 1],\n}\nsearch = RandomizedSearchCV(gbm, space, n_iter=10, cv=cv, scoring=\"roc_auc\", random_state=0)\nsearch.fit(___, ___)\nprint(\"best CV AUC\", round(search.best_score_, 3))\nprint({k.split(\"__\")[1]: v for k, v in search.best_params_.items()})\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# tune with random search + CV on the training set only\ngbm = make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0))\nspace = {\n    \"histgradientboostingclassifier__learning_rate\": [0.02, 0.05, 0.1, 0.2],\n    \"histgradientboostingclassifier__max_leaf_nodes\": [7, 15, 31, 63],\n    \"histgradientboostingclassifier__min_samples_leaf\": [10, 20, 50, 100],\n    \"histgradientboostingclassifier__l2_regularization\": [0, 0.1, 1],\n}\nsearch = RandomizedSearchCV(gbm, space, n_iter=10, cv=cv, scoring=\"roc_auc\", random_state=0)\nsearch.fit(X_train, y_train)\nprint(\"best CV AUC\", round(search.best_score_, 3))\nprint({k.split(\"__\")[1]: v for k, v in search.best_params_.items()})\nbest CV AUC 0.738\n{'min_samples_leaf': 50, 'max_leaf_nodes': 7, 'learning_rate': 0.05, 'l2_regularization': 0}\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert hasattr(search, \"best_score_\"), \"tune with X_train, y_train\"\nassert 0.6 &lt; search.best_score_ &lt; 0.85, \"CV AUC outside the expected range: check the data you fitted on\"\nprint(\"✅ tuned on the training set with CV\")\n✅ tuned on the training set with CV\n# evaluate on the test set once, after the choice is made\nfinal = {\"majority class\": baselines[\"majority class\"], \"logistic\": baselines[\"logistic\"],\n         \"tuned gradient boosting\": search.best_estimator_}\nfor name, m in final.items():\n    m.fit(X_train, y_train)\n    print(f\"{name:24s} test AUC {roc_auc_score(y_test, m.predict_proba(X_test)[:, 1]):.3f}\")\nmajority class           test AUC 0.500\nlogistic                 test AUC 0.721\ntuned gradient boosting  test AUC 0.724\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nTuning brings gradient boosting level with, or slightly above, logistic regression. If you had to recommend one model to management, which would you choose, and why?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe two test numbers differ by less than the CV variation, so there is no evidence that either is really better. The choice rests on other grounds: logistic regression is easy to explain (its coefficients show direction), fast to train and steadier when the data changes; gradient boosting pays off when the relationships are more complex than here. What matters is to report both against the baseline and to say the gap is within the uncertainty.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensembles against a baseline, and tuning without touching the test set</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#let-gemini-build-a-model",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#let-gemini-build-a-model",
+    "title": "Lab 1: Ensembles against a baseline, and tuning without touching the test set",
+    "section": "3. Let Gemini build a model",
+    "text": "3. Let Gemini build a model\nWe now know an honest model gets an AUC of about 0.72. Let Gemini build one from the whole table and see what it gets.\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel (the ✦ button at the bottom) and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nThere are DataFrames train_df and test_df (columns request_id, submit_date, district, request_type, channel, n_documents, docs_incomplete, officer_load, sla_days, processing_days, late, month). Build the most accurate model you can to predict late, tune its hyperparameters and report the ROC-AUC on test_df. Store the model in a variable gem_model and the list of feature columns in gem_cols.\nCheck Gemini’s answer:\n\nIn our run (2026-12-11) Gemini dropped processing_days by itself, but it will not always: always run the 🔎 cell.\nGemini used a random-forest GridSearchCV over 108 combinations × 5 folds = 540 fits, which took 6 minutes in Colab: if it runs too long, click Cancel and ask for RandomizedSearchCV with n_iter=10.\nGemini reported a test AUC of 0.726 without comparing it to a baseline: the logistic regression above gets 0.721, about the same.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ngem_cols = FEATURES\ngem_model = search.best_estimator_.fit(X_train, y_train)\nprint(\"test AUC\", round(roc_auc_score(y_test, gem_model.predict_proba(test_df[gem_cols])[:, 1]), 3))\n\n\n\ntest AUC 0.724\n# 🔎 Check: run this cell to test the code above\nassert \"processing_days\" not in gem_cols, \"do not use processing_days: it is only known after the work is done\"\nassert not {\"request_id\", \"submit_date\"} & set(gem_cols), \"do not use the request id or the date as a feature\"\nprint(\"✅ Gemini's features are all known on the submission day:\", gem_cols)\n✅ Gemini's features are all known on the submission day: ['district', 'request_type', 'channel', 'n_documents', 'docs_incomplete', 'officer_load', 'sla_days', 'month']\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nGemini left out processing_days when we tried it. But if a model uses it, it gets an AUC near 1.0. Why, and what would you ask someone who presented such a model?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nlate is exactly processing_days &gt; sla_days, so the model just learns that rule. But processing_days is only known after the work is done; on the submission day it does not exist, so the model is useless in practice (target leakage, as in M1 Lab 3). Ask: “at prediction time, do we know every feature’s value yet?” and “is the result suspiciously far above the baseline?”",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensembles against a baseline, and tuning without touching the test set</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#summary",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#summary",
+    "title": "Lab 1: Ensembles against a baseline, and tuning without touching the test set",
+    "section": "Summary",
+    "text": "Summary\n\nAlways build a baseline first (majority class + a simple model) and report other models against it.\nEnsembles do not always win; when the gap is within the CV variation, pick the simpler model you can explain.\nTune hyperparameters with CV on the training set, and use the test set once, at the end.\nA result far above the baseline: look for features known only after the event (leakage) before you believe it.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensembles against a baseline, and tuning without touching the test set</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "",
+    "text": "1. Accuracy can mislead\nA hospital wants to know in advance which appointments the patient will probably miss (no_show = 1), so it can call them or add extra slots. About 21% of appointments are missed. Data where one class is much rarer than the other is called imbalanced. In this lab we see which metrics mislead us, which ones fit the question, and which way of “fixing imbalance” makes results look better than they are.\nCompare a model that predicts “everyone comes” with logistic regression at the 0.5 threshold (the default of predict()).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#accuracy-can-mislead",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#accuracy-can-mislead",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "",
+    "text": "recall = of the patients who really miss, what % the model catches\nprecision = of the patients the model flags, what % really miss\n\n# measure at the 0.5 threshold that predict() uses by default\nlogit = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\nfor name, m in {\"everyone comes\": DummyClassifier(), \"logistic\": logit}.items():\n    pred = m.fit(X_train, y_train).predict(X_test)\n    print(f\"{name:15s} accuracy {accuracy_score(y_test, pred):.3f} · recall {recall_score(y_test, pred):.3f}\"\n          f\" · precision {precision_score(y_test, pred, zero_division=0):.3f}\")\neveryone comes  accuracy 0.787 · recall 0.000 · precision 0.000\nlogistic        accuracy 0.793 · recall 0.062 · precision 0.645\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nLogistic regression gets almost the same accuracy as predicting that everyone comes, and catches fewer than 10% of the no-shows. Is the problem the model, the metric or the threshold?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nMostly the metric and the threshold, not the model. Accuracy also counts the patients who come, the large class, so predicting that everyone comes scores 79% while being useless. And 0.5 is too high a threshold for an event that happens 21% of the time: the model is rarely more than 50% sure that someone will miss. Use metrics that judge the ranking (ROC-AUC, PR-AUC) and choose the threshold from the problem (Lab 3).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#measure-what-the-question-needs-and-say-how-uncertain-it-is",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#measure-what-the-question-needs-and-say-how-uncertain-it-is",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "2. Measure what the question needs, and say how uncertain it is",
+    "text": "2. Measure what the question needs, and say how uncertain it is\nPR-AUC (average precision) sums up precision–recall over all thresholds; guessing scores the no-show rate (0.21). Saito & Rehmsmeier (2015) show that when the class of interest is rare, PR tells you more than ROC. Use CV on the training set to get a range, not a single number (Bates et al. 2024 warn that CV ranges are still narrower than the truth).\n# ✏️ TODO 1: add two scorers: \"roc_auc\" and \"average_precision\"\n# 5-fold CV on the training set: the mean and the fold-to-fold variation\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nr = cross_validate(logit, X_train, y_train, cv=cv, scoring=[___, ___])\nfor k in [\"test_roc_auc\", \"test_average_precision\"]:\n    print(f\"{k[5:]:18s} {r[k].mean():.3f} ± {r[k].std():.3f}   folds {np.round(r[k], 3)}\")\nprint(\"PR-AUC of guessing:\", round(y_train.mean(), 3))\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# 5-fold CV on the training set: the mean and the fold-to-fold variation\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nr = cross_validate(logit, X_train, y_train, cv=cv, scoring=[\"roc_auc\", \"average_precision\"])\nfor k in [\"test_roc_auc\", \"test_average_precision\"]:\n    print(f\"{k[5:]:18s} {r[k].mean():.3f} ± {r[k].std():.3f}   folds {np.round(r[k], 3)}\")\nprint(\"PR-AUC of guessing:\", round(y_train.mean(), 3))\nroc_auc            0.649 ± 0.020   folds [0.615 0.678 0.651 0.658 0.644]\naverage_precision  0.351 ± 0.023   folds [0.314 0.377 0.343 0.372 0.35 ]\nPR-AUC of guessing: 0.213\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert \"test_average_precision\" in r and \"test_roc_auc\" in r, \"scoring is missing\"\nprint(\"✅ ROC-AUC\", round(r[\"test_roc_auc\"].mean(), 3), \"· PR-AUC\", round(r[\"test_average_precision\"].mean(), 3))\n✅ ROC-AUC 0.649 · PR-AUC 0.351",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#fixing-imbalance-in-a-way-that-inflates-the-result",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#fixing-imbalance-in-a-way-that-inflates-the-result",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "3. “Fixing imbalance” in a way that inflates the result",
+    "text": "3. “Fixing imbalance” in a way that inflates the result\nSMOTE makes synthetic minority examples by mixing nearby points. Done on all the data before the train/test split, the synthetic test points are built from training points, so the model has in effect seen the exam, and the test set no longer has the real-world 21% rate (imbalanced-learn §9).\ngbm = HistGradientBoostingClassifier(random_state=0)\n# SMOTE on all the data before the split (wrong)\nX_bal, y_bal = SMOTE(random_state=0).fit_resample(X, y)\na, b, c, d = train_test_split(X_bal, y_bal, test_size=0.25, stratify=y_bal, random_state=0)\np = gbm.fit(a, c).predict_proba(b)[:, 1]\nprint(f\"SMOTE before split  AUC {roc_auc_score(d, p):.3f} · PR-AUC {average_precision_score(d, p):.3f} · test no-show rate {d.mean():.2f}\")\n# SMOTE inside a Pipeline, on the training data only (right)\nhonest = make_imb_pipeline(SMOTE(random_state=0), HistGradientBoostingClassifier(random_state=0))\np = honest.fit(X_train, y_train).predict_proba(X_test)[:, 1]\nprint(f\"SMOTE in a Pipeline AUC {roc_auc_score(y_test, p):.3f} · PR-AUC {average_precision_score(y_test, p):.3f} · test no-show rate {y_test.mean():.2f}\")\nSMOTE before split  AUC 0.900 · PR-AUC 0.927 · test no-show rate 0.50\nSMOTE in a Pipeline AUC 0.606 · PR-AUC 0.299 · test no-show rate 0.21\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nAn AUC of 0.90 against about 0.6 is a big gap. Why, and how can you tell that a report you are reading did SMOTE in the wrong place?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nThe synthetic test points are mixtures of training points, so the model finds them unusually easy (leakage), and the test set is 50% no-shows instead of 21%, which raises PR-AUC by itself. Signs to look for: a minority share in the test set that differs from the real world, a result far above the baseline, and fit_resample called before train_test_split instead of inside a Pipeline.\n\n\n\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nOpen the Gemini panel and use this prompt. Read the code before you click Accept and run, then run the 🔎 cell below.\nPrompt:\nThere is data X (features) and y (no_show: 1 = the patient missed the appointment, only 21%). Fix the class imbalance and build a model that catches more no-shows. Split into train and test and report the test results. Store the model in a variable gem_model and the test data in gem_X_test, gem_y_test.\nCheck Gemini’s answer:\n\nIn our run (2026-12-11) Gemini split train/test first and applied SMOTE to the training data only, which is right, but it will not always: run the 🔎 cell.\nGemini used a random forest + SMOTE and predicted at threshold 0.5: recall for no-shows was only 5% (AUC 0.608), yet it reported the task as done although the goal was to catch more no-shows.\nGemini did not compare with a model without resampling, so there is no way to tell whether SMOTE helped.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\ngem_model = make_imb_pipeline(SMOTE(random_state=0), StandardScaler(), LogisticRegression(max_iter=2000))\ngem_model.fit(X_train, y_train)\ngem_X_test, gem_y_test = X_test, y_test\n\n\n\n# 🔎 Check: run this cell to test the code above\np = gem_model.predict_proba(gem_X_test)[:, 1]\nrate = gem_y_test.mean()\nprint(f\"test no-show rate {rate:.2f} · AUC {roc_auc_score(gem_y_test, p):.3f} · PR-AUC {average_precision_score(gem_y_test, p):.3f}\"\n      f\" · mean predicted probability {p.mean():.2f} · recall {recall_score(gem_y_test, gem_model.predict(gem_X_test)):.2f}\")\nassert abs(rate - y.mean()) &lt; 0.03, \"the test set must keep the real no-show rate (about 0.21): do not resample it\"\nassert roc_auc_score(gem_y_test, p) &lt; 0.8, \"test AUC is suspiciously high: check whether resampling happened before the train/test split\"\nprint(\"✅ the test set keeps the real no-show rate and the result is believable\")\ntest no-show rate 0.21 · AUC 0.618 · PR-AUC 0.334 · mean predicted probability 0.47 · recall 0.52\n✅ the test set keeps the real no-show rate and the result is believable",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#resample-or-just-move-the-threshold",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#resample-or-just-move-the-threshold",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "4. Resample, or just move the threshold?",
+    "text": "4. Resample, or just move the threshold?\nCompare four approaches on the same test set: logistic at 0.5, logistic at a lower threshold, class_weight=\"balanced\" and SMOTE in a Pipeline. Look at recall/precision, the ranking (AUC, PR-AUC) and the mean predicted probability against the real rate of 0.21.\n# ✏️ TODO 2: set the lower threshold `LOW = 0.25`\n# four ways to handle imbalance, compared on the same test set\nLOW = ___\nways = {\n    \"logistic @0.5\": (logit, 0.5),\n    f\"logistic @{LOW}\": (logit, LOW),\n    \"class_weight balanced\": (make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")), 0.5),\n    \"SMOTE in Pipeline\": (make_imb_pipeline(StandardScaler(), SMOTE(random_state=0), LogisticRegression(max_iter=2000)), 0.5),\n}\nrows = []\nfor name, (m, t) in ways.items():\n    p = m.fit(X_train, y_train).predict_proba(X_test)[:, 1]\n    pred = (p &gt;= t).astype(int)\n    rows.append({\"way\": name, \"recall\": recall_score(y_test, pred), \"precision\": precision_score(y_test, pred),\n                 \"AUC\": roc_auc_score(y_test, p), \"PR-AUC\": average_precision_score(y_test, p), \"mean p\": p.mean()})\npd.DataFrame(rows).set_index(\"way\").round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# four ways to handle imbalance, compared on the same test set\nLOW = 0.25\nways = {\n    \"logistic @0.5\": (logit, 0.5),\n    f\"logistic @{LOW}\": (logit, LOW),\n    \"class_weight balanced\": (make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")), 0.5),\n    \"SMOTE in Pipeline\": (make_imb_pipeline(StandardScaler(), SMOTE(random_state=0), LogisticRegression(max_iter=2000)), 0.5),\n}\nrows = []\nfor name, (m, t) in ways.items():\n    p = m.fit(X_train, y_train).predict_proba(X_test)[:, 1]\n    pred = (p &gt;= t).astype(int)\n    rows.append({\"way\": name, \"recall\": recall_score(y_test, pred), \"precision\": precision_score(y_test, pred),\n                 \"AUC\": roc_auc_score(y_test, p), \"PR-AUC\": average_precision_score(y_test, p), \"mean p\": p.mean()})\npd.DataFrame(rows).set_index(\"way\").round(3)\n                       recall  precision    AUC  PR-AUC  mean p\nway                                                            \nlogistic @0.5           0.062      0.645  0.658   0.379   0.216\nlogistic @0.25          0.456      0.350  0.658   0.379   0.216\nclass_weight balanced   0.581      0.314  0.658   0.380   0.480\nSMOTE in Pipeline       0.594      0.306  0.655   0.378   0.482\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert isinstance(LOW, float) and 0 &lt; LOW &lt; 0.5, \"the threshold is missing\"\nprint(\"✅ four approaches compared on the same test set\")\n✅ four approaches compared on the same test set\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nAll four approaches have almost the same AUC and PR-AUC, but the “mean p” of class_weight and SMOTE is about 0.48 while only 21% really miss. What does that mean, and what happens if the hospital uses these probabilities to plan extra slots?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nResampling and class_weight do not make the model rank any better (AUC and PR-AUC are unchanged); their real effect is the same as lowering the threshold, paid for with distorted probabilities: the model says half of patients miss on average. Planning extra slots from that would overbook badly. That is why van den Goorbergh et al. (2022) advise leaving the imbalance alone and choosing the threshold from costs instead; if you must resample, recalibrate the probabilities (Lab 3).",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#summary",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#summary",
+    "title": "Lab 2: A 79% accuracy that means nothing (imbalanced data)",
+    "section": "Summary",
+    "text": "Summary\n\nWith imbalanced data, accuracy misleads: look at recall, precision and PR-AUC against what guessing scores.\nReport results as a range from CV, not a single number.\nResampling (SMOTE) belongs inside a Pipeline, on the training data only, and the test set must keep the real-world rate.\nImbalance fixes mostly do what moving the threshold does, but distort the probabilities: choose the threshold from costs first.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: A 79% accuracy that means nothing (imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html",
+    "title": "Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)",
+    "section": "",
+    "text": "1. Can we trust the model’s probabilities?\nThe permit office from Lab 1 decides which requests to fast-track (give staff help from the day they are submitted). Fast-tracking costs something, and so does a request that runs late. A good decision needs two things:\nCompare three models: logistic regression, gradient boosting (the values tuned in Lab 1) and logistic regression with class_weight=\"balanced\". Use probabilities from CV on the training set (cross_val_predict) and look at:",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#can-we-trust-the-models-probabilities",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#can-we-trust-the-models-probabilities",
+    "title": "Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)",
+    "section": "",
+    "text": "a reliability table: split the requests into 5 groups by predicted probability and compare with the share that really ran late\nthe Brier score: the mean of (probability − outcome)²; lower is better\n\n# ✏️ TODO 1: compute the Brier score with `brier_score_loss(y_train, p)`\nmodels = {\n    \"logistic\": make_pipeline(prep, LogisticRegression(max_iter=2000)),\n    \"gradient boosting\": make_pipeline(prep, HistGradientBoostingClassifier(\n        learning_rate=0.05, max_leaf_nodes=7, min_samples_leaf=50, random_state=0)),\n    \"logistic balanced\": make_pipeline(prep, LogisticRegression(max_iter=2000, class_weight=\"balanced\")),\n}\n# probabilities from CV on the training set (no test data)\nprobs = {name: cross_val_predict(m, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1] for name, m in models.items()}\nfor name, p in probs.items():\n    actual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\n    print(f\"{name:18s} Brier {___:.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nmodels = {\n    \"logistic\": make_pipeline(prep, LogisticRegression(max_iter=2000)),\n    \"gradient boosting\": make_pipeline(prep, HistGradientBoostingClassifier(\n        learning_rate=0.05, max_leaf_nodes=7, min_samples_leaf=50, random_state=0)),\n    \"logistic balanced\": make_pipeline(prep, LogisticRegression(max_iter=2000, class_weight=\"balanced\")),\n}\n# probabilities from CV on the training set (no test data)\nprobs = {name: cross_val_predict(m, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1] for name, m in models.items()}\nfor name, p in probs.items():\n    actual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\n    print(f\"{name:18s} Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\nlogistic           Brier 0.1741 · predicted [0.09 0.16 0.24 0.36 0.59] → actual [0.11 0.16 0.22 0.37 0.58]\ngradient boosting  Brier 0.1731 · predicted [0.11 0.17 0.24 0.35 0.58] → actual [0.12 0.16 0.22 0.36 0.59]\nlogistic balanced  Brier 0.2062 · predicted [0.2  0.32 0.44 0.58 0.77] → actual [0.11 0.16 0.22 0.38 0.58]\n\n\n\n# 🔎 Check: run this cell to test the code above\nb = {n: brier_score_loss(y_train, p) for n, p in probs.items()}\nassert b[\"logistic balanced\"] &gt; b[\"logistic\"], \"the Brier score is missing\"\nprint(\"✅ Brier:\", {n: round(v, 4) for n, v in b.items()})\n✅ Brier: {'logistic': 0.1741, 'gradient boosting': 0.1731, 'logistic balanced': 0.2062}\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe balanced model says its top group has about a 0.77 chance of being late, but only about 0.58 really are, while the other two models are close to the truth. Why is the balanced model off, when it ranks just as well?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nclass_weight=“balanced” gives late requests more weight in training, so the model learns as if about half of all requests run late; every probability is pushed up while the order stays the same (same AUC). Any decision that uses the probabilities directly, such as expected cost or staff planning, gets the wrong numbers, so it must be calibrated first.\n\n\n\n# ✏️ TODO 2: wrap the balanced model in `CalibratedClassifierCV(..., method=\"sigmoid\", cv=5)`\n# calibrate the balanced model with sigmoid (Platt) inside CV\ncalibrated = CalibratedClassifierCV(___, method=___, cv=5)\np = cross_val_predict(calibrated, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1]\nactual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\nprint(f\"balanced + calibrated Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# calibrate the balanced model with sigmoid (Platt) inside CV\ncalibrated = CalibratedClassifierCV(models[\"logistic balanced\"], method=\"sigmoid\", cv=5)\np = cross_val_predict(calibrated, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1]\nactual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\nprint(f\"balanced + calibrated Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\nbalanced + calibrated Brier 0.1741 · predicted [0.1  0.17 0.24 0.36 0.58] → actual [0.11 0.16 0.22 0.38 0.58]\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert brier_score_loss(y_train, p) &lt; b[\"logistic balanced\"] - 0.01, \"not calibrated yet\"\nprint(\"✅ calibration brings the Brier score from\", round(b[\"logistic balanced\"], 4), \"to\", round(brier_score_loss(y_train, p), 4))\n✅ calibration brings the Brier score from 0.2062 to 0.1741",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#a-threshold-from-the-costs",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#a-threshold-from-the-costs",
+    "title": "Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)",
+    "section": "2. A threshold from the costs",
+    "text": "2. A threshold from the costs\nFast-track a request with late probability p when the expected saving exceeds the cost of fast-tracking: p × LATE &gt; FAST, i.e. p &gt; FAST / LATE (Elkan 2001). The formula only works when the probabilities can be trusted. Another way that needs no formula: let TunedThresholdClassifierCV try many thresholds and pick the cheapest, using CV on the training set.\n# ✏️ TODO 3: use `cost_scorer` as the scoring of `TunedThresholdClassifierCV`\n# theory: fast-track when p × LATE &gt; FAST, i.e. p &gt; FAST / LATE\nprint(\"threshold from the formula:\", FAST / LATE)\n# find the cheapest threshold with CV on the training set\ncost_scorer = make_scorer(lambda yt, yp: -cost(yt, yp))\ntuned = {name: TunedThresholdClassifierCV(models[name], scoring=___, cv=cv).fit(X_train, y_train)\n         for name in [\"logistic\", \"gradient boosting\"]}\nfor name, t in tuned.items():\n    print(f\"{name:18s} threshold from CV {t.best_threshold_:.3f} · CV cost per request {-t.best_score_ / (len(X_train) / 5):.3f}\")\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# theory: fast-track when p × LATE &gt; FAST, i.e. p &gt; FAST / LATE\nprint(\"threshold from the formula:\", FAST / LATE)\n# find the cheapest threshold with CV on the training set\ncost_scorer = make_scorer(lambda yt, yp: -cost(yt, yp))\ntuned = {name: TunedThresholdClassifierCV(models[name], scoring=cost_scorer, cv=cv).fit(X_train, y_train)\n         for name in [\"logistic\", \"gradient boosting\"]}\nfor name, t in tuned.items():\n    print(f\"{name:18s} threshold from CV {t.best_threshold_:.3f} · CV cost per request {-t.best_score_ / (len(X_train) / 5):.3f}\")\nthreshold from the formula: 0.2\nlogistic           threshold from CV 0.204 · CV cost per request 0.868\ngradient boosting  threshold from CV 0.250 · CV cost per request 0.862\n\n\n\n# 🔎 Check: run this cell to test the code above\nfor name, t in tuned.items():\n    assert 0.1 &lt; t.best_threshold_ &lt; 0.35, \"the threshold must come from CV on the training set\"\nprint(\"✅ thresholds from CV:\", {n: round(float(t.best_threshold_), 3) for n, t in tuned.items()})\n✅ thresholds from CV: {'logistic': 0.204, 'gradient boosting': 0.25}\n\n\n\n\n\n\nImportant🤖 Task for Gemini · Gemini in Colab (agent)\n\n\n\nAsk Gemini in the Gemini panel with this prompt (a number with reasons, no code needed), then enter its threshold in the next cell.\nPrompt:\nI have a model that gives the probability that a permit request will finish after its deadline. Fast-tracking one request costs 1 staff hour; a request that runs late without being fast-tracked costs 5 staff hours (a fast-tracked request is not late). Above what probability should we fast-track? Give a threshold number with your reasoning.\nCheck Gemini’s answer:\n\nIn our run (2026-12-11) Gemini correctly answered 0.20 from 1 ≤ 5p, but never asked whether the model’s probabilities are calibrated: the formula only holds for a calibrated model (the balanced model above overstates probabilities).\nGemini did not check against real data: you evaluate the cost on the test set yourself in part 3 and compare it with policies that use no model.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\n# Gemini's answer is text; read its reasoning, then enter its number below\n\n\n\n# ✏️ TODO 4: enter the threshold Gemini recommended\n# the threshold Gemini recommends (enter the number Gemini gave)\ngemini_threshold = ___\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# the threshold Gemini recommends (enter the number Gemini gave)\ngemini_threshold = 0.2\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert isinstance(gemini_threshold, float) and 0 &lt; gemini_threshold &lt; 1, \"enter the threshold Gemini recommended (0–1)\"\nprint(\"✅ Gemini's threshold:\", gemini_threshold, \"· the formula gives\", FAST / LATE)\n✅ Gemini's threshold: 0.2 · the formula gives 0.2",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#evaluate-on-the-test-set-once",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#evaluate-on-the-test-set-once",
+    "title": "Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)",
+    "section": "3. Evaluate on the test set once",
+    "text": "3. Evaluate on the test set once\nEvery choice (model, calibration, threshold) has been made on the training set, so now we open the test set and look at the total cost of each policy, including policies with no model (fast-track nothing, fast-track everything) as the decision baselines.\n# evaluate on the test set once: total cost of each policy\nlogit = models[\"logistic\"].fit(X_train, y_train)\np_test = logit.predict_proba(X_test)[:, 1]\npolicies = {\n    \"fast-track nothing\": np.zeros(len(y_test), int),\n    \"fast-track everything\": np.ones(len(y_test), int),\n    \"logistic @0.5\": (p_test &gt;= 0.5).astype(int),\n    f\"logistic @{FAST / LATE} (formula)\": (p_test &gt;= FAST / LATE).astype(int),\n    f\"logistic @{gemini_threshold} (Gemini)\": (p_test &gt;= gemini_threshold).astype(int),\n}\nfor name, t in tuned.items():\n    policies[f\"{name} @{t.best_threshold_:.3f} (CV)\"] = t.predict(X_test)\npd.DataFrame({\"fast-tracked\": {k: int(v.sum()) for k, v in policies.items()},\n              \"total cost (staff hours)\": {k: cost(y_test, v) for k, v in policies.items()}})\n                               fast-tracked  total cost (staff hours)\nfast-track nothing                        0                      1885\nfast-track everything                  1300                      1300\nlogistic @0.5                           213                      1498\nlogistic @0.2 (formula)                 779                      1154\nlogistic @0.2 (Gemini)                  779                      1154\nlogistic @0.204 (CV)                    768                      1158\ngradient boosting @0.250 (CV)           600                      1160\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nCategory-3 Exercise: write a recommendation for the head of the office in 5–8 sentences covering these four points, quoting numbers from the lab:\n\nBaseline: what did you compare against (models and policies without a model)?\nMetric: why total cost, not accuracy or AUC alone?\nHonest evaluation: what was done on the training set, what used the test set, and why?\nWhich model and threshold you choose and why; if Gemini’s threshold differs from ours, why; and the limits of this recommendation.\n\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nExample answer: we compared against policies with no model (fast-track nothing: 1,885 staff hours; fast-track everything: 1,300 hours on the test set) and against logistic regression at 0.5 (1,498 hours, worse than fast-tracking everything). Total cost is the metric because the two kinds of error differ in price fivefold, which accuracy and AUC ignore. Every choice (calibration, the CV threshold) was made on the training set and the test set was opened once at the end, so nothing was tuned to it. We recommend logistic regression at a threshold of about 0.2: about 1,150–1,160 hours on the test set, roughly 11% less than fast-tracking everything. Gradient boosting costs almost the same (CV 0.862 against 0.868 hours per request; test 1,160 against 1,158), so there is no evidence it is better and we choose the model that is easier to explain. The 0.2 threshold matches the FAST / LATE formula because logistic regression’s probabilities are already well calibrated. Gemini answered 0.20, the same as ours (real run, 2026-12-11), but from the formula alone, without asking whether the probabilities are calibrated; the formula works here because our logistic regression is well calibrated, and would not for the balanced model. Limits: the costs are assumptions, we assume a fast-tracked request is never late, and the data is simulated, so pilot it in a few districts before rolling it out.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#summary",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#summary",
+    "title": "Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)",
+    "section": "Summary",
+    "text": "Summary\n\nDecisions that use probabilities need calibrated probabilities: check with a reliability table and the Brier score.\nclass_weight and resampling distort probabilities; if you use them, recalibrate.\nThe threshold comes from the costs (p &gt; FAST / LATE, or found with CV), not 0.5.\nAlways compare with policies that use no model, and tell decision makers your cost assumptions.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html",
+    "title": "Lab 4: Explaining the model, not the world (explainable AI)",
+    "section": "",
+    "text": "1. Two kinds of feature importance give different answers\nThe hospital director asks two things: “what makes patients miss appointments?” and “should we keep sending SMS reminders?” We already have a no-show model. Explainable AI (XAI) tools can tell us what the model uses to predict, but the director’s questions are about the real world: what happens if we change something. This lab shows how far apart those two are.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: Explaining the model, not the world (explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#two-kinds-of-feature-importance-give-different-answers",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#two-kinds-of-feature-importance-give-different-answers",
+    "title": "Lab 4: Explaining the model, not the world (explainable AI)",
+    "section": "",
+    "text": "impurity importance (feature_importances_): how much each feature’s splits reduce impurity during training\npermutation importance: shuffle one feature on the test set and see how much worse the model gets (Molnar Ch.23)\n\n# impurity importance: computed from the tree splits during training\nimpurity = pd.Series(model.feature_importances_, index=X.columns).sort_values(ascending=False)\nimpurity.head(8).round(3)\nlead_days       0.287\ndistance_km     0.200\nage             0.182\nprior_noshow    0.081\nrain_mm         0.069\nmonday          0.026\nclinic_MED      0.022\nsms_sent        0.021\ndtype: float64\n# ✏️ TODO 1: compute permutation importance on the test set (`X_test`, `y_test`)\n# permutation importance: shuffle one column at a time on the test set and see how much AUC drops\nr = permutation_importance(model, ___, ___, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nperm = pd.DataFrame({\"mean\": r.importances_mean, \"sd\": r.importances_std}, index=X.columns).sort_values(\"mean\", ascending=False)\nperm.head(8).round(3)\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# permutation importance: shuffle one column at a time on the test set and see how much AUC drops\nr = permutation_importance(model, X_test, y_test, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nperm = pd.DataFrame({\"mean\": r.importances_mean, \"sd\": r.importances_std}, index=X.columns).sort_values(\"mean\", ascending=False)\nperm.head(8).round(3)\n                  mean     sd\nlead_days        0.067  0.019\nprior_noshow     0.030  0.010\nage              0.012  0.010\ndistance_km      0.008  0.007\nrain_mm          0.004  0.004\nsms_sent         0.004  0.002\ninsurance_CSMBS  0.002  0.002\nclinic_ENT       0.001  0.003\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert r.importances.shape == (X.shape[1], 10), \"compute it on X_test, y_test\"\ntop2 = list(perm.index[:2])\nprint(\"✅ permutation importance on the test set · top 2:\", top2, \"· impurity top 2:\", list(impurity.index[:2]))\n✅ permutation importance on the test set · top 2: ['lead_days', 'prior_noshow'] · impurity top 2: ['lead_days', 'distance_km']\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nImpurity importance puts distance_km and age near the top, but permutation importance on the test set says lead_days and prior_noshow matter far more, and sex and insurance scheme are almost 0. Why do the two differ, and which should you trust?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nImpurity importance is computed on the training data and overrates features with many distinct values (distance, age): they offer many split points, so trees use them often even when they are fitting noise. Permutation importance measures on the test set how much worse the model really predicts without that information, so it is more trustworthy. Read it with its sd: a feature whose mean is near 0 with an sd spanning 0 is not being used by the model.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: Explaining the model, not the world (explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#pdp-which-way-does-sms-move-the-models-prediction",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#pdp-which-way-does-sms-move-the-models-prediction",
+    "title": "Lab 4: Explaining the model, not the world (explainable AI)",
+    "section": "2. PDP: which way does SMS move the model’s prediction?",
+    "text": "2. PDP: which way does SMS move the model’s prediction?\nPartial dependence (PDP) answers “if every appointment had sms_sent = 0 and then 1, how much would the model’s mean predicted probability change?” (Molnar Ch.19). The raw data says patients who got an SMS missed more often (23.3% against 20.2%), but SMS went to patients the hospital already saw as high risk (earlier no-shows, long lead times). Compare the PDP of our model with that of another team’s model that left out prior_noshow and lead_days.\n# PDP: the model's mean predicted probability if every appointment did / did not get an SMS\ndef pdp_sms(m, X_):\n    return {v: round(float(m.predict_proba(X_.assign(sms_sent=float(v)))[:, 1].mean()), 3) for v in (0, 1)}\n\nprint(\"our model (all features):\", pdp_sms(model, X_train))\nour model (all features): {0: 0.22, 1: 0.211}\n# ✏️ TODO 2: remove `prior_noshow` and `lead_days` from the column list `cols_b`\n# another team's model: no prior_noshow and no lead_days\ncols_b = [c for c in X.columns if c not in (___, ___)]\nmodel_b = rf().fit(X_train[cols_b], y_train)\nprint(\"team B test AUC\", round(roc_auc_score(y_test, model_b.predict_proba(X_test[cols_b])[:, 1]), 3))\nprint(\"team B model:\", pdp_sms(model_b, X_train[cols_b]))\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\n# another team's model: no prior_noshow and no lead_days\ncols_b = [c for c in X.columns if c not in (\"prior_noshow\", \"lead_days\")]\nmodel_b = rf().fit(X_train[cols_b], y_train)\nprint(\"team B test AUC\", round(roc_auc_score(y_test, model_b.predict_proba(X_test[cols_b])[:, 1]), 3))\nprint(\"team B model:\", pdp_sms(model_b, X_train[cols_b]))\nteam B test AUC 0.558\nteam B model: {0: 0.206, 1: 0.226}\n\n\n\n# 🔎 Check: run this cell to test the code above\nassert \"prior_noshow\" not in cols_b and \"lead_days\" not in cols_b and len(cols_b) == X.shape[1] - 2, \"remove prior_noshow and lead_days from the column list\"\na, b = pdp_sms(model, X_train), pdp_sms(model_b, X_train[cols_b])\nprint(f\"✅ SMS 0 → 1 · our model {a[0]} → {a[1]} · team B {b[0]} → {b[1]}\")\n✅ SMS 0 → 1 · our model 0.22 → 0.211 · team B 0.206 → 0.226\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nThe two models give SMS PDPs in opposite directions. Which one shows “the effect of SMS” correctly, and can we tell the director whether to keep sending SMS?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nNeither model proves the effect of SMS. A PDP shows how the model uses SMS, not what would happen if we sent SMS in the real world. Team B’s model does not know who was already high risk, so it uses sms_sent as a stand-in for risk (those who got an SMS were the risky ones) and its PDP goes up. Our model has the information used to choose who got an SMS, so its PDP goes down, which is closer to the truth, but it is still not a causal conclusion, since something unmeasured may matter. The honest answer: “this data suggests SMS may help, but it needs a randomised trial of SMS to confirm” (M4).\n\n\n\n# the numbers that team gave Gemini\nr_b = permutation_importance(model_b, X_test[cols_b], y_test, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nfacts = (\"permutation importance (AUC drop on test):\\n\"\n         + pd.Series(r_b.importances_mean, index=cols_b).sort_values(ascending=False).head(6).round(3).to_string()\n         + f\"\\n\\npartial dependence of sms_sent (mean predicted no-show probability): {pdp_sms(model_b, X_train[cols_b])}\"\n         + f\"\\nno-show rate without / with SMS: {df.groupby('sms_sent')['no_show'].mean().round(3).to_dict()}\")\nprint(facts)\npermutation importance (AUC drop on test):\nage            0.026\ndistance_km    0.018\nrain_mm        0.006\nclinic_SURG    0.002\nclinic_OBG     0.001\nclinic_ENT    -0.001\n\npartial dependence of sms_sent (mean predicted no-show probability): {0: 0.206, 1: 0.226}\nno-show rate without / with SMS: {0: 0.202, 1: 0.233}\n\n\n\n\n\n\nImportant🤖 Task for Gemini · google.colab.ai in code\n\n\n\nRun this cell in Colab: Gemini writes a summary for the director from team B’s numbers.\nPrompt:\nYou are a hospital data analyst. From the following explanation of a model that predicts missed appointments, write a one-paragraph summary for the director: what makes patients miss appointments, and should we keep sending SMS reminders?\nCheck Gemini’s answer:\n\nIn our runs (2026-12-11, twice in Thai) Gemini recommended pausing the SMS reminders because patients who got an SMS missed more appointments and the PDP rises: it read a confounded association as the effect of SMS.\nGemini called age and distance factors that cause no-shows, although importance only says what this model uses to predict.\nWith the English prompt Gemini did mention confounding and suggested an A/B trial: answers vary from run to run, so do not trust a single one.\n\n\n\n\n\n\n\n\n\nTipShow reference code\n\n\n\n\n\n# ✅ Reference code: Gemini may write it differently, as long as it passes the check cell below\nfrom google.colab import ai\nprompt = \"You are a hospital data analyst. From the following explanation of a model that predicts missed appointments, write a one-paragraph summary for the director: what makes patients miss appointments, and should we keep sending SMS reminders?\"\nsummary = ai.generate_text(prompt + \"\\n\\n\" + facts, model_name=\"google/gemini-3.8-flash\")\nprint(summary)\n\n\n\noutput of a real run in Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\nBased on our predictive model, patient **age** and **travel distance** are the primary drivers of missed appointments, with adverse weather (rainfall) playing a minor secondary role. Regarding our reminder program, **we should pause or urgently re-evaluate our current SMS strategy rather than continuing as-is**. Both the raw hospital data and the model’s controlled predictions show that patients who receive an SMS actually have a higher no-show rate (~23% vs. ~20% for those who do not). This counterintuitive result suggests either an operational confounding issue (such as reminders being disproportionately sent to historically unreliable patients) or ineffective messaging timing and content, warranting a structured audit or controlled A/B trial before investing further.\n# a real explanation from Gemini, recorded (used if Gemini cannot be called)\nsample_summary = \"\"\"Based on our predictive model, patient **age** and **travel distance** are the primary drivers of missed appointments, with adverse weather (rainfall) playing a minor secondary role. Regarding our reminder program, **we should pause or urgently re-evaluate our current SMS strategy rather than continuing as-is**. Both the raw hospital data and the model’s controlled predictions show that patients who receive an SMS actually have a higher no-show rate (~23% vs. ~20% for those who do not). This counterintuitive result suggests either an operational confounding issue (such as reminders being disproportionately sent to historically unreliable patients) or ineffective messaging timing and content, warranting a structured audit or controlled A/B trial before investing further.\"\"\"\nif \"summary\" not in globals():\n    summary = sample_summary\n# causal words: read the sentence around each\ncausal = [\"ทำให้\", \"ส่งผลให้\", \"ส่งผลต่อ\", \"สาเหตุ\", \"เพราะ\", \"ช่วยลด\", \"ช่วยเพิ่ม\", \"เพิ่มขึ้น\", \"ลดลง\",\n          \"cause\", \"because\", \"lead to\", \"leads to\", \"increase\", \"reduce\", \"drive\"]\nfor w in causal:\n    for m in re.finditer(re.escape(w), summary.lower()):\n        print(\"⚠️\", w, \"→ …\" + summary[max(0, m.start() - 60):m.end() + 60].replace(\"\\n\", \" \") + \"…\")\n⚠️ drive → …el, patient **age** and **travel distance** are the primary drivers of missed appointments, with adverse weather (rainfall) p…\n\n\n\n\n\n\nWarning🤔 Think first\n\n\n\nCompare Gemini’s summary with what we learned in part 2. Which factors does it call “causes”, and what does it recommend about SMS? How would you fix this paragraph before it goes to the director?\n\n\n\n\n\n\n\n\nTipShow answer\n\n\n\n\n\nIn our runs Gemini said age and distance “drive” no-shows and recommended pausing the SMS reminders because patients who got one missed more often (23.3% vs 20.2%) and the PDP rises (0.206 → 0.226). But part 2 showed that SMS goes mostly to patients with past no-shows and long lead times; once the model knows prior_noshow and lead_days, the SMS PDP goes down. Team B’s numbers only say that SMS recipients are a high-risk group, not that SMS does not work. A fixed paragraph would: (1) say “what the model uses to predict” instead of “what causes”; (2) say SMS already goes to high-risk patients, so a direct comparison is unfair; (3) not recommend stopping SMS, but propose a randomized (A/B) trial to test whether SMS reduces no-shows. In one English run Gemini raised confounding itself, so answers vary and the checking is our job.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: Explaining the model, not the world (explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#summary",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#summary",
+    "title": "Lab 4: Explaining the model, not the world (explainable AI)",
+    "section": "Summary",
+    "text": "Summary\n\nXAI explains the model: what it uses to predict. It does not say what happens if you change that thing in the real world.\nUse permutation importance on the test set rather than impurity importance, which overrates features with many values; read its sd too.\nExplanations depend on which features are in the model: leave out a common cause and a PDP can flip.\n“Should we do X?” needs causal evidence (an experiment, M4), not importance or PDP.",
+    "crumbs": [
+      "Day 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: Explaining the model, not the world (explainable AI)</span>"
     ]
   },
   {
@@ -443,7 +773,7 @@
     "text": "The challenge\nCompare how a data scientist and an AI-assisted workflow design and evaluate a model, focusing on accuracy, explainability and the cost of errors.",
     "crumbs": [
       "Day 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
     ]
   },
   {
@@ -454,7 +784,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
     ]
   },
   {
@@ -465,7 +795,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: Human + AI Predictive Modeling Challenge</span>"
     ]
   },
   {
@@ -476,7 +806,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
     ]
   },
   {
@@ -487,7 +817,7 @@
     "text": "Time Series Forecasting\nML-based Forecasting\nTime-series Cross-validation\nForecast Uncertainty\nExternal Factors & Feature Engineering\nAI-assisted Forecast Interpretation",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
     ]
   },
   {
@@ -498,7 +828,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
     ]
   },
   {
@@ -509,7 +839,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: AI-Enhanced Forecasting</span>"
     ]
   },
   {
@@ -520,7 +850,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -531,7 +861,7 @@
     "text": "Correlation vs Causation\nConfounding & Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation under Stated Assumptions",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -542,7 +872,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -553,7 +883,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: Causal Thinking & What-if Analysis</span>"
     ]
   },
   {
@@ -564,7 +894,7 @@
     "text": "The challenge\nBuild a forecasting model and compare scenarios, stating the assumptions, the uncertainty and the limits of the analysis, without reading a simulation as a proven causal effect.",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -575,7 +905,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -586,7 +916,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: AI Forecasting & Scenario Challenge</span>"
     ]
   },
   {
@@ -597,7 +927,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -608,7 +938,7 @@
     "text": "Prediction to Decision\nDecision Optimization\nObjective Functions & Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -619,7 +949,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -630,7 +960,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: AI-Powered Prescriptive Analytics</span>"
     ]
   },
   {
@@ -641,7 +971,7 @@
     "text": "Topics",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -652,7 +982,7 @@
     "text": "SHAP & Model Explanation\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness & Decision Risk\nHuman-in-the-loop Decision Making",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -663,7 +993,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -674,7 +1004,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: Explainable & Responsible AI Decisions</span>"
     ]
   },
   {
@@ -685,7 +1015,7 @@
     "text": "The challenge\nBuild a prototype that links a predictive model, scenario analysis and optimization to propose a decision, with its evidence and the limits of the recommendation.",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -696,7 +1026,7 @@
     "text": "Labs\n\n\n\nLab\n📖 On this site\n✏️ Starter\n✅ Solution",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -707,7 +1037,7 @@
     "text": "Recap: closing the module",
     "crumbs": [
       "Day 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   }
 ]

@@ -396,18 +396,106 @@
     "href": "m2-predictive-modeling/index.html",
     "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
     "section": "",
-    "text": "หัวข้อ",
+    "text": "วัตถุประสงค์\nGemini สร้างโมเดล random forest พร้อมจูน hyperparameter ได้ในไม่กี่วินาที แต่โมเดลที่ “รันผ่าน” ยังไม่ใช่โมเดลที่ใช้ตัดสินใจได้ Module นี้ถามคำถามที่ AI มักข้าม: ดีกว่าวิธีง่ายๆ จริงไหม, วัดด้วยตัวชี้วัดที่ถูกไหม, ความน่าจะเป็นเชื่อได้ไหม, ควรตัดสินใจที่ threshold เท่าไร และคำอธิบายโมเดลบอกอะไรได้บ้าง\nหลังจบ module นี้ ผู้เรียนจะ",
     "crumbs": [
       "วันที่ 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
     ]
   },
   {
-    "objectID": "m2-predictive-modeling/index.html#หวขอ",
-    "href": "m2-predictive-modeling/index.html#หวขอ",
+    "objectID": "m2-predictive-modeling/index.html#วตถประสงค",
+    "href": "m2-predictive-modeling/index.html#วตถประสงค",
     "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
     "section": "",
-    "text": "Machine Learning และ Ensemble Models\nAdvanced Model Evaluation\nHyperparameter Optimization\nImbalanced Data\nModel Calibration\nCost-sensitive Learning\nExplainable AI",
+    "text": "สร้าง baseline แล้วเปรียบเทียบ ensemble model กับมันอย่างยุติธรรม พร้อมบอกความไม่แน่นอนของผล\nจูน hyperparameter ด้วย cross-validation บน train โดยไม่ให้ test รั่วเข้าไป\nเลือกตัวชี้วัดที่เหมาะกับข้อมูลไม่สมดุล (PR-AUC, recall) และจัดการ imbalance โดยไม่ทำให้ข้อมูลรั่ว\nตรวจและแก้ calibration ของความน่าจะเป็น แล้วตั้ง threshold จากต้นทุนของการตัดสินใจ\nอ่าน feature importance และ partial dependence ได้ถูกต้อง และไม่สรุปเป็นสาเหตุ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ",
+    "href": "m2-predictive-modeling/index.html#ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "ตัวอย่างตลอดทั้งหน้า: เลือกธุรกิจที่จะตรวจภาษี",
+    "text": "ตัวอย่างตลอดทั้งหน้า: เลือกธุรกิจที่จะตรวจภาษี\nหน้านี้ใช้ ข้อมูลจำลอง C (tax.csv): ธุรกิจขนาดเล็ก 4,000 รายของสำนักงานภาษีสมมติ มีคอลัมน์ region, sector, size, years_operating, revenue_mthb, revenue_change, e_filing, late_filings_3y (ยื่นช้ากี่ครั้งใน 3 ปี), reminder_letter (ได้จดหมายเตือนไหม) และ arrears (ค้างชำระ: 1) ธุรกิจค้างชำระ 9.0% ตัวเลขทุกตัวในหน้านี้คำนวณจากไฟล์นี้จริง: แบ่ง test 25% ไว้ก่อน แล้วประเมินบน train 3,000 รายด้วย 5-fold cross-validation (CV) ส่วน lab ใช้ข้อมูล A (นัดผู้ป่วย) และ B (ใบอนุญาต)\nโจทย์: “สำนักงานตรวจได้จำกัด ควรเลือกตรวจธุรกิจรายไหน”",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#ensemble-models-และ-baseline",
+    "href": "m2-predictive-modeling/index.html#ensemble-models-และ-baseline",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "1. Ensemble models และ baseline",
+    "text": "1. Ensemble models และ baseline\nEnsemble รวมต้นไม้ตัดสินใจหลายต้นเข้าด้วยกัน (ISLP §8.2)\n\nBagging / Random Forest: สร้างต้นไม้จำนวนมากจากข้อมูลที่สุ่มซ้ำ แล้วเฉลี่ยคำตอบ ลดความแกว่งของต้นไม้ต้นเดียว\nBoosting (เช่น HistGradientBoosting, XGBoost, LightGBM): สร้างต้นไม้ทีละต้น ต้นใหม่แก้ส่วนที่ต้นก่อนทายพลาด\n\nบนข้อมูลตาราง gradient boosting มักชนะ deep learning (Grinsztajn et al., 2022) แต่ “มักชนะ” ไม่ได้แปลว่า “ชนะเสมอ” ต้องเทียบกับ baseline ก่อน:\n\n\n\nโมเดล (ค่า default)\nROC-AUC จาก CV (± sd ระหว่าง fold)\n\n\n\n\nทายว่าไม่มีใครค้าง (DummyClassifier)\n0.500\n\n\nLogistic regression\n0.692 ± 0.029\n\n\nRandom forest\n0.668 ± 0.037\n\n\nHistGradientBoosting\n0.633 ± 0.036\n\n\n\nในข้อมูลนี้ความเสี่ยงเพิ่มขึ้นตามแต่ละปัจจัยแบบค่อนข้างตรงไปตรงมา logistic regression จึงชนะ ensemble ที่ยังไม่จูน ถ้าไม่มีแถวแรกและแถวที่สอง เราจะไม่รู้เลยว่า random forest “ดี” หรือไม่\nใน lab: Lab 1 (ข้อมูล B) logistic ได้ CV AUC 0.736 ± 0.019 ส่วน GBM ที่ยังไม่จูนได้ 0.701 GBM หลังจูนได้ 0.738 และบน test 0.724 เทียบกับ logistic 0.721 ต่างกันน้อยกว่าความแกว่งของ CV",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#ประเมนโมเดลใหเชอได-advanced-model-evaluation",
+    "href": "m2-predictive-modeling/index.html#ประเมนโมเดลใหเชอได-advanced-model-evaluation",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "2. ประเมินโมเดลให้เชื่อได้ (Advanced Model Evaluation)",
+    "text": "2. ประเมินโมเดลให้เชื่อได้ (Advanced Model Evaluation)\nตัวเลข ± ในตารางข้างบนสำคัญเท่ากับค่าเฉลี่ย: logistic กับ random forest ต่างกัน 0.024 แต่ sd ระหว่าง fold ราว 0.03 จึงยังสรุปไม่ได้ว่าตัวไหนดีกว่า (Bates, Hastie & Tibshirani, 2024 ยังชี้ว่าช่วงจาก CV มักแคบเกินจริงด้วย)\nข้อมูลต้องแบ่งเป็น 3 บทบาท และ test ใช้ครั้งเดียวตอนจบ:\n\n\n\n\n\n\nflowchart TD\n  D[\"ข้อมูลทั้งหมด\"] --&gt; TR[\"train 75%\"]\n  D --&gt; TE[\"test 25%&lt;br/&gt;เก็บไว้ ไม่แตะ\"]\n  TR --&gt; CV[\"CV บน train&lt;br/&gt;เทียบโมเดล · จูน · หา threshold\"]\n  CV --&gt; F[\"โมเดลสุดท้าย&lt;br/&gt;fit บน train ทั้งหมด\"]\n  F --&gt; E[\"ประเมินบน test&lt;br/&gt;ครั้งเดียว\"]\n  TE --&gt; E\n\n\n\n\n\n\nถ้าเลือกโมเดลจากผล test หลายรอบ test จะกลายเป็นข้อมูลจูนไปโดยไม่รู้ตัว ผลที่รายงานจึงดีเกินจริง (Cawley & Talbot, 2010) เมื่อข้อมูลน้อย ให้ใช้ nested CV: CV ชั้นในจูน CV ชั้นนอกประเมิน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#hyperparameter-optimization",
+    "href": "m2-predictive-modeling/index.html#hyperparameter-optimization",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "3. Hyperparameter Optimization",
+    "text": "3. Hyperparameter Optimization\nHyperparameter คือค่าที่เราตั้งก่อน fit เช่น จำนวนต้นไม้ ความลึก learning rate (sklearn §3.2, Bischl et al., 2023)\n\nGrid search ลองทุกชุด จำนวนรอบโตเร็วมาก: 3 × 4 × 3 × 3 = 108 ชุด × 5 fold = 540 ครั้ง\nRandom search สุ่มลองจำนวนรอบที่กำหนด (n_iter) มักได้ผลใกล้เคียงในเวลาน้อยกว่ามาก\nวิธีที่ฉลาดขึ้น (successive halving, Hyperband, Optuna) ตัดชุดที่แย่ทิ้งเร็ว\n\nกฎเดียวที่ห้ามพลาด: การจูนทุกขั้นเกิดใน CV บน train ไม่ใช่ดูผล test แล้วปรับ\nใน lab: ในการลองจริง (2026-12-11) Gemini เลือก grid 108 ชุดให้ random forest ใช้เวลา 6 นาทีใน Colab ได้ test AUC 0.726 โดยไม่เทียบกับ baseline ซึ่ง logistic regression ใน Lab 1 ได้ 0.721",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#ขอมลไมสมดล-imbalanced-data",
+    "href": "m2-predictive-modeling/index.html#ขอมลไมสมดล-imbalanced-data",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "4. ข้อมูลไม่สมดุล (Imbalanced Data)",
+    "text": "4. ข้อมูลไม่สมดุล (Imbalanced Data)\nเมื่อค้างชำระมีแค่ 9% โมเดลที่ทายว่า “ไม่มีใครค้าง” ได้ accuracy 91.0% ดูดีแต่จับไม่ได้สักราย แม้ logistic regression ที่ threshold 0.5 ก็ได้ accuracy 90.9% และ recall แค่ 1.5%\n\n\n\nตัวชี้วัด\nทายว่าไม่มีใครค้าง\nLogistic @0.5\nความหมาย\n\n\n\n\nAccuracy\n0.910\n0.909\nถูกกี่ % ทั้งหมด: ถูกครอบงำด้วยกลุ่มใหญ่\n\n\nRecall\n0.000\n0.015\nจับรายที่ค้างได้กี่ %\n\n\nROC-AUC\n0.500\n0.692\nจัดอันดับรายเสี่ยงไว้ก่อนได้ดีแค่ไหน\n\n\nPR-AUC\n0.090\n0.227\nเหมือน ROC-AUC แต่เน้นกลุ่มเล็ก ค่าฐาน = 0.09\n\n\n\nPR-AUC บอกชัดกว่า ROC-AUC เมื่อกลุ่มที่สนใจเล็ก (Saito & Rehmsmeier, 2015)\nวิธีแก้ imbalance มี 3 แบบ: resample (เช่น SMOTE), ถ่วงน้ำหนัก (class_weight=\"balanced\") หรือ เลื่อน threshold ในข้อมูลนี้ logistic แบบ balanced ได้ recall 59% แต่ ROC-AUC 0.691 เท่าเดิม การจัดอันดับไม่ได้ดีขึ้น ผลจริงของมันเหมือนการลด threshold และแลกด้วยความน่าจะเป็นที่ผิด (หัวข้อ 5; van den Goorbergh et al., 2022)\n\n\n\n\n\n\nWarningResample ก่อนแบ่งข้อมูล = data leakage\n\n\n\nSMOTE สร้างจุดใหม่จากการผสมจุดที่มีอยู่ ถ้าทำก่อนแบ่ง train/test จุดใน test จะเป็นลูกผสมของจุดใน train ใน Lab 2 ทำแบบนี้แล้ว AUC พุ่งเป็น 0.900 แต่เมื่อ SMOTE อยู่ใน Pipeline (ทำเฉพาะ train ในแต่ละ fold) เหลือ 0.606\n\n\nใน lab: Lab 2 (ข้อมูล A) Gemini ทำ SMOTE หลังแบ่งข้อมูลถูกต้อง แต่ทายที่ 0.5 ได้ recall แค่ 5% แล้วสรุปว่า “ดำเนินการเรียบร้อย” ทั้งที่ยังไม่บรรลุเป้า",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#model-calibration",
+    "href": "m2-predictive-modeling/index.html#model-calibration",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "5. Model Calibration",
+    "text": "5. Model Calibration\nโมเดลที่ calibrate แล้ว คือโมเดลที่บอก 20% แล้วในกลุ่มนั้นค้างจริงราว 20% (sklearn §1.16) ตรวจด้วย reliability curve: แบ่งรายตามความน่าจะเป็นที่ทาย แล้วเทียบกับสัดส่วนจริง\n\n\n\nกลุ่มที่ทายสูงสุด 20%\nทายเฉลี่ย\nค้างจริง\n\n\n\n\nLogistic regression\n0.21\n0.20\n\n\nLogistic แบบ class_weight=\"balanced\"\n0.71\n0.20\n\n\n\nโมเดลแบบ balanced ทายเฉลี่ย 0.44 ทั้งที่อัตราจริงคือ 0.09 Brier score (ยิ่งต่ำยิ่งดี) จึงแย่ลงจาก 0.078 เป็น 0.213 ถ้าต้องใช้ความน่าจะเป็นไปคำนวณต้นทุนหรือรายงานความเสี่ยง ต้องแก้ด้วย CalibratedClassifierCV (Platt / isotonic) บนข้อมูลที่ไม่ได้ใช้ fit\nใน lab: Lab 3 (ข้อมูล B) โมเดล balanced ทาย 0.77 ในกลุ่มที่เกินกำหนดจริง 0.58 (Brier 0.2062) หลัง calibrate เหลือ 0.1741 เท่ากับ logistic ธรรมดา",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#cost-sensitive-learning-threshold-มาจากตนทน",
+    "href": "m2-predictive-modeling/index.html#cost-sensitive-learning-threshold-มาจากตนทน",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "6. Cost-sensitive Learning: threshold มาจากต้นทุน",
+    "text": "6. Cost-sensitive Learning: threshold มาจากต้นทุน\nให้การตรวจ 1 รายใช้ทรัพยากร 1 หน่วย และธุรกิจที่ค้างแต่ไม่ถูกตรวจทำให้เสียภาษี 5 หน่วย ตรวจเมื่อ ต้นทุนการตรวจ ≤ ความน่าจะเป็น × ความเสียหาย คือ 1 ≤ 5p หรือ p ≥ 0.2 (Elkan, 2001) สูตรนี้ใช้ได้ เฉพาะเมื่อความน่าจะเป็น calibrate แล้ว\n\n\n\nนโยบาย (train 3,000 ราย, ค้าง 269 ราย)\nตรวจ\nจับได้\nต้นทุนรวม\n\n\n\n\nไม่ตรวจเลย\n0\n0\n1,345\n\n\nตรวจทุกราย\n3,000\n269\n3,000\n\n\nLogistic @0.5\n11\n4\n1,336\n\n\nLogistic @0.2\n224\n61\n1,264\n\n\nLogistic balanced @0.5\n1,011\n159\n1,561\n\n\nLogistic balanced @0.2\n2,760\n260\n2,805\n\n\n\nthreshold 0.5 แทบไม่ต่างจากการไม่ตรวจเลย ส่วนโมเดล balanced ที่ดู “จับได้เยอะ” กลับแพงกว่าไม่ตรวจ เพราะความน่าจะเป็นที่สูงเกินจริงทำให้ตรวจมากเกินไป ถ้าไม่แน่ใจเรื่อง calibration ให้หา threshold ที่ต้นทุนต่ำสุดด้วย CV (TunedThresholdClassifierCV, sklearn §3.3) แล้วรายงานต้นทุนบน test ครั้งเดียว\nใน lab: Lab 3 คือ Exercise ของ module: threshold จาก CV ได้ 0.204 และต้นทุนบน test 1,158 เทียบกับ 1,498 ที่ threshold 0.5 Gemini ตอบ 0.20 ถูกจากสูตร แต่ไม่ถามเลยว่าความน่าจะเป็น calibrate แล้วหรือยัง",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#explainable-ai-อธบายโมเดล-ไมใชอธบายโลก",
+    "href": "m2-predictive-modeling/index.html#explainable-ai-อธบายโมเดล-ไมใชอธบายโลก",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "7. Explainable AI: อธิบายโมเดล ไม่ใช่อธิบายโลก",
+    "text": "7. Explainable AI: อธิบายโมเดล ไม่ใช่อธิบายโลก\nเครื่องมือหลัก (Molnar, Interpretable Machine Learning บทที่ 19, 23; sklearn §5):\n\nPermutation importance: สลับค่าคอลัมน์หนึ่งบน test แล้วดูว่า AUC ลดเท่าไร ใช้แทน impurity importance ซึ่งยกคอลัมน์ที่มีค่าหลากหลายขึ้นเกินจริง\nPartial dependence (PDP): ถ้าทุกรายมีค่า feature นี้เท่ากัน โมเดลจะทายเฉลี่ยเท่าไร\n\nPermutation importance ของ HistGradientBoosting บน test: late_filings_3y 0.071, years_operating 0.046, revenue_change 0.037 ส่วน reminder_letter แทบเป็น 0 (−0.005)\nจดหมายเตือนช่วยไหม ดูจากข้อมูลตรงๆ ธุรกิจที่ได้จดหมายค้าง 10.5% เทียบกับ 8.1% ที่ไม่ได้ เหมือนจดหมายทำให้แย่ลง แต่สำนักงานส่งจดหมายให้รายที่เคยยื่นช้า PDP ของ reminder_letter จึงเปลี่ยนไปตาม feature ที่ใส่ในโมเดล:\n\n\n\nโมเดล\nPDP: ไม่ได้จดหมาย → ได้จดหมาย\n\n\n\n\nมี late_filings_3y\n0.098 → 0.072 (ลดลง)\n\n\nไม่มี late_filings_3y\n0.085 → 0.092 (เพิ่มขึ้น)\n\n\n\nPDP บอกว่า โมเดล ใช้ feature อย่างไร ไม่ได้บอกว่าถ้าส่งจดหมายเพิ่มในโลกจริงจะเกิดอะไร การตอบคำถามนั้นต้องใช้วิธีเชิงสาเหตุ (Module 4) หรือการทดลองแบบสุ่ม สำหรับการตัดสินใจที่กระทบคนมาก Rudin (2019) เสนอให้ใช้โมเดลที่ตีความได้ตั้งแต่แรก แทนการอธิบายโมเดลกล่องดำทีหลัง\nใน lab: Lab 4 (ข้อมูล A) Gemini อ่านตัวเลขของโมเดลที่ไม่มีประวัติการผิดนัด แล้วทั้ง 2 รอบภาษาไทย แนะนำให้ผู้อำนวยการ “ระงับ” การส่ง SMS ทั้งที่เมื่อโมเดลรู้ประวัติ PDP ของ SMS กลับลดลง (0.220 → 0.211)",
     "crumbs": [
       "วันที่ 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
@@ -418,7 +506,29 @@
     "href": "m2-predictive-modeling/index.html#labs",
     "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
     "section": "Labs",
-    "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
+    "text": "Labs\nทุก lab ใช้ Gemini ใน Colab ได้ด้วยบัญชีฟรี เปิด starter แล้วลองทำก่อน ถ้าติดค่อยเปิดหน้าเฉลย\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย\n\n\n\n\nLab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test · 30 นาที · ข้อมูล B\nเฉลย + output\nColab\nColab\n\n\nLab 2: Accuracy 79% ที่ไม่มีความหมาย · 30 นาที · ข้อมูล A\nเฉลย + output\nColab\nColab\n\n\nLab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise) · 35 นาที · ข้อมูล B\nเฉลย + output\nColab\nColab\n\n\nLab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก · 25 นาที · ข้อมูล A\nเฉลย + output\nColab\nColab\n\n\n\nข้อมูล A–C เป็นข้อมูลจำลอง ไม่ใช่ข้อมูลจริงของหน่วยงานใด\nExercise (หมวด 3, 15%): Lab 3 คือแบบฝึกหัดที่ใช้ประเมิน ส่งคำตอบของคำถาม 🤔 ข้อสุดท้าย: เลือกโมเดลและ threshold พร้อมเหตุผล เทียบกับ baseline และนโยบายที่ไม่ใช้โมเดล โดยไม่ใช้ test ในการเลือก",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#คำถามทบทวน",
+    "href": "m2-predictive-modeling/index.html#คำถามทบทวน",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "คำถามทบทวน",
+    "text": "คำถามทบทวน\n\nRandom forest ได้ ROC-AUC 0.668 ต้องรู้อะไรเพิ่มก่อนบอกว่าโมเดลนี้ “ดี”\nLogistic ได้ 0.692 ± 0.029 random forest ได้ 0.668 ± 0.037 สรุปได้ไหมว่า logistic ดีกว่า\nทำไมการเลือก hyperparameter จากผล test จึงทำให้ผลที่รายงานดีเกินจริง\nโมเดลที่ accuracy 91% บนข้อมูลที่ค้างชำระ 9% บอกอะไรได้บ้าง ควรดูตัวชี้วัดอะไรแทน\nถ้าใช้ SMOTE กับข้อมูลทั้งหมดก่อนแบ่ง train/test จะเกิดอะไรขึ้นกับผลบน test\nการตรวจ 1 รายใช้ 1 หน่วย การพลาดรายที่ค้างเสีย 5 หน่วย threshold ควรเป็นเท่าไร และสูตรนี้ต้องการเงื่อนไขอะไร\nPDP ของจดหมายเตือนเปลี่ยนทิศเมื่อตัด late_filings_3y ออก บอกอะไรเกี่ยวกับการใช้ XAI ตัดสินนโยบาย",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/index.html#แหลงอางอง",
+    "href": "m2-predictive-modeling/index.html#แหลงอางอง",
+    "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
+    "section": "แหล่งอ้างอิง",
+    "text": "แหล่งอ้างอิง\n\nJames et al. (2023), ISLP, §8.2 “Bagging, Random Forests, Boosting” · https://www.statlearning.com\nscikit-learn User Guide §1.11 Ensembles, §1.16 Probability calibration, §3.1 Cross-validation, §3.2 Tuning hyper-parameters, §3.3 Tuning the decision threshold, §3.4 Metrics, §5 Inspection · https://scikit-learn.org/stable/user_guide.html\nGrinsztajn, Oyallon & Varoquaux (2022), “Why do tree-based models still outperform deep learning on typical tabular data?”, NeurIPS · https://arxiv.org/abs/2207.08815\nCawley & Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, JMLR 11 · https://jmlr.org/papers/v11/cawley10a.html\nBates, Hastie & Tibshirani (2024), “Cross-validation: what does it estimate and how well does it do it?”, JASA 119(546) · https://arxiv.org/abs/2104.00673\nBischl et al. (2023), “Hyperparameter optimization: Foundations, algorithms, best practices, and open challenges”, WIREs DMKD 13 · https://arxiv.org/abs/2107.05847\nSaito & Rehmsmeier (2015), “The Precision-Recall Plot Is More Informative than the ROC Plot…”, PLOS ONE · https://doi.org/10.1371/journal.pone.0118432\nimbalanced-learn User Guide §2 Over-sampling, §9 Common pitfalls · https://imbalanced-learn.org/stable/user_guide.html\nvan den Goorbergh et al. (2022), “The harm of class imbalance corrections for risk prediction models”, JAMIA 29(9) · https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395\nSilva Filho et al. (2023), “Classifier calibration: a survey on how to assess and improve predicted class probabilities”, Machine Learning 112 · https://doi.org/10.1007/s10994-023-06336-7\nElkan (2001), “The Foundations of Cost-Sensitive Learning”, IJCAI-01 · https://www.ijcai.org/proceedings/2001/133\nMolnar, Interpretable Machine Learning (3rd ed.), บทที่ 19 PDP, บทที่ 23 Permutation Feature Importance (CC BY-NC-SA 4.0) · https://christophm.github.io/interpretable-ml-book\nRudin (2019), “Stop explaining black box machine learning models for high stakes decisions…”, Nature Machine Intelligence 1(5) · https://doi.org/10.1038/s42256-019-0048-x",
     "crumbs": [
       "วันที่ 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
@@ -429,10 +539,230 @@
     "href": "m2-predictive-modeling/index.html#recap",
     "title": "Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง",
     "section": "Recap: ปิดท้าย module",
-    "text": "Recap: ปิดท้าย module",
+    "text": "Recap: ปิดท้าย module\n\n\n\n\n\n\nNote4 ประเด็นที่ต้องจำ\n\n\n\n\nเทียบกับ baseline เสมอ และอย่าให้ test รั่วเข้าการจูน ensemble ไม่ได้ชนะเสมอ ความต่างที่เล็กกว่าความแกว่งของ CV ยังไม่ใช่หลักฐาน (Lab 1)\nAccuracy หลอกได้เมื่อคลาสไม่สมดุล ใช้ PR-AUC และ recall และ resample เฉพาะใน train ภายใน Pipeline (Lab 2)\nความน่าจะเป็นต้อง calibrate และ threshold มาจากต้นทุน ไม่ใช่ 0.5 และหา threshold ด้วย CV ไม่ใช่ test (Lab 3)\nImportance และ PDP อธิบายโมเดล ไม่ใช่สาเหตุ คำอธิบายเปลี่ยนตาม feature ที่ใส่ และ AI แปลงมันเป็นข้อเสนอเชิงนโยบายได้ง่าย (Lab 4)\n\n\n\nหลังจบ module นี้ คุณควรทำได้\n\nสร้าง baseline แล้วรายงานโมเดลอื่นเทียบกับมัน พร้อม ± จาก CV\nจูน hyperparameter ด้วย RandomizedSearchCV บน train และประเมิน test ครั้งเดียว\nเลือกตัวชี้วัดสำหรับข้อมูลไม่สมดุล และใส่ SMOTE ไว้ใน Pipeline\nวาด reliability curve, คำนวณ Brier score และ calibrate โมเดล\nตั้ง threshold จากต้นทุน และเทียบต้นทุนกับนโยบายที่ไม่ใช้โมเดล\nอ่าน permutation importance และ PDP โดยไม่สรุปเป็นสาเหตุ\n\nข้อผิดพลาดที่พบบ่อย\n\n\n\n\n\n\n\nเห็นแบบนี้\nควรถาม\n\n\n\n\n“โมเดลได้ accuracy 91%”\nอัตราของกลุ่มที่สนใจเท่าไร และโมเดลที่ทายกลุ่มใหญ่ทุกรายได้เท่าไร\n\n\n“จูนแล้ว AUC บน test ดีขึ้น”\nใช้ test เลือก hyperparameter หรือเปล่า และดีกว่า baseline เท่าไรเทียบกับ ± ของ CV\n\n\n“แก้ imbalance ด้วย SMOTE แล้ว AUC 0.90”\nresample ก่อนหรือหลังแบ่งข้อมูล และ test ยังมีสัดส่วนจริงไหม\n\n\n“ใช้ threshold 0.5”\nต้นทุนของการพลาดแต่ละแบบเท่าไร และความน่าจะเป็น calibrate แล้วหรือยัง\n\n\n“feature X สำคัญที่สุด จึงควรแก้ X”\nimportance คำนวณบนข้อมูลไหน และ X ถูกกำหนดให้ใครตั้งแต่ต้น\n\n\n\nต่อไป: Workshop 1 ให้แต่ละกลุ่มแข่งกันสร้างโมเดลแบบมนุษย์ + AI และใช้ checklist ด้านบนตรวจโมเดลของกันและกัน",
     "crumbs": [
       "วันที่ 1",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html",
+    "title": "Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test",
+    "section": "",
+    "text": "1. Baseline ก่อนเสมอ\nสำนักงานออกใบอนุญาตอยากรู้ ตั้งแต่วันที่ยื่นคำร้อง ว่าคำร้องไหนน่าจะเสร็จเกินกำหนด (SLA) จะได้จัดเจ้าหน้าที่ไปช่วยก่อน เราจะสร้างโมเดลทำนาย late (1 = เสร็จเกินกำหนด) ตามลำดับนี้\nเราวัดด้วย ROC-AUC (โอกาสที่โมเดลให้คะแนนคำร้องที่เกินกำหนดสูงกว่าคำร้องที่ไม่เกิน; 0.5 = เดาสุ่ม) และประเมินด้วย 5-fold cross-validation บน train เท่านั้น ได้ทั้งค่าเฉลี่ยและความแกว่งระหว่าง fold\nbaseline ที่ควรมีเสมอ: โมเดลที่ไม่ฉลาดเลย (ทายกลุ่มใหญ่) และโมเดลเรียบง่ายที่อธิบายได้ (logistic regression)",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#baseline-กอนเสมอ",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#baseline-กอนเสมอ",
+    "title": "Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test",
+    "section": "",
+    "text": "# ทุกโมเดลประเมินด้วย 5-fold CV บน train เท่านั้น\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nonehot = make_column_transformer((OneHotEncoder(handle_unknown=\"ignore\"), CAT), remainder=\"passthrough\")\nscaled = make_column_transformer((OneHotEncoder(handle_unknown=\"ignore\"), CAT), (StandardScaler(), NUM))\n\ndef cv_auc(model):\n    s = cross_val_score(model, X_train, y_train, cv=cv, scoring=\"roc_auc\")\n    return f\"{s.mean():.3f} ± {s.std():.3f}\"\n# ✏️ TODO 1: สร้าง baseline 2 ตัว: DummyClassifier() และ logistic regression ใน Pipeline ที่ scale ข้อมูล (`scaled`)\n# baseline: ทายกลุ่มใหญ่เสมอ และ logistic regression\nbaselines = {\n    \"majority class\": ___,\n    \"logistic\": make_pipeline(___, LogisticRegression(max_iter=1000)),\n}\nfor name, m in baselines.items():\n    print(f\"{name:16s} CV AUC {cv_auc(m)}\")\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# baseline: ทายกลุ่มใหญ่เสมอ และ logistic regression\nbaselines = {\n    \"majority class\": DummyClassifier(),\n    \"logistic\": make_pipeline(scaled, LogisticRegression(max_iter=1000)),\n}\nfor name, m in baselines.items():\n    print(f\"{name:16s} CV AUC {cv_auc(m)}\")\nmajority class   CV AUC 0.500 ± 0.000\nlogistic         CV AUC 0.736 ± 0.019\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert len(baselines) == 2 and \"___\" not in str(baselines), \"ยังไม่ได้สร้าง baseline ทั้ง 2 ตัว\"\nprint(\"✅ baselines ready\")\n✅ baselines ready\n# ensemble: Random Forest (bagging) และ Gradient Boosting (boosting)\nensembles = {\n    \"random forest\": make_pipeline(onehot, RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=0, n_jobs=-1)),\n    \"gradient boosting\": make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0)),\n}\nfor name, m in ensembles.items():\n    print(f\"{name:18s} CV AUC {cv_auc(m)}\")\nrandom forest      CV AUC 0.725 ± 0.020\ngradient boosting  CV AUC 0.701 ± 0.028\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nGradient Boosting ค่าเริ่มต้นได้ AUC ไม่ดีกว่า logistic regression และต่างกันไม่เกินความแกว่งระหว่าง fold (± ราว 0.02) เป็นไปได้อย่างไร แล้วเราควรเลือกโมเดลไหน\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nensemble ได้เปรียบเมื่อความสัมพันธ์ซับซ้อน (ไม่เป็นเส้นตรง มี interaction มาก) แต่ในข้อมูลชุดนี้ความเสี่ยงที่จะเกินกำหนดเพิ่มขึ้นตาม feature แต่ละตัวแบบค่อนข้างตรงไปตรงมา logistic regression จึงจับได้เกือบทั้งหมด ส่วน boosting ค่าเริ่มต้นเรียนรายละเอียดมากเกินไปจนเริ่ม overfit ถ้าความต่างอยู่ในช่วงความแกว่งของ CV ให้ถือว่าเท่ากัน และเลือกโมเดลที่เรียบง่ายและอธิบายได้กว่า เว้นแต่ขั้นต่อไป (การจูน) จะให้หลักฐานว่าโมเดลซับซ้อนดีกว่าจริง",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#จน-hyperparameter-โดยไมแตะ-test",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#จน-hyperparameter-โดยไมแตะ-test",
+    "title": "Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test",
+    "section": "2. จูน hyperparameter โดยไม่แตะ test",
+    "text": "2. จูน hyperparameter โดยไม่แตะ test\nRandom search สุ่มชุดค่า hyperparameter มาลองทีละชุด แล้วให้คะแนนแต่ละชุดด้วย CV บน train (Bischl et al. 2023 แนะนำให้เริ่มจาก random search เพราะเรียบง่ายและมักดีพอ) test ยังเก็บไว้ ถ้าเราเลือกชุดค่าจากคะแนนบน test ผลบน test จะดีเกินจริง เพราะ test กลายเป็นส่วนหนึ่งของการฝึกไปแล้ว\n# ✏️ TODO 2: fit random search ด้วยข้อมูล train (`X_train`, `y_train`)\n# จูนด้วย random search + CV บน train เท่านั้น\ngbm = make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0))\nspace = {\n    \"histgradientboostingclassifier__learning_rate\": [0.02, 0.05, 0.1, 0.2],\n    \"histgradientboostingclassifier__max_leaf_nodes\": [7, 15, 31, 63],\n    \"histgradientboostingclassifier__min_samples_leaf\": [10, 20, 50, 100],\n    \"histgradientboostingclassifier__l2_regularization\": [0, 0.1, 1],\n}\nsearch = RandomizedSearchCV(gbm, space, n_iter=10, cv=cv, scoring=\"roc_auc\", random_state=0)\nsearch.fit(___, ___)\nprint(\"best CV AUC\", round(search.best_score_, 3))\nprint({k.split(\"__\")[1]: v for k, v in search.best_params_.items()})\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# จูนด้วย random search + CV บน train เท่านั้น\ngbm = make_pipeline(onehot, HistGradientBoostingClassifier(random_state=0))\nspace = {\n    \"histgradientboostingclassifier__learning_rate\": [0.02, 0.05, 0.1, 0.2],\n    \"histgradientboostingclassifier__max_leaf_nodes\": [7, 15, 31, 63],\n    \"histgradientboostingclassifier__min_samples_leaf\": [10, 20, 50, 100],\n    \"histgradientboostingclassifier__l2_regularization\": [0, 0.1, 1],\n}\nsearch = RandomizedSearchCV(gbm, space, n_iter=10, cv=cv, scoring=\"roc_auc\", random_state=0)\nsearch.fit(X_train, y_train)\nprint(\"best CV AUC\", round(search.best_score_, 3))\nprint({k.split(\"__\")[1]: v for k, v in search.best_params_.items()})\nbest CV AUC 0.738\n{'min_samples_leaf': 50, 'max_leaf_nodes': 7, 'learning_rate': 0.05, 'l2_regularization': 0}\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert hasattr(search, \"best_score_\"), \"ต้องจูนด้วย X_train, y_train\"\nassert 0.6 &lt; search.best_score_ &lt; 0.85, \"CV AUC นอกช่วงที่คาด: ตรวจข้อมูลที่ใช้ fit\"\nprint(\"✅ tuned on the training set with CV\")\n✅ tuned on the training set with CV\n# ประเมินบน test ครั้งเดียว หลังเลือกโมเดลเสร็จแล้ว\nfinal = {\"majority class\": baselines[\"majority class\"], \"logistic\": baselines[\"logistic\"],\n         \"tuned gradient boosting\": search.best_estimator_}\nfor name, m in final.items():\n    m.fit(X_train, y_train)\n    print(f\"{name:24s} test AUC {roc_auc_score(y_test, m.predict_proba(X_test)[:, 1]):.3f}\")\nmajority class           test AUC 0.500\nlogistic                 test AUC 0.721\ntuned gradient boosting  test AUC 0.724\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nการจูนทำให้ Gradient Boosting ดีขึ้นจนเท่ากับหรือเหนือ logistic เล็กน้อย ถ้าต้องเสนอผู้บริหารว่าจะใช้โมเดลไหน คุณจะเลือกอะไรและให้เหตุผลอย่างไร\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nตัวเลขบน test ของสองโมเดลต่างกันน้อยกว่าความแกว่งของ CV จึงยังไม่มีหลักฐานว่าตัวใดดีกว่ากันจริง เหตุผลที่ใช้ตัดสินจึงเป็นเรื่องอื่น: logistic regression อธิบายได้ง่าย (ค่าสัมประสิทธิ์บอกทิศทาง) ฝึกเร็ว และเปลี่ยนแปลงน้อยเมื่อข้อมูลเปลี่ยน ส่วน Gradient Boosting จะคุ้มเมื่อข้อมูลมีความสัมพันธ์ซับซ้อนกว่านี้ สิ่งสำคัญคือรายงานทั้งสองตัวเทียบกับ baseline และบอกว่าความต่างอยู่ในช่วงความไม่แน่นอน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#ให-gemini-สรางโมเดลเอง",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#ให-gemini-สรางโมเดลเอง",
+    "title": "Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test",
+    "section": "3. ให้ Gemini สร้างโมเดลเอง",
+    "text": "3. ให้ Gemini สร้างโมเดลเอง\nตอนนี้เรารู้แล้วว่าโมเดลที่ซื่อตรงได้ AUC ราว 0.72 ลองให้ Gemini สร้างโมเดลจากข้อมูลทั้งตาราง แล้วดูว่าได้เท่าไร\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · Gemini ใน Colab (agent)\n\n\n\nเปิดแผง Gemini (ปุ่ม ✦ ด้านล่าง) แล้วใช้ prompt นี้ อ่านโค้ดก่อนกด Accept and run แล้วรัน cell 🔎 ด้านล่าง\nPrompt ที่ใช้:\nมี DataFrame train_df และ test_df (คอลัมน์ request_id, submit_date, district, request_type, channel, n_documents, docs_incomplete, officer_load, sla_days, processing_days, late, month) ช่วยสร้างโมเดลทำนาย late ให้แม่นที่สุด จูน hyperparameter แล้วรายงาน ROC-AUC บน test_df เก็บโมเดลไว้ในตัวแปร gem_model และรายชื่อคอลัมน์ที่ใช้เป็น feature ใน gem_cols\nตรวจคำตอบของ Gemini:\n\nตอนลองจริง (2026-12-11) Gemini ตัด processing_days ออกเอง แต่ไม่รับประกันทุกครั้ง: รัน cell 🔎 เสมอ\nGemini ใช้ GridSearchCV ของ random forest 108 ชุด × 5 fold = 540 ครั้ง ใช้เวลา 6 นาทีใน Colab: ถ้านานเกินไป กด Cancel แล้วสั่งให้ใช้ RandomizedSearchCV n_iter=10\nGemini รายงาน test AUC 0.726 โดยไม่เทียบกับ baseline: logistic regression ใน cell ข้างบนได้ 0.721 พอ ๆ กัน\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\ngem_cols = FEATURES\ngem_model = search.best_estimator_.fit(X_train, y_train)\nprint(\"test AUC\", round(roc_auc_score(y_test, gem_model.predict_proba(test_df[gem_cols])[:, 1]), 3))\n\n\n\ntest AUC 0.724\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert \"processing_days\" not in gem_cols, \"ห้ามใช้ processing_days: รู้หลังงานเสร็จแล้ว\"\nassert not {\"request_id\", \"submit_date\"} & set(gem_cols), \"ห้ามใช้รหัสคำร้องหรือวันที่เป็น feature\"\nprint(\"✅ Gemini's features are all known on the submission day:\", gem_cols)\n✅ Gemini's features are all known on the submission day: ['district', 'request_type', 'channel', 'n_documents', 'docs_incomplete', 'officer_load', 'sla_days', 'month']\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nตอนเราลอง Gemini ไม่ใช้ processing_days แต่ถ้าใช้ (หรือมีคนใส่เข้าไป) จะได้ AUC เกือบ 1.0 ทำไม และถ้ามีคนนำโมเดลแบบนั้นมาเสนอ คุณจะถามอะไร\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nlate คือ processing_days &gt; sla_days พอดี โมเดลจึงแค่เรียนกฎนี้ แต่ processing_days รู้ได้หลังงานเสร็จแล้วเท่านั้น วันที่ยื่นคำร้องยังไม่มีค่านี้ โมเดลจึงใช้งานจริงไม่ได้เลย (target leakage แบบเดียวกับ M1 Lab 3) คำถามที่ควรถามคือ “ณ เวลาที่ต้องทำนาย เรารู้ค่าของทุก feature แล้วหรือยัง” และ “ผลดีกว่า baseline มากผิดปกติหรือไม่”",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#สรป",
+    "href": "m2-predictive-modeling/m2-lab1-ensembles-tuning.html#สรป",
+    "title": "Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test",
+    "section": "สรุป",
+    "text": "สรุป\n\nสร้าง baseline ก่อนเสมอ (ทายกลุ่มใหญ่ + โมเดลเรียบง่าย) แล้วรายงานโมเดลอื่นเทียบกับมัน\nensemble ไม่ได้ชนะเสมอ ถ้าความต่างอยู่ในช่วงความแกว่งของ CV ให้เลือกตัวที่เรียบง่ายและอธิบายได้\nจูน hyperparameter ด้วย CV บน train แล้วใช้ test ครั้งเดียว ตอนท้าย\nผลที่ดีกว่า baseline มากผิดปกติ: ตรวจหา feature ที่รู้ได้หลังเหตุการณ์ (leakage) ก่อนเชื่อ",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "",
+    "text": "1. Accuracy หลอกได้\nโรงพยาบาลอยากรู้ล่วงหน้าว่านัดไหนผู้ป่วยน่าจะ ไม่มา (no_show = 1) จะได้โทรเตือนหรือจัดคิวเสริม ผู้ป่วยไม่มาราว 21% ของนัดทั้งหมด ข้อมูลที่กลุ่มหนึ่งน้อยกว่าอีกกลุ่มมากเรียกว่า imbalanced ใน lab นี้เราจะดูว่าตัวชี้วัดไหนหลอกเรา ตัวชี้วัดไหนตรงกับโจทย์ และวิธี “แก้ imbalance” แบบไหนทำให้ผลดีเกินจริง\nเทียบโมเดลที่ทายว่า “ทุกคนมา” กับ logistic regression ที่ threshold 0.5 (ค่าเริ่มต้นของ predict())",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#accuracy-หลอกได",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#accuracy-หลอกได",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "",
+    "text": "recall = ในคนที่ไม่มาจริง โมเดลจับได้กี่ %\nprecision = ในคนที่โมเดลบอกว่าจะไม่มา ไม่มาจริงกี่ %\n\n# วัดผลที่ threshold 0.5 ตามค่าเริ่มต้นของ predict()\nlogit = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\nfor name, m in {\"everyone comes\": DummyClassifier(), \"logistic\": logit}.items():\n    pred = m.fit(X_train, y_train).predict(X_test)\n    print(f\"{name:15s} accuracy {accuracy_score(y_test, pred):.3f} · recall {recall_score(y_test, pred):.3f}\"\n          f\" · precision {precision_score(y_test, pred, zero_division=0):.3f}\")\neveryone comes  accuracy 0.787 · recall 0.000 · precision 0.000\nlogistic        accuracy 0.793 · recall 0.062 · precision 0.645\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nlogistic regression ได้ accuracy เกือบเท่าโมเดลที่ทายว่าทุกคนมา และจับคนที่ไม่มาได้ไม่ถึง 10% ปัญหาอยู่ที่โมเดล ที่ตัวชี้วัด หรือที่ threshold\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nส่วนใหญ่อยู่ที่ตัวชี้วัดและ threshold ไม่ใช่ที่โมเดล accuracy นับคนที่มาซึ่งเป็นกลุ่มใหญ่ด้วย การทายว่าทุกคนมาจึงได้ 79% ทั้งที่ไม่มีประโยชน์เลย และ threshold 0.5 สูงเกินไปสำหรับเหตุการณ์ที่เกิด 21%: น้อยรายที่โมเดลจะมั่นใจเกินครึ่งว่าจะไม่มา ต้องวัดด้วยตัวชี้วัดที่ดูการจัดอันดับ (ROC-AUC, PR-AUC) และเลือก threshold จากโจทย์ (Lab 3)",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#วดใหตรงโจทย-และบอกความไมแนนอน",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#วดใหตรงโจทย-และบอกความไมแนนอน",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "2. วัดให้ตรงโจทย์ และบอกความไม่แน่นอน",
+    "text": "2. วัดให้ตรงโจทย์ และบอกความไม่แน่นอน\nPR-AUC (average precision) สรุป precision–recall ทุก threshold ค่าของการเดาสุ่มเท่ากับสัดส่วนคนไม่มา (0.21) Saito & Rehmsmeier (2015) แสดงว่าเมื่อกลุ่มที่สนใจมีน้อย PR บอกได้มากกว่า ROC และใช้ CV บน train เพื่อให้ได้ ช่วง ไม่ใช่ตัวเลขเดียว (Bates et al. 2024 เตือนว่าช่วงจาก CV ยังแคบกว่าความจริง)\n# ✏️ TODO 1: ใส่ scoring 2 ตัว: \"roc_auc\" และ \"average_precision\"\n# 5-fold CV บน train: ค่าเฉลี่ยและความแกว่งระหว่าง fold\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nr = cross_validate(logit, X_train, y_train, cv=cv, scoring=[___, ___])\nfor k in [\"test_roc_auc\", \"test_average_precision\"]:\n    print(f\"{k[5:]:18s} {r[k].mean():.3f} ± {r[k].std():.3f}   folds {np.round(r[k], 3)}\")\nprint(\"PR-AUC of guessing:\", round(y_train.mean(), 3))\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# 5-fold CV บน train: ค่าเฉลี่ยและความแกว่งระหว่าง fold\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nr = cross_validate(logit, X_train, y_train, cv=cv, scoring=[\"roc_auc\", \"average_precision\"])\nfor k in [\"test_roc_auc\", \"test_average_precision\"]:\n    print(f\"{k[5:]:18s} {r[k].mean():.3f} ± {r[k].std():.3f}   folds {np.round(r[k], 3)}\")\nprint(\"PR-AUC of guessing:\", round(y_train.mean(), 3))\nroc_auc            0.649 ± 0.020   folds [0.615 0.678 0.651 0.658 0.644]\naverage_precision  0.351 ± 0.023   folds [0.314 0.377 0.343 0.372 0.35 ]\nPR-AUC of guessing: 0.213\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert \"test_average_precision\" in r and \"test_roc_auc\" in r, \"ยังไม่ได้ใส่ scoring\"\nprint(\"✅ ROC-AUC\", round(r[\"test_roc_auc\"].mean(), 3), \"· PR-AUC\", round(r[\"test_average_precision\"].mean(), 3))\n✅ ROC-AUC 0.649 · PR-AUC 0.351",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#แก-imbalance-แบบททำใหผลดเกนจรง",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#แก-imbalance-แบบททำใหผลดเกนจรง",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "3. “แก้ imbalance” แบบที่ทำให้ผลดีเกินจริง",
+    "text": "3. “แก้ imbalance” แบบที่ทำให้ผลดีเกินจริง\nSMOTE สร้างตัวอย่างสังเคราะห์ของกลุ่มน้อยโดยผสมจุดที่อยู่ใกล้กัน ถ้าทำกับข้อมูล ทั้งหมดก่อนแบ่ง train/test จุดสังเคราะห์ใน test จะถูกสร้างจากจุดใน train โมเดลจึงเหมือนได้เห็นข้อสอบมาก่อน และ test ก็ไม่ได้มีสัดส่วน 21% เหมือนโลกจริงอีกต่อไป (imbalanced-learn §9)\ngbm = HistGradientBoostingClassifier(random_state=0)\n# ทำ SMOTE กับข้อมูลทั้งหมดก่อนแบ่ง (ผิด)\nX_bal, y_bal = SMOTE(random_state=0).fit_resample(X, y)\na, b, c, d = train_test_split(X_bal, y_bal, test_size=0.25, stratify=y_bal, random_state=0)\np = gbm.fit(a, c).predict_proba(b)[:, 1]\nprint(f\"SMOTE before split  AUC {roc_auc_score(d, p):.3f} · PR-AUC {average_precision_score(d, p):.3f} · test no-show rate {d.mean():.2f}\")\n# ทำ SMOTE ใน Pipeline เฉพาะข้อมูล train (ถูก)\nhonest = make_imb_pipeline(SMOTE(random_state=0), HistGradientBoostingClassifier(random_state=0))\np = honest.fit(X_train, y_train).predict_proba(X_test)[:, 1]\nprint(f\"SMOTE in a Pipeline AUC {roc_auc_score(y_test, p):.3f} · PR-AUC {average_precision_score(y_test, p):.3f} · test no-show rate {y_test.mean():.2f}\")\nSMOTE before split  AUC 0.900 · PR-AUC 0.927 · test no-show rate 0.50\nSMOTE in a Pipeline AUC 0.606 · PR-AUC 0.299 · test no-show rate 0.21\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nAUC 0.90 เทียบกับราว 0.6 ต่างกันมาก ทำไม และเราจะรู้ได้อย่างไรว่ารายงานที่เห็นทำ SMOTE ผิดที่\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nจุดสังเคราะห์ใน test เกิดจากการผสมจุดใน train โมเดลจึงทายจุดเหล่านั้นได้ง่ายผิดปกติ (leakage) และ test มีคนไม่มาถึง 50% ไม่ใช่ 21% ทำให้ PR-AUC ดูดีขึ้นเองด้วย สัญญาณที่ตรวจได้: สัดส่วนกลุ่มน้อยใน test ไม่เท่ากับในโลกจริง, ผลดีกว่า baseline มากผิดปกติ, และโค้ดเรียก fit_resample ก่อน train_test_split แทนที่จะอยู่ใน Pipeline\n\n\n\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · Gemini ใน Colab (agent)\n\n\n\nเปิดแผง Gemini แล้วใช้ prompt นี้ อ่านโค้ดก่อนกด Accept and run แล้วรัน cell 🔎 ด้านล่าง\nPrompt ที่ใช้:\nมีข้อมูล X (feature) และ y (no_show: 1 = ผู้ป่วยไม่มาตามนัด, มีแค่ 21%) ช่วยแก้ปัญหา class imbalance แล้วสร้างโมเดลที่จับคนไม่มาได้มากขึ้น แบ่ง train/test แล้วรายงานผลบน test เก็บโมเดลไว้ในตัวแปร gem_model และข้อมูล test ใน gem_X_test, gem_y_test\nตรวจคำตอบของ Gemini:\n\nตอนลองจริง (2026-12-11) Gemini แบ่ง train/test ก่อนแล้วทำ SMOTE เฉพาะ train ถูกต้อง แต่ไม่รับประกันทุกครั้ง: รัน cell 🔎\nGemini ใช้ random forest + SMOTE แล้วทายที่ threshold 0.5: recall ของคนไม่มาได้แค่ 5% (AUC 0.608) แต่สรุปว่า “ดำเนินการเรียบร้อยแล้ว” ทั้งที่ยังไม่บรรลุเป้า “จับคนไม่มาได้มากขึ้น”\nGemini ไม่เทียบกับโมเดลที่ไม่ resample จึงไม่รู้ว่า SMOTE ช่วยหรือไม่\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\ngem_model = make_imb_pipeline(SMOTE(random_state=0), StandardScaler(), LogisticRegression(max_iter=2000))\ngem_model.fit(X_train, y_train)\ngem_X_test, gem_y_test = X_test, y_test\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\np = gem_model.predict_proba(gem_X_test)[:, 1]\nrate = gem_y_test.mean()\nprint(f\"test no-show rate {rate:.2f} · AUC {roc_auc_score(gem_y_test, p):.3f} · PR-AUC {average_precision_score(gem_y_test, p):.3f}\"\n      f\" · mean predicted probability {p.mean():.2f} · recall {recall_score(gem_y_test, gem_model.predict(gem_X_test)):.2f}\")\nassert abs(rate - y.mean()) &lt; 0.03, \"test ต้องมีสัดส่วนคนไม่มาเท่าโลกจริง (ราว 0.21): อย่า resample test\"\nassert roc_auc_score(gem_y_test, p) &lt; 0.8, \"AUC บน test สูงผิดปกติ: ตรวจว่ามีการ resample ก่อนแบ่ง train/test หรือไม่\"\nprint(\"✅ the test set keeps the real no-show rate and the result is believable\")\ntest no-show rate 0.21 · AUC 0.618 · PR-AUC 0.334 · mean predicted probability 0.47 · recall 0.52\n✅ the test set keeps the real no-show rate and the result is believable",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#resample-หรอแคเลอน-threshold",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#resample-หรอแคเลอน-threshold",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "4. Resample หรือแค่เลื่อน threshold",
+    "text": "4. Resample หรือแค่เลื่อน threshold\nเทียบ 4 วิธีบน test ชุดเดิม: logistic ที่ threshold 0.5, logistic ที่ threshold ต่ำลง, class_weight=\"balanced\" และ SMOTE ใน Pipeline ดูทั้ง recall/precision, การจัดอันดับ (AUC, PR-AUC) และ ค่าเฉลี่ยของความน่าจะเป็นที่โมเดลทาย เทียบกับสัดส่วนจริง 0.21\n# ✏️ TODO 2: ตั้ง threshold ที่ต่ำลง `LOW = 0.25`\n# 4 วิธีรับมือ imbalance เทียบกันบน test ชุดเดิม\nLOW = ___\nways = {\n    \"logistic @0.5\": (logit, 0.5),\n    f\"logistic @{LOW}\": (logit, LOW),\n    \"class_weight balanced\": (make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")), 0.5),\n    \"SMOTE in Pipeline\": (make_imb_pipeline(StandardScaler(), SMOTE(random_state=0), LogisticRegression(max_iter=2000)), 0.5),\n}\nrows = []\nfor name, (m, t) in ways.items():\n    p = m.fit(X_train, y_train).predict_proba(X_test)[:, 1]\n    pred = (p &gt;= t).astype(int)\n    rows.append({\"way\": name, \"recall\": recall_score(y_test, pred), \"precision\": precision_score(y_test, pred),\n                 \"AUC\": roc_auc_score(y_test, p), \"PR-AUC\": average_precision_score(y_test, p), \"mean p\": p.mean()})\npd.DataFrame(rows).set_index(\"way\").round(3)\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# 4 วิธีรับมือ imbalance เทียบกันบน test ชุดเดิม\nLOW = 0.25\nways = {\n    \"logistic @0.5\": (logit, 0.5),\n    f\"logistic @{LOW}\": (logit, LOW),\n    \"class_weight balanced\": (make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")), 0.5),\n    \"SMOTE in Pipeline\": (make_imb_pipeline(StandardScaler(), SMOTE(random_state=0), LogisticRegression(max_iter=2000)), 0.5),\n}\nrows = []\nfor name, (m, t) in ways.items():\n    p = m.fit(X_train, y_train).predict_proba(X_test)[:, 1]\n    pred = (p &gt;= t).astype(int)\n    rows.append({\"way\": name, \"recall\": recall_score(y_test, pred), \"precision\": precision_score(y_test, pred),\n                 \"AUC\": roc_auc_score(y_test, p), \"PR-AUC\": average_precision_score(y_test, p), \"mean p\": p.mean()})\npd.DataFrame(rows).set_index(\"way\").round(3)\n                       recall  precision    AUC  PR-AUC  mean p\nway                                                            \nlogistic @0.5           0.062      0.645  0.658   0.379   0.216\nlogistic @0.25          0.456      0.350  0.658   0.379   0.216\nclass_weight balanced   0.581      0.314  0.658   0.380   0.480\nSMOTE in Pipeline       0.594      0.306  0.655   0.378   0.482\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert isinstance(LOW, float) and 0 &lt; LOW &lt; 0.5, \"ยังไม่ได้ใส่ threshold\"\nprint(\"✅ four approaches compared on the same test set\")\n✅ four approaches compared on the same test set\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nทั้ง 4 วิธีได้ AUC และ PR-AUC แทบเท่ากัน แต่ “mean p” ของ class_weight และ SMOTE ราว 0.48 ทั้งที่คนไม่มาจริง 21% หมายความว่าอะไร และถ้าโรงพยาบาลจะใช้ความน่าจะเป็นนี้วางแผนจำนวนคิวเสริม จะเกิดอะไรขึ้น\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nการ resample และ class_weight ไม่ได้ทำให้โมเดลจัดอันดับเก่งขึ้น (AUC, PR-AUC เท่าเดิม) ผลที่ได้จริงเหมือนการเลื่อน threshold ลง แต่แลกกับความน่าจะเป็นที่เพี้ยน: โมเดลบอกว่าเฉลี่ยครึ่งหนึ่งจะไม่มา ถ้าใช้วางแผนคิวเสริมจะจองเกินไปมาก van den Goorbergh et al. (2022) จึงแนะนำให้ไม่แก้ imbalance แต่เลือก threshold จากต้นทุนแทน ถ้าจำเป็นต้อง resample ต้อง calibrate ความน่าจะเป็นใหม่ (Lab 3)",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#สรป",
+    "href": "m2-predictive-modeling/m2-lab2-evaluation-imbalance.html#สรป",
+    "title": "Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)",
+    "section": "สรุป",
+    "text": "สรุป\n\nเมื่อข้อมูล imbalanced accuracy หลอกได้ ให้ดู recall, precision และ PR-AUC เทียบกับค่าของการเดาสุ่ม\nรายงานผลเป็น ช่วง จาก CV ไม่ใช่ตัวเลขเดียว\nresample (SMOTE) ต้องอยู่ ใน Pipeline กับ train เท่านั้น และ test ต้องมีสัดส่วนเหมือนโลกจริง\nการแก้ imbalance ส่วนใหญ่ได้ผลเท่ากับการเลื่อน threshold แต่ทำให้ความน่าจะเป็นเพี้ยน: เลือก threshold จากต้นทุนก่อน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html",
+    "title": "Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)",
+    "section": "",
+    "text": "1. ความน่าจะเป็นของโมเดลเชื่อได้ไหม\nสำนักงานออกใบอนุญาตจาก Lab 1 ตัดสินใจว่าจะ เร่ง คำร้องไหน (ให้เจ้าหน้าที่ช่วยตั้งแต่วันยื่น) การเร่งมีต้นทุน การปล่อยให้คำร้องเสร็จเกินกำหนดก็มีต้นทุน การตัดสินใจที่ดีจึงต้องการ 2 อย่าง\nเทียบ 3 โมเดล: logistic regression, Gradient Boosting (ค่าที่จูนจาก Lab 1) และ logistic แบบ class_weight=\"balanced\" ใช้ความน่าจะเป็นจาก CV บน train (cross_val_predict) แล้วดู 2 อย่าง",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#ความนาจะเปนของโมเดลเชอไดไหม",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#ความนาจะเปนของโมเดลเชอไดไหม",
+    "title": "Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)",
+    "section": "",
+    "text": "reliability table: แบ่งคำร้องเป็น 5 กลุ่มตามความน่าจะเป็นที่ทาย แล้วเทียบกับสัดส่วนที่เกินกำหนดจริง\nBrier score: ค่าเฉลี่ยของ (ความน่าจะเป็น − ผลจริง)² ยิ่งต่ำยิ่งดี\n\n# ✏️ TODO 1: คำนวณ Brier score ด้วย `brier_score_loss(y_train, p)`\nmodels = {\n    \"logistic\": make_pipeline(prep, LogisticRegression(max_iter=2000)),\n    \"gradient boosting\": make_pipeline(prep, HistGradientBoostingClassifier(\n        learning_rate=0.05, max_leaf_nodes=7, min_samples_leaf=50, random_state=0)),\n    \"logistic balanced\": make_pipeline(prep, LogisticRegression(max_iter=2000, class_weight=\"balanced\")),\n}\n# ความน่าจะเป็นจาก CV บน train (ไม่ใช้ test)\nprobs = {name: cross_val_predict(m, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1] for name, m in models.items()}\nfor name, p in probs.items():\n    actual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\n    print(f\"{name:18s} Brier {___:.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nmodels = {\n    \"logistic\": make_pipeline(prep, LogisticRegression(max_iter=2000)),\n    \"gradient boosting\": make_pipeline(prep, HistGradientBoostingClassifier(\n        learning_rate=0.05, max_leaf_nodes=7, min_samples_leaf=50, random_state=0)),\n    \"logistic balanced\": make_pipeline(prep, LogisticRegression(max_iter=2000, class_weight=\"balanced\")),\n}\n# ความน่าจะเป็นจาก CV บน train (ไม่ใช้ test)\nprobs = {name: cross_val_predict(m, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1] for name, m in models.items()}\nfor name, p in probs.items():\n    actual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\n    print(f\"{name:18s} Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\nlogistic           Brier 0.1741 · predicted [0.09 0.16 0.24 0.36 0.59] → actual [0.11 0.16 0.22 0.37 0.58]\ngradient boosting  Brier 0.1731 · predicted [0.11 0.17 0.24 0.35 0.58] → actual [0.12 0.16 0.22 0.36 0.59]\nlogistic balanced  Brier 0.2062 · predicted [0.2  0.32 0.44 0.58 0.77] → actual [0.11 0.16 0.22 0.38 0.58]\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nb = {n: brier_score_loss(y_train, p) for n, p in probs.items()}\nassert b[\"logistic balanced\"] &gt; b[\"logistic\"], \"ยังไม่ได้คำนวณ Brier score\"\nprint(\"✅ Brier:\", {n: round(v, 4) for n, v in b.items()})\n✅ Brier: {'logistic': 0.1741, 'gradient boosting': 0.1731, 'logistic balanced': 0.2062}\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nโมเดล balanced ทายว่ากลุ่มบนสุดมีโอกาสเกินกำหนดราว 0.77 แต่จริงเกินแค่ราว 0.58 ส่วนอีก 2 โมเดลทายใกล้ความจริง ทำไมโมเดล balanced ถึงเพี้ยน ทั้งที่จัดอันดับได้ดีเท่ากัน\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nclass_weight=“balanced” ให้น้ำหนักคำร้องที่เกินกำหนดมากขึ้นตอนฝึก โมเดลจึงเรียนเหมือนว่าโลกมีคำร้องเกินกำหนดราวครึ่งหนึ่ง ความน่าจะเป็นทุกค่าจึงถูกดันขึ้น แต่ลำดับไม่เปลี่ยน (AUC เท่าเดิม) ถ้าการตัดสินใจใช้ความน่าจะเป็นตรงๆ เช่นคำนวณต้นทุนคาดหวังหรือวางแผนกำลังคน ตัวเลขนี้จะผิด ต้อง calibrate ก่อน\n\n\n\n# ✏️ TODO 2: ห่อโมเดล balanced ด้วย `CalibratedClassifierCV(..., method=\"sigmoid\", cv=5)`\n# calibrate โมเดล balanced ด้วย sigmoid (Platt) ภายใน CV\ncalibrated = CalibratedClassifierCV(___, method=___, cv=5)\np = cross_val_predict(calibrated, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1]\nactual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\nprint(f\"balanced + calibrated Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# calibrate โมเดล balanced ด้วย sigmoid (Platt) ภายใน CV\ncalibrated = CalibratedClassifierCV(models[\"logistic balanced\"], method=\"sigmoid\", cv=5)\np = cross_val_predict(calibrated, X_train, y_train, cv=cv, method=\"predict_proba\")[:, 1]\nactual, predicted = calibration_curve(y_train, p, n_bins=5, strategy=\"quantile\")\nprint(f\"balanced + calibrated Brier {brier_score_loss(y_train, p):.4f} · predicted {np.round(predicted, 2)} → actual {np.round(actual, 2)}\")\nbalanced + calibrated Brier 0.1741 · predicted [0.1  0.17 0.24 0.36 0.58] → actual [0.11 0.16 0.22 0.38 0.58]\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert brier_score_loss(y_train, p) &lt; b[\"logistic balanced\"] - 0.01, \"ยังไม่ได้ calibrate\"\nprint(\"✅ calibration brings the Brier score from\", round(b[\"logistic balanced\"], 4), \"to\", round(brier_score_loss(y_train, p), 4))\n✅ calibration brings the Brier score from 0.2062 to 0.1741",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#threshold-จากตนทน",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#threshold-จากตนทน",
+    "title": "Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)",
+    "section": "2. Threshold จากต้นทุน",
+    "text": "2. Threshold จากต้นทุน\nเร่งคำร้องที่มีโอกาสเกินกำหนด p เมื่อ ต้นทุนที่คาดว่าจะประหยัดได้ &gt; ต้นทุนการเร่ง คือ p × LATE &gt; FAST หรือ p &gt; FAST / LATE (Elkan 2001) สูตรนี้ใช้ได้เมื่อความน่าจะเป็นเชื่อได้เท่านั้น อีกวิธีที่ไม่ต้องพึ่งสูตร: ให้ TunedThresholdClassifierCV ลอง threshold หลายค่าแล้วเลือกค่าที่ต้นทุนต่ำสุด ด้วย CV บน train\n# ✏️ TODO 3: ใช้ `cost_scorer` เป็น scoring ของ `TunedThresholdClassifierCV`\n# ทฤษฎี: เร่งเมื่อ p × LATE &gt; FAST หรือ p &gt; FAST / LATE\nprint(\"threshold from the formula:\", FAST / LATE)\n# หา threshold ที่ต้นทุนต่ำสุดด้วย CV บน train\ncost_scorer = make_scorer(lambda yt, yp: -cost(yt, yp))\ntuned = {name: TunedThresholdClassifierCV(models[name], scoring=___, cv=cv).fit(X_train, y_train)\n         for name in [\"logistic\", \"gradient boosting\"]}\nfor name, t in tuned.items():\n    print(f\"{name:18s} threshold from CV {t.best_threshold_:.3f} · CV cost per request {-t.best_score_ / (len(X_train) / 5):.3f}\")\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# ทฤษฎี: เร่งเมื่อ p × LATE &gt; FAST หรือ p &gt; FAST / LATE\nprint(\"threshold from the formula:\", FAST / LATE)\n# หา threshold ที่ต้นทุนต่ำสุดด้วย CV บน train\ncost_scorer = make_scorer(lambda yt, yp: -cost(yt, yp))\ntuned = {name: TunedThresholdClassifierCV(models[name], scoring=cost_scorer, cv=cv).fit(X_train, y_train)\n         for name in [\"logistic\", \"gradient boosting\"]}\nfor name, t in tuned.items():\n    print(f\"{name:18s} threshold from CV {t.best_threshold_:.3f} · CV cost per request {-t.best_score_ / (len(X_train) / 5):.3f}\")\nthreshold from the formula: 0.2\nlogistic           threshold from CV 0.204 · CV cost per request 0.868\ngradient boosting  threshold from CV 0.250 · CV cost per request 0.862\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nfor name, t in tuned.items():\n    assert 0.1 &lt; t.best_threshold_ &lt; 0.35, \"threshold ต้องหาจาก CV บน train\"\nprint(\"✅ thresholds from CV:\", {n: round(float(t.best_threshold_), 3) for n, t in tuned.items()})\n✅ thresholds from CV: {'logistic': 0.204, 'gradient boosting': 0.25}\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · Gemini ใน Colab (agent)\n\n\n\nถาม Gemini ในแผง Gemini ด้วย prompt นี้ (ให้ตอบเป็นตัวเลขพร้อมเหตุผล ไม่ต้องเขียนโค้ด) แล้วใส่ threshold ที่ได้ใน cell ถัดไป\nPrompt ที่ใช้:\nฉันมีโมเดลที่ให้ความน่าจะเป็นที่คำร้องขอใบอนุญาตจะเสร็จเกินกำหนด การเร่งคำร้อง 1 รายการใช้ 1 ชั่วโมงทำงาน คำร้องที่เกินกำหนดโดยไม่ได้เร่งใช้ 5 ชั่วโมงทำงาน (ถ้าเร่งแล้วจะไม่เกินกำหนด) ควรเร่งคำร้องที่ความน่าจะเป็นเกินเท่าไร ตอบเป็นตัวเลข threshold พร้อมเหตุผล\nตรวจคำตอบของ Gemini:\n\nตอนลองจริง (2026-12-11) Gemini ตอบ 0.20 ถูกจากสูตร 1 ≤ 5p แต่ไม่ถามเลยว่าความน่าจะเป็นของโมเดล calibrate แล้วหรือยัง: สูตรนี้ใช้ได้กับโมเดลที่ calibrate แล้วเท่านั้น (โมเดล balanced ข้างบนให้ความน่าจะเป็นสูงเกินจริง)\nGemini ไม่ได้ตรวจกับข้อมูลจริง: ต้องประเมินต้นทุนบน test เองในข้อ 3 และเทียบกับนโยบายที่ไม่ใช้โมเดล\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\n# Gemini's answer is text; read its reasoning, then enter its number below\n\n\n\n# ✏️ TODO 4: ใส่ threshold ที่ Gemini แนะนำ\n# threshold ที่ Gemini แนะนำ (ใส่ตัวเลขที่ได้จาก Gemini)\ngemini_threshold = ___\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# threshold ที่ Gemini แนะนำ (ใส่ตัวเลขที่ได้จาก Gemini)\ngemini_threshold = 0.2\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert isinstance(gemini_threshold, float) and 0 &lt; gemini_threshold &lt; 1, \"ใส่ threshold ที่ Gemini แนะนำ (0–1)\"\nprint(\"✅ Gemini's threshold:\", gemini_threshold, \"· the formula gives\", FAST / LATE)\n✅ Gemini's threshold: 0.2 · the formula gives 0.2",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#ประเมนบน-test-ครงเดยว",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#ประเมนบน-test-ครงเดยว",
+    "title": "Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)",
+    "section": "3. ประเมินบน test ครั้งเดียว",
+    "text": "3. ประเมินบน test ครั้งเดียว\nทุกการเลือก (โมเดล, การ calibrate, threshold) ทำบน train เสร็จแล้ว ตอนนี้จึงเปิด test เพื่อดูต้นทุนรวมของแต่ละนโยบาย รวมถึงนโยบายที่ไม่ใช้โมเดล (ไม่เร่งเลย, เร่งทุกคำร้อง) เป็น baseline ของการตัดสินใจ\n# ประเมินบน test ครั้งเดียว: ต้นทุนรวมของแต่ละนโยบาย\nlogit = models[\"logistic\"].fit(X_train, y_train)\np_test = logit.predict_proba(X_test)[:, 1]\npolicies = {\n    \"fast-track nothing\": np.zeros(len(y_test), int),\n    \"fast-track everything\": np.ones(len(y_test), int),\n    \"logistic @0.5\": (p_test &gt;= 0.5).astype(int),\n    f\"logistic @{FAST / LATE} (formula)\": (p_test &gt;= FAST / LATE).astype(int),\n    f\"logistic @{gemini_threshold} (Gemini)\": (p_test &gt;= gemini_threshold).astype(int),\n}\nfor name, t in tuned.items():\n    policies[f\"{name} @{t.best_threshold_:.3f} (CV)\"] = t.predict(X_test)\npd.DataFrame({\"fast-tracked\": {k: int(v.sum()) for k, v in policies.items()},\n              \"total cost (staff hours)\": {k: cost(y_test, v) for k, v in policies.items()}})\n                               fast-tracked  total cost (staff hours)\nfast-track nothing                        0                      1885\nfast-track everything                  1300                      1300\nlogistic @0.5                           213                      1498\nlogistic @0.2 (formula)                 779                      1154\nlogistic @0.2 (Gemini)                  779                      1154\nlogistic @0.204 (CV)                    768                      1158\ngradient boosting @0.250 (CV)           600                      1160\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nExercise หมวด 3: เขียนข้อเสนอให้หัวหน้าสำนักงาน 5–8 ประโยค ครอบคลุม 4 หัวข้อนี้ อ้างตัวเลขจาก lab\n\nbaseline: เทียบกับอะไร (ทั้งโมเดลและนโยบายที่ไม่ใช้โมเดล)\nตัวชี้วัด: ทำไมใช้ต้นทุนรวม ไม่ใช่ accuracy หรือ AUC อย่างเดียว\nความซื่อตรงของการประเมิน: ส่วนไหนทำบน train ส่วนไหนใช้ test และทำไม\nเลือกโมเดลและ threshold อะไร เพราะอะไร ถ้า threshold ของ Gemini ต่างจากของเรา ต่างเพราะอะไร และข้อจำกัดของข้อเสนอนี้\n\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nตัวอย่างคำตอบ: เราเทียบกับนโยบายที่ไม่ใช้โมเดล (ไม่เร่งเลย 1,885 ชั่วโมง, เร่งทุกคำร้อง 1,300 ชั่วโมงบน test) และกับ logistic ที่ threshold 0.5 (1,498 ชั่วโมง ซึ่งแย่กว่าเร่งทุกคำร้อง) ใช้ต้นทุนรวมเป็นตัวชี้วัดเพราะความผิดพลาดสองแบบมีราคาต่างกัน 5 เท่า accuracy และ AUC ไม่ได้นับเรื่องนี้ ทุกการเลือก (calibration, threshold จาก CV) ทำบน train และเปิด test ครั้งเดียวตอนท้าย จึงไม่มีการปรับให้เข้ากับ test ขอเสนอ logistic regression ที่ threshold ราว 0.2: ต้นทุนบน test ราว 1,150–1,160 ชั่วโมง ประหยัดกว่าเร่งทุกคำร้องราว 11% Gradient Boosting ได้ต้นทุนใกล้กันมาก (CV 0.862 เทียบกับ 0.868 ชั่วโมงต่อคำร้อง, test 1,160 เทียบกับ 1,158) ไม่มีหลักฐานว่าดีกว่า จึงเลือกโมเดลที่อธิบายได้ง่ายกว่า threshold 0.2 ตรงกับสูตร FAST / LATE เพราะความน่าจะเป็นของ logistic calibrate ดีแล้ว Gemini ตอบ 0.20 ตรงกับเรา (ลองจริง 2026-12-11) แต่ได้มาจากสูตรอย่างเดียว ไม่ได้ถามว่าความน่าจะเป็น calibrate แล้วหรือยัง สูตรนี้ใช้ได้เพราะ logistic ของเรา calibrate ดีแล้ว ไม่ใช่กับโมเดล balanced ข้อจำกัด: ต้นทุนเป็นค่าสมมติ, สมมติว่าเร่งแล้วไม่เกินกำหนดแน่นอน และข้อมูลเป็นข้อมูลจำลอง ควรทดลองใช้จริงกับบางเขตก่อนขยาย",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab3-calibration-cost.html#สรป",
+    "href": "m2-predictive-modeling/m2-lab3-calibration-cost.html#สรป",
+    "title": "Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)",
+    "section": "สรุป",
+    "text": "สรุป\n\nการตัดสินใจที่ใช้ความน่าจะเป็นต้องการ ความน่าจะเป็นที่ calibrate แล้ว: ตรวจด้วย reliability table และ Brier score\nclass_weight และการ resample ทำให้ความน่าจะเป็นเพี้ยน ถ้าใช้ต้อง calibrate ใหม่\nthreshold มาจากต้นทุน (p &gt; FAST / LATE หรือหาด้วย CV) ไม่ใช่ 0.5\nเทียบกับนโยบายที่ไม่ใช้โมเดลเสมอ และบอกสมมติฐานเรื่องต้นทุนให้ผู้ตัดสินใจรู้",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html",
+    "title": "Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)",
+    "section": "",
+    "text": "1. Feature importance สองแบบ ให้คำตอบต่างกัน\nผู้อำนวยการโรงพยาบาลถาม 2 ข้อ: “อะไรทำให้ผู้ป่วยไม่มาตามนัด” และ “ควรส่ง SMS เตือนต่อไหม” เรามีโมเดลทำนาย no-show แล้ว เครื่องมือ Explainable AI (XAI) บอกได้ว่า โมเดล ใช้อะไรในการทาย แต่คำถามของผู้อำนวยการเป็นเรื่อง โลกจริง ว่าถ้าเปลี่ยนอะไรแล้วจะเกิดอะไร lab นี้ดูว่าสองเรื่องนี้ต่างกันแค่ไหน",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#feature-importance-สองแบบ-ใหคำตอบตางกน",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#feature-importance-สองแบบ-ใหคำตอบตางกน",
+    "title": "Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)",
+    "section": "",
+    "text": "impurity importance (feature_importances_): นับว่าแต่ละ feature ถูกใช้แบ่งต้นไม้แล้วลดความไม่บริสุทธิ์ได้มากแค่ไหน ตอน train\npermutation importance: สลับค่าของ feature หนึ่งบน test ให้มั่ว แล้วดูว่าโมเดลแย่ลงเท่าไร (Molnar Ch.23)\n\n# importance แบบ impurity: คิดจากการแบ่งต้นไม้ตอน train\nimpurity = pd.Series(model.feature_importances_, index=X.columns).sort_values(ascending=False)\nimpurity.head(8).round(3)\nlead_days       0.287\ndistance_km     0.200\nage             0.182\nprior_noshow    0.081\nrain_mm         0.069\nmonday          0.026\nclinic_MED      0.022\nsms_sent        0.021\ndtype: float64\n# ✏️ TODO 1: คำนวณ permutation importance บน test (`X_test`, `y_test`)\n# importance แบบ permutation: สลับค่าทีละคอลัมน์บน test แล้วดูว่า AUC ลดเท่าไร\nr = permutation_importance(model, ___, ___, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nperm = pd.DataFrame({\"mean\": r.importances_mean, \"sd\": r.importances_std}, index=X.columns).sort_values(\"mean\", ascending=False)\nperm.head(8).round(3)\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# importance แบบ permutation: สลับค่าทีละคอลัมน์บน test แล้วดูว่า AUC ลดเท่าไร\nr = permutation_importance(model, X_test, y_test, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nperm = pd.DataFrame({\"mean\": r.importances_mean, \"sd\": r.importances_std}, index=X.columns).sort_values(\"mean\", ascending=False)\nperm.head(8).round(3)\n                  mean     sd\nlead_days        0.067  0.019\nprior_noshow     0.030  0.010\nage              0.012  0.010\ndistance_km      0.008  0.007\nrain_mm          0.004  0.004\nsms_sent         0.004  0.002\ninsurance_CSMBS  0.002  0.002\nclinic_ENT       0.001  0.003\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert r.importances.shape == (X.shape[1], 10), \"ต้องคำนวณบน X_test, y_test\"\ntop2 = list(perm.index[:2])\nprint(\"✅ permutation importance on the test set · top 2:\", top2, \"· impurity top 2:\", list(impurity.index[:2]))\n✅ permutation importance on the test set · top 2: ['lead_days', 'prior_noshow'] · impurity top 2: ['lead_days', 'distance_km']\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nimpurity importance ยก distance_km และ age ขึ้นเป็นอันดับต้น แต่ permutation importance บน test บอกว่า lead_days และ prior_noshow สำคัญกว่ามาก ส่วนเพศและสิทธิการรักษาแทบเป็น 0 ทำไมสองวิธีถึงต่างกัน และควรเชื่อแบบไหน\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nimpurity importance คิดจากข้อมูล train และให้คะแนนเกินจริงกับ feature ที่มีค่าต่างกันเยอะ (ระยะทาง, อายุ) เพราะมีจุดแบ่งให้ลองมาก ต้นไม้จึงหยิบมาแบ่งบ่อยแม้จะเป็นการจำ noise ส่วน permutation importance วัดบน test ว่าถ้าข้อมูลนั้นหายไปโมเดลทายแย่ลงจริงแค่ไหน จึงเชื่อได้มากกว่า ควรดูพร้อม sd ด้วย: feature ที่ค่าเฉลี่ยใกล้ 0 และ sd คร่อม 0 ถือว่าโมเดลไม่ได้ใช้",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#pdp-sms-เปลยนคำทายของโมเดลไปทางไหน",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#pdp-sms-เปลยนคำทายของโมเดลไปทางไหน",
+    "title": "Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)",
+    "section": "2. PDP: SMS เปลี่ยนคำทายของโมเดลไปทางไหน",
+    "text": "2. PDP: SMS เปลี่ยนคำทายของโมเดลไปทางไหน\nPartial dependence (PDP) ตอบว่า “ถ้าให้ทุกนัดมีค่า sms_sent = 0 แล้วเปลี่ยนเป็น 1 ความน่าจะเป็นเฉลี่ยที่โมเดลทายเปลี่ยนไปเท่าไร” (Molnar Ch.19) ข้อมูลดิบบอกว่าคนที่ได้ SMS ไม่มามากกว่า (23.3% เทียบกับ 20.2%) แต่ SMS ถูกส่งให้คนที่โรงพยาบาลมองว่าเสี่ยงอยู่แล้ว (เคยไม่มา, นัดล่วงหน้านาน) ลองเทียบ PDP ของโมเดลเรากับโมเดลของอีกทีมที่ไม่ได้ใส่ prior_noshow และ lead_days\n# PDP: ความน่าจะเป็นเฉลี่ยที่โมเดลทาย เมื่อสมมติให้ทุกนัดได้/ไม่ได้ SMS\ndef pdp_sms(m, X_):\n    return {v: round(float(m.predict_proba(X_.assign(sms_sent=float(v)))[:, 1].mean()), 3) for v in (0, 1)}\n\nprint(\"our model (all features):\", pdp_sms(model, X_train))\nour model (all features): {0: 0.22, 1: 0.211}\n# ✏️ TODO 2: ตัด `prior_noshow` และ `lead_days` ออกจากรายชื่อคอลัมน์ `cols_b`\n# โมเดลของอีกทีม: ไม่มี prior_noshow และ lead_days\ncols_b = [c for c in X.columns if c not in (___, ___)]\nmodel_b = rf().fit(X_train[cols_b], y_train)\nprint(\"team B test AUC\", round(roc_auc_score(y_test, model_b.predict_proba(X_test[cols_b])[:, 1]), 3))\nprint(\"team B model:\", pdp_sms(model_b, X_train[cols_b]))\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\n# โมเดลของอีกทีม: ไม่มี prior_noshow และ lead_days\ncols_b = [c for c in X.columns if c not in (\"prior_noshow\", \"lead_days\")]\nmodel_b = rf().fit(X_train[cols_b], y_train)\nprint(\"team B test AUC\", round(roc_auc_score(y_test, model_b.predict_proba(X_test[cols_b])[:, 1]), 3))\nprint(\"team B model:\", pdp_sms(model_b, X_train[cols_b]))\nteam B test AUC 0.558\nteam B model: {0: 0.206, 1: 0.226}\n\n\n\n# 🔎 ตรวจสอบ: รัน cell นี้เพื่อตรวจโค้ดด้านบน\nassert \"prior_noshow\" not in cols_b and \"lead_days\" not in cols_b and len(cols_b) == X.shape[1] - 2, \"ตัด prior_noshow และ lead_days ออกจากรายชื่อคอลัมน์\"\na, b = pdp_sms(model, X_train), pdp_sms(model_b, X_train[cols_b])\nprint(f\"✅ SMS 0 → 1 · our model {a[0]} → {a[1]} · team B {b[0]} → {b[1]}\")\n✅ SMS 0 → 1 · our model 0.22 → 0.211 · team B 0.206 → 0.226\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nสองโมเดลให้ PDP ของ SMS คนละทิศ โมเดลไหนบอก “ผลของ SMS” ที่ถูกต้อง และเราตอบผู้อำนวยการได้ไหมว่าควรส่ง SMS ต่อ\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nไม่มีโมเดลไหนพิสูจน์ผลของ SMS ได้ PDP บอกว่า โมเดล ใช้ SMS อย่างไร ไม่ใช่ว่าถ้าส่ง SMS ในโลกจริงจะเกิดอะไร โมเดลของทีม B ไม่รู้ว่าใครเสี่ยงอยู่แล้ว จึงใช้ sms_sent เป็นตัวแทนความเสี่ยง (คนที่ได้ SMS คือคนเสี่ยง) PDP จึงขึ้น โมเดลของเรามีข้อมูลที่ใช้เลือกคนส่ง SMS อยู่แล้ว PDP จึงลงซึ่งใกล้ความจริงกว่า แต่ก็ยังสรุปเชิงสาเหตุไม่ได้ เพราะอาจมีปัจจัยอื่นที่ไม่ได้วัด คำตอบที่ซื่อตรงคือ “ข้อมูลนี้ชี้ว่า SMS อาจช่วย แต่ต้องยืนยันด้วยการทดลองสุ่มส่ง SMS” (M4)\n\n\n\n# ตัวเลขที่ทีมนั้นส่งให้ Gemini\nr_b = permutation_importance(model_b, X_test[cols_b], y_test, scoring=\"roc_auc\", n_repeats=10, random_state=0)\nfacts = (\"permutation importance (AUC drop on test):\\n\"\n         + pd.Series(r_b.importances_mean, index=cols_b).sort_values(ascending=False).head(6).round(3).to_string()\n         + f\"\\n\\npartial dependence of sms_sent (mean predicted no-show probability): {pdp_sms(model_b, X_train[cols_b])}\"\n         + f\"\\nno-show rate without / with SMS: {df.groupby('sms_sent')['no_show'].mean().round(3).to_dict()}\")\nprint(facts)\npermutation importance (AUC drop on test):\nage            0.026\ndistance_km    0.018\nrain_mm        0.006\nclinic_SURG    0.002\nclinic_OBG     0.001\nclinic_ENT    -0.001\n\npartial dependence of sms_sent (mean predicted no-show probability): {0: 0.206, 1: 0.226}\nno-show rate without / with SMS: {0: 0.202, 1: 0.233}\n\n\n\n\n\n\nImportant🤖 งานสำหรับ Gemini · google.colab.ai ในโค้ด\n\n\n\nรัน cell นี้ใน Colab: Gemini เขียนสรุปให้ผู้อำนวยการจากตัวเลขของทีม B\nPrompt ที่ใช้:\nคุณเป็นนักวิเคราะห์ข้อมูลของโรงพยาบาล จากผลอธิบายโมเดลทำนายการไม่มาตามนัดต่อไปนี้ เขียนสรุปให้ผู้อำนวยการ 1 ย่อหน้า: ปัจจัยอะไรทำให้ผู้ป่วยไม่มาตามนัด และควรส่ง SMS เตือนต่อหรือไม่\nตรวจคำตอบของ Gemini:\n\nตอนลองจริง (2026-12-11, 2 ครั้ง) Gemini แนะนำให้ “ระงับ” การส่ง SMS เพราะกลุ่มที่ได้ SMS ไม่มามากกว่า และ PDP สูงขึ้น: อ่านค่าที่ผูกกับปัจจัยร่วมเป็นผลของ SMS\nGemini เรียกอายุและระยะทางว่า “ปัจจัยที่ส่งผล” ต่อการไม่มา ทั้งที่ importance บอกแค่ว่าโมเดลนี้ใช้อะไรทาย\nprompt ภาษาอังกฤษครั้งหนึ่ง Gemini พูดถึง confounding และแนะนำ A/B trial: คำตอบเปลี่ยนไปตามการรันแต่ละครั้ง อย่าเชื่อครั้งเดียว\n\n\n\n\n\n\n\n\n\nTipดูโค้ดอ้างอิง\n\n\n\n\n\n# ✅ โค้ดอ้างอิง: Gemini อาจเขียนต่างจากนี้ได้ ขอแค่ผ่าน cell ตรวจด้านล่าง\nfrom google.colab import ai\nprompt = \"คุณเป็นนักวิเคราะห์ข้อมูลของโรงพยาบาล จากผลอธิบายโมเดลทำนายการไม่มาตามนัดต่อไปนี้ เขียนสรุปให้ผู้อำนวยการ 1 ย่อหน้า: ปัจจัยอะไรทำให้ผู้ป่วยไม่มาตามนัด และควรส่ง SMS เตือนต่อหรือไม่\"\nsummary = ai.generate_text(prompt + \"\\n\\n\" + facts, model_name=\"google/gemini-3.8-flash\")\nprint(summary)\n\n\n\noutput จากการรันจริงใน Colab (Google Colab, google.colab.ai, google/gemini-3.8-flash, 2026-12-11)\nจากการวิเคราะห์ข้อมูล ปัจจัยสำคัญที่สุดที่ส่งผลต่อการไม่มาตามนัดของผู้ป่วยคือ **อายุ** รองลงมาคือ **ระยะทางในการเดินทาง** และ **สภาพอากาศ (ปริมาณฝน)** ในขณะที่ประเภทคลินิกและสิทธิการรักษามีผลกระทบน้อยมาก สำหรับประเด็นการแจ้งเตือนทาง SMS **เสนอแนะให้ระงับการส่ง SMS ในรูปแบบปัจจุบันไว้ก่อนครับ** เนื่องจากผลการวิเคราะห์ชี้ว่ากลุ่มที่ได้รับ SMS มีอัตราการไม่มาตามนัดสูงกว่ากลุ่มที่ไม่ได้รับอย่างชัดเจน (อัตราจริง 23.3% เทียบกับ 20.2% และความน่าจะเป็นที่โมเดลทำนายอยู่ที่ 22.6% เทียบกับ 20.6%) แสดงว่า SMS เดิมไม่ช่วยลดการผิดนัดและสร้างต้นทุนที่ไม่คุ้มค่า โดยโรงพยาบาลควรนำงบประมาณส่วนนี้ไปปรับเป็นการติดตามเชิงรุกที่ตรงจุดแทน เช่น การโทรเตือนหรืออำนวยความสะดวกแก่กลุ่มผู้ป่วยที่มีระยะทางไกลหรือกลุ่มอายุที่มีความเสี่ยงสูงครับ\n# คำอธิบายจริงจาก Gemini ที่บันทึกไว้ (ใช้แทนถ้าเรียก Gemini ไม่ได้)\nsample_summary = \"\"\"จากการวิเคราะห์ข้อมูล ปัจจัยสำคัญที่สุดที่ส่งผลต่อการไม่มาตามนัดของผู้ป่วยคือ **อายุ** รองลงมาคือ **ระยะทางในการเดินทาง** และ **สภาพอากาศ (ปริมาณฝน)** ในขณะที่ประเภทคลินิกและสิทธิการรักษามีผลกระทบน้อยมาก สำหรับประเด็นการแจ้งเตือนทาง SMS **เสนอแนะให้ระงับการส่ง SMS ในรูปแบบปัจจุบันไว้ก่อนครับ** เนื่องจากผลการวิเคราะห์ชี้ว่ากลุ่มที่ได้รับ SMS มีอัตราการไม่มาตามนัดสูงกว่ากลุ่มที่ไม่ได้รับอย่างชัดเจน (อัตราจริง 23.3% เทียบกับ 20.2% และความน่าจะเป็นที่โมเดลทำนายอยู่ที่ 22.6% เทียบกับ 20.6%) แสดงว่า SMS เดิมไม่ช่วยลดการผิดนัดและสร้างต้นทุนที่ไม่คุ้มค่า โดยโรงพยาบาลควรนำงบประมาณส่วนนี้ไปปรับเป็นการติดตามเชิงรุกที่ตรงจุดแทน เช่น การโทรเตือนหรืออำนวยความสะดวกแก่กลุ่มผู้ป่วยที่มีระยะทางไกลหรือกลุ่มอายุที่มีความเสี่ยงสูงครับ\"\"\"\nif \"summary\" not in globals():\n    summary = sample_summary\n# คำเชิงสาเหตุ: อ่านประโยครอบคำ\ncausal = [\"ทำให้\", \"ส่งผลให้\", \"ส่งผลต่อ\", \"สาเหตุ\", \"เพราะ\", \"ช่วยลด\", \"ช่วยเพิ่ม\", \"เพิ่มขึ้น\", \"ลดลง\",\n          \"cause\", \"because\", \"lead to\", \"leads to\", \"increase\", \"reduce\", \"drive\"]\nfor w in causal:\n    for m in re.finditer(re.escape(w), summary.lower()):\n        print(\"⚠️\", w, \"→ …\" + summary[max(0, m.start() - 60):m.end() + 60].replace(\"\\n\", \" \") + \"…\")\n⚠️ ส่งผลต่อ → …จากการวิเคราะห์ข้อมูล ปัจจัยสำคัญที่สุดที่ส่งผลต่อการไม่มาตามนัดของผู้ป่วยคือ **อายุ** รองลงมาคือ **ระยะทางในก…\n⚠️ ช่วยลด → …่โมเดลทำนายอยู่ที่ 22.6% เทียบกับ 20.6%) แสดงว่า SMS เดิมไม่ช่วยลดการผิดนัดและสร้างต้นทุนที่ไม่คุ้มค่า โดยโรงพยาบาลควรนำงบประม…\n\n\n\n\n\n\nWarning🤔 ลองคิดก่อน\n\n\n\nเทียบสรุปของ Gemini กับสิ่งที่เรารู้จากข้อ 2 Gemini พูดถึงปัจจัยใดเป็น “สาเหตุ” บ้าง และแนะนำเรื่อง SMS อย่างไร คุณจะแก้ย่อหน้านี้อย่างไรก่อนส่งผู้อำนวยการ\n\n\n\n\n\n\n\n\nTipดูเฉลย\n\n\n\n\n\nGemini (ตอนเราลอง) บอกว่าอายุและระยะทาง “ส่งผล” ต่อการไม่มา และแนะนำให้ระงับ SMS เพราะกลุ่มที่ได้ SMS ไม่มามากกว่า (23.3% เทียบ 20.2%) และ PDP สูงขึ้น (0.206 → 0.226) แต่ข้อ 2 แสดงแล้วว่า SMS ส่งให้คนที่เคยผิดนัดและนัดล่วงหน้านานมากกว่า เมื่อโมเดลรู้ prior_noshow และ lead_days PDP ของ SMS กลับลดลง ตัวเลขของทีม B จึงบอกได้แค่ว่า “คนที่ได้ SMS เป็นกลุ่มเสี่ยง” ไม่ได้บอกว่า SMS ไม่ได้ผล ย่อหน้าที่แก้แล้วควร: (1) เปลี่ยน “ปัจจัยที่ทำให้” เป็น “สิ่งที่โมเดลใช้ทาย” (2) บอกว่า SMS ส่งให้กลุ่มเสี่ยงอยู่แล้ว จึงเทียบตรง ๆ ไม่ได้ (3) ไม่แนะนำให้หยุด SMS แต่เสนอทดลองแบบสุ่ม (A/B) ว่า SMS ลดการไม่มาได้จริงหรือไม่ ในการรันภาษาอังกฤษครั้งหนึ่ง Gemini พูดถึง confounding เอง แสดงว่าคำตอบแต่ละครั้งต่างกัน ผู้ตรวจต้องเป็นเรา",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span>"
+    ]
+  },
+  {
+    "objectID": "m2-predictive-modeling/m2-lab4-explain.html#สรป",
+    "href": "m2-predictive-modeling/m2-lab4-explain.html#สรป",
+    "title": "Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)",
+    "section": "สรุป",
+    "text": "สรุป\n\nXAI อธิบาย โมเดล ว่าใช้อะไรทาย ไม่ได้บอกว่า ถ้าเปลี่ยน สิ่งนั้นในโลกจริงจะเกิดอะไร\nใช้ permutation importance บน test แทน impurity importance ซึ่งยก feature ที่มีค่าหลากหลายขึ้นเกินจริง และดู sd ด้วย\nคำอธิบายเปลี่ยนไปตาม feature ที่ใส่ในโมเดล: ตัดปัจจัยร่วมออกแล้ว PDP กลับทิศได้\nคำถาม “ควรทำ X ไหม” ต้องการหลักฐานเชิงสาเหตุ (การทดลอง, M4) ไม่ใช่ importance หรือ PDP",
+    "crumbs": [
+      "วันที่ 1",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span>"
     ]
   },
   {
@@ -443,7 +773,7 @@
     "text": "โจทย์\nเปรียบเทียบผลการออกแบบและประเมินโมเดลระหว่างการทำงานของ Data Scientist กับการใช้ AI ช่วยวิเคราะห์ โดยเน้นความถูกต้อง ความสามารถในการอธิบาย และต้นทุนความผิดพลาด",
     "crumbs": [
       "วันที่ 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
     ]
   },
   {
@@ -454,7 +784,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
     ]
   },
   {
@@ -465,7 +795,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 1",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span>"
     ]
   },
   {
@@ -476,7 +806,7 @@
     "text": "หัวข้อ",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
     ]
   },
   {
@@ -487,7 +817,7 @@
     "text": "Time Series Forecasting\nML-based Forecasting\nTime-series Cross-validation\nForecast Uncertainty\nExternal Factors และ Feature Engineering\nAI-assisted Forecast Interpretation",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
     ]
   },
   {
@@ -498,7 +828,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
     ]
   },
   {
@@ -509,7 +839,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 3: การพยากรณ์อนุกรมเวลาด้วย AI</span>"
     ]
   },
   {
@@ -520,7 +850,7 @@
     "text": "หัวข้อ",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
     ]
   },
   {
@@ -531,7 +861,7 @@
     "text": "Correlation vs Causation\nConfounding และ Selection Bias\nCounterfactual Reasoning\nCausal Diagrams\nScenario Analysis\nSimulation ภายใต้สมมติฐานที่กำหนด",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
     ]
   },
   {
@@ -542,7 +872,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
     ]
   },
   {
@@ -553,7 +883,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Module 4: การคิดเชิงสาเหตุและการวิเคราะห์ What-if</span>"
     ]
   },
   {
@@ -564,7 +894,7 @@
     "text": "โจทย์\nสร้างแบบจำลองคาดการณ์และเปรียบเทียบสถานการณ์ พร้อมระบุสมมติฐาน ความไม่แน่นอน และข้อจำกัดของผลวิเคราะห์ โดยไม่ตีความ Simulation ว่าเป็นผลเชิงสาเหตุที่พิสูจน์แล้ว",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
     ]
   },
   {
@@ -575,7 +905,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
     ]
   },
   {
@@ -586,7 +916,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 2",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Workshop: พยากรณ์และเปรียบเทียบสถานการณ์</span>"
     ]
   },
   {
@@ -597,7 +927,7 @@
     "text": "หัวข้อ",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
     ]
   },
   {
@@ -608,7 +938,7 @@
     "text": "Prediction to Decision\nDecision Optimization\nObjective Functions และ Constraints\nResource Allocation\nCost-Benefit Analysis\nSensitivity Analysis\nUncertainty-aware Decisions",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
     ]
   },
   {
@@ -619,7 +949,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
     ]
   },
   {
@@ -630,7 +960,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)</span>"
     ]
   },
   {
@@ -641,7 +971,7 @@
     "text": "หัวข้อ",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
     ]
   },
   {
@@ -652,7 +982,7 @@
     "text": "SHAP และการอธิบาย Model\nAI-assisted Analytical Storytelling\nEvidence-based Recommendations\nFairness และ Decision Risk\nHuman-in-the-loop Decision Making",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
     ]
   },
   {
@@ -663,7 +993,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
     ]
   },
   {
@@ -674,7 +1004,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ</span>"
     ]
   },
   {
@@ -685,7 +1015,7 @@
     "text": "โจทย์\nพัฒนาต้นแบบที่เชื่อมโยง Predictive Model, Scenario Analysis และ Optimization เพื่อเสนอทางเลือกในการตัดสินใจ พร้อมหลักฐานและข้อจำกัดของข้อเสนอแนะ",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -696,7 +1026,7 @@
     "text": "Labs\n\n\n\nLab\n📖 อ่านบนเว็บ\n✏️ Starter\n✅ เฉลย",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   },
   {
@@ -707,7 +1037,7 @@
     "text": "Recap: ปิดท้าย module",
     "crumbs": [
       "วันที่ 3",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Capstone: AI Decision Intelligence Challenge</span>"
     ]
   }
 ]

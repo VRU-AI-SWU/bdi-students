@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../w1-human-ai-modeling/index.html" rel="next">
+<link href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" rel="next">
 <link href="../m1-genai-data-science/m1-lab4-verify-ai.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
 
@@ -164,6 +167,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Ensembles against a baseline, and tuning without touching the test set</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: A 79% accuracy that means nothing (imbalanced data)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: Probabilities you can trust, and a threshold from costs (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab4-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: Explaining the model, not the world (explainable AI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Human + AI Predictive Modeling Challenge</span></a>
   </div>
 </li>
@@ -225,8 +248,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
+  <li><a href="#objectives" id="toc-objectives" class="nav-link active" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#running-example-choosing-businesses-to-audit" id="toc-running-example-choosing-businesses-to-audit" class="nav-link" data-scroll-target="#running-example-choosing-businesses-to-audit">Running example: choosing businesses to audit</a></li>
+  <li><a href="#ensemble-models-and-the-baseline" id="toc-ensemble-models-and-the-baseline" class="nav-link" data-scroll-target="#ensemble-models-and-the-baseline">1. Ensemble models and the baseline</a></li>
+  <li><a href="#evaluation-you-can-trust-advanced-model-evaluation" id="toc-evaluation-you-can-trust-advanced-model-evaluation" class="nav-link" data-scroll-target="#evaluation-you-can-trust-advanced-model-evaluation">2. Evaluation you can trust (advanced model evaluation)</a></li>
+  <li><a href="#hyperparameter-optimization" id="toc-hyperparameter-optimization" class="nav-link" data-scroll-target="#hyperparameter-optimization">3. Hyperparameter optimization</a></li>
+  <li><a href="#imbalanced-data" id="toc-imbalanced-data" class="nav-link" data-scroll-target="#imbalanced-data">4. Imbalanced data</a></li>
+  <li><a href="#model-calibration" id="toc-model-calibration" class="nav-link" data-scroll-target="#model-calibration">5. Model calibration</a></li>
+  <li><a href="#cost-sensitive-learning-the-threshold-comes-from-costs" id="toc-cost-sensitive-learning-the-threshold-comes-from-costs" class="nav-link" data-scroll-target="#cost-sensitive-learning-the-threshold-comes-from-costs">6. Cost-sensitive learning: the threshold comes from costs</a></li>
+  <li><a href="#explainable-ai-explaining-the-model-not-the-world" id="toc-explainable-ai-explaining-the-model-not-the-world" class="nav-link" data-scroll-target="#explainable-ai-explaining-the-model-not-the-world">7. Explainable AI: explaining the model, not the world</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#review-questions" id="toc-review-questions" class="nav-link" data-scroll-target="#review-questions">Review questions</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: closing the module</a></li>
   </ul>
 </nav>
@@ -237,7 +270,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">Day 1</a></li><li class="breadcrumb-item"><a href="../m2-predictive-modeling/index.html"><span class="chapter-title">Module 2: Advanced AI Predictive Modeling</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Module 2: Advanced AI Predictive Modeling</span></h1>
-<p class="subtitle lead">Day 1</p>
+<p class="subtitle lead">Day 1 · 2.5 hours (30-minute talk + 120 minutes of labs)</p>
 </div>
 
 
@@ -255,49 +288,412 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
+<p>Gemini can build and tune a random forest in seconds, but a model that runs is not yet a model you can decide with. This module asks the questions AI tends to skip: <strong>is it really better than a simple approach, is it measured with the right metric, can its probabilities be trusted, at what threshold should we act, and what can an explanation of the model tell us?</strong></p>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>After this module, learners will be able to</p>
+<ol type="1">
+<li>build a baseline and compare ensemble models with it fairly, stating the uncertainty of the result</li>
+<li>tune hyperparameters with cross-validation on the training data, without the test set leaking in</li>
+<li>choose metrics that suit imbalanced data (PR-AUC, recall) and handle imbalance without leaking data</li>
+<li>check and fix the calibration of predicted probabilities, then set a threshold from the costs of the decision</li>
+<li>read feature importance and partial dependence correctly, without turning them into causes</li>
+</ol>
+</section>
+<section id="running-example-choosing-businesses-to-audit" class="level2">
+<h2 class="anchored" data-anchor-id="running-example-choosing-businesses-to-audit">Running example: choosing businesses to audit</h2>
+<p>This page uses <strong>simulated dataset C</strong> (<code>tax.csv</code>): 4,000 small businesses registered with a fictional tax office, with columns <code>region</code>, <code>sector</code>, <code>size</code>, <code>years_operating</code>, <code>revenue_mthb</code>, <code>revenue_change</code>, <code>e_filing</code>, <code>late_filings_3y</code> (late filings in the past 3 years), <code>reminder_letter</code> (received a reminder letter) and <code>arrears</code> (1 = in arrears). <strong>9.0%</strong> of businesses are in arrears. Every number on this page is computed from this file: 25% is set aside as a test set first, and models are evaluated on the 3,000 training businesses with 5-fold cross-validation (CV). The labs use datasets A (patient appointments) and B (permits).</p>
+<p>The question: <strong>“The office can only audit so many. Which businesses should it audit?”</strong></p>
+</section>
+<section id="ensemble-models-and-the-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="ensemble-models-and-the-baseline">1. Ensemble models and the baseline</h2>
+<p>An <strong>ensemble</strong> combines many decision trees (ISLP §8.2).</p>
+<ul>
+<li><strong>Bagging / random forest:</strong> grow many trees on resampled data and average them, which reduces the variance of a single tree.</li>
+<li><strong>Boosting (e.g.&nbsp;HistGradientBoosting, XGBoost, LightGBM):</strong> grow trees one at a time, each correcting what the previous ones got wrong.</li>
+</ul>
+<p>On tabular data gradient boosting usually beats deep learning (Grinsztajn et al., 2022). But “usually wins” does not mean “always wins”: compare with a <strong>baseline</strong> first.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model (default settings)</th>
+<th>CV ROC-AUC (± sd across folds)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Predict that nobody is in arrears (DummyClassifier)</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<td>Logistic regression</td>
+<td><strong>0.692 ± 0.029</strong></td>
+</tr>
+<tr class="odd">
+<td>Random forest</td>
+<td>0.668 ± 0.037</td>
+</tr>
+<tr class="even">
+<td>HistGradientBoosting</td>
+<td>0.633 ± 0.036</td>
+</tr>
+</tbody>
+</table>
+<p>Here the risk rises with each factor in a fairly simple way, so logistic regression beats the untuned ensembles. Without the first two rows we would have no idea whether the random forest is any good.</p>
+<p><strong>In the lab:</strong> in <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a> (dataset B) logistic regression gets a CV AUC of 0.736 ± 0.019 and the untuned GBM 0.701. The tuned GBM gets 0.738, and 0.724 on the test set against 0.721 for logistic regression: a smaller difference than the CV variation.</p>
+</section>
+<section id="evaluation-you-can-trust-advanced-model-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-you-can-trust-advanced-model-evaluation">2. Evaluation you can trust (advanced model evaluation)</h2>
+<p>The ± in the table matters as much as the mean: logistic regression and the random forest differ by 0.024, but the sd across folds is about 0.03, so we cannot say which is better (Bates, Hastie &amp; Tibshirani, 2024 also show that intervals from CV tend to be too narrow).</p>
+<p>The data play three roles, and <strong>the test set is used once, at the end</strong>:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  D["all data"] --&gt; TR["train 75%"]
+  D --&gt; TE["test 25%&lt;br/&gt;set aside"]
+  TR --&gt; CV["CV on train&lt;br/&gt;compare · tune · pick threshold"]
+  CV --&gt; F["final model&lt;br/&gt;fit on all of train"]
+  F --&gt; E["evaluate on test&lt;br/&gt;once"]
+  TE --&gt; E
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Choosing a model from test results again and again quietly turns the test set into tuning data, and the reported result becomes too good (Cawley &amp; Talbot, 2010). With little data, use <strong>nested CV</strong>: an inner CV tunes, an outer CV evaluates.</p>
+</section>
+<section id="hyperparameter-optimization" class="level2">
+<h2 class="anchored" data-anchor-id="hyperparameter-optimization">3. Hyperparameter optimization</h2>
+<p>Hyperparameters are the settings chosen before fitting, such as the number of trees, the depth or the learning rate (sklearn §3.2, Bischl et al., 2023).</p>
+<ul>
+<li><strong>Grid search</strong> tries every combination, and the count grows fast: 3 × 4 × 3 × 3 = 108 combinations × 5 folds = 540 fits.</li>
+<li><strong>Random search</strong> tries a fixed number of random combinations (<code>n_iter</code>) and usually gets close in much less time.</li>
+<li>Smarter methods (successive halving, Hyperband, Optuna) drop poor settings early.</li>
+</ul>
+<p>The one rule you must not break: <strong>all tuning happens in CV on the training data</strong>, never by looking at the test score.</p>
+<p><strong>In the lab:</strong> in our run (2026-12-11) Gemini chose a 108-combination grid for a random forest, which took 6 minutes in Colab, and reported a test AUC of 0.726 without a baseline; the logistic regression in <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a> gets 0.721.</p>
+</section>
+<section id="imbalanced-data" class="level2">
+<h2 class="anchored" data-anchor-id="imbalanced-data">4. Imbalanced data</h2>
+<p>With only 9% in arrears, a model that predicts “nobody is in arrears” gets an <strong>accuracy of 91.0%</strong> and catches no one. Even logistic regression at threshold 0.5 gets 90.9% accuracy and a recall of only 1.5%.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Predict nobody</th>
+<th>Logistic <span class="citation" data-cites="0.5">@0.5</span></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accuracy</td>
+<td>0.910</td>
+<td>0.909</td>
+<td>share correct overall: dominated by the large class</td>
+</tr>
+<tr class="even">
+<td>Recall</td>
+<td>0.000</td>
+<td>0.015</td>
+<td>share of businesses in arrears that are caught</td>
+</tr>
+<tr class="odd">
+<td>ROC-AUC</td>
+<td>0.500</td>
+<td>0.692</td>
+<td>how well risky businesses are ranked first</td>
+</tr>
+<tr class="even">
+<td>PR-AUC</td>
+<td>0.090</td>
+<td>0.227</td>
+<td>like ROC-AUC but focused on the small class; baseline = 0.09</td>
+</tr>
+</tbody>
+</table>
+<p>PR-AUC is more informative than ROC-AUC when the class of interest is small (Saito &amp; Rehmsmeier, 2015).</p>
+<p>There are three ways to <strong>handle imbalance</strong>: resampling (e.g.&nbsp;SMOTE), weighting (<code>class_weight="balanced"</code>), or <strong>moving the threshold</strong>. Here a balanced logistic regression reaches 59% recall, but its ROC-AUC stays at 0.691: it ranks no better. Its real effect is the same as lowering the threshold, paid for with wrong probabilities (section 5; van den Goorbergh et al., 2022).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Resampling before the split = data leakage
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>SMOTE creates new points by mixing existing ones. Done before the train/test split, test points become mixtures of training points. In <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a> this pushes the AUC to 0.900; with SMOTE inside a Pipeline (training folds only) it is 0.606.</p>
+</div>
+</div>
+<p><strong>In the lab:</strong> in <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a> (dataset A) Gemini applied SMOTE correctly after the split, but predicted at 0.5, caught only 5% of no-shows, and reported the task as done although the goal was not met.</p>
+</section>
+<section id="model-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="model-calibration">5. Model calibration</h2>
+<p>A <strong>calibrated</strong> model is one where, among cases it gives 20%, about 20% really are positive (sklearn §1.16). Check it with a reliability curve: group cases by predicted probability and compare with the observed rate.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Top 20% by predicted risk</th>
+<th>Mean predicted</th>
+<th>Actually in arrears</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logistic regression</td>
+<td>0.21</td>
+<td>0.20</td>
+</tr>
+<tr class="even">
+<td>Logistic regression, <code>class_weight="balanced"</code></td>
+<td><strong>0.71</strong></td>
+<td>0.20</td>
+</tr>
+</tbody>
+</table>
+<p>The balanced model predicts 0.44 on average while the true rate is 0.09, so its Brier score (lower is better) worsens from 0.078 to 0.213. If the probabilities feed a cost calculation or a risk report, fix them with <code>CalibratedClassifierCV</code> (Platt / isotonic) on data not used for fitting.</p>
+<p><strong>In the lab:</strong> in <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a> (dataset B) the balanced model predicts 0.77 for a group whose real late rate is 0.58 (Brier 0.2062); after calibration it is 0.1741, the same as plain logistic regression.</p>
+</section>
+<section id="cost-sensitive-learning-the-threshold-comes-from-costs" class="level2">
+<h2 class="anchored" data-anchor-id="cost-sensitive-learning-the-threshold-comes-from-costs">6. Cost-sensitive learning: the threshold comes from costs</h2>
+<p>Say auditing one business costs 1 unit of resources, and a business in arrears that is not audited loses 5 units of tax. Audit when the audit cost ≤ probability × loss, i.e.&nbsp;1 ≤ 5p, or <strong>p ≥ 0.2</strong> (Elkan, 2001). The formula holds <strong>only if the probabilities are calibrated</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Policy (3,000 training businesses, 269 in arrears)</th>
+<th>Audited</th>
+<th>Caught</th>
+<th>Total cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Audit nobody</td>
+<td>0</td>
+<td>0</td>
+<td>1,345</td>
+</tr>
+<tr class="even">
+<td>Audit everyone</td>
+<td>3,000</td>
+<td>269</td>
+<td>3,000</td>
+</tr>
+<tr class="odd">
+<td>Logistic <span class="citation" data-cites="0.5">@0.5</span></td>
+<td>11</td>
+<td>4</td>
+<td>1,336</td>
+</tr>
+<tr class="even">
+<td><strong>Logistic <span class="citation" data-cites="0.2">@0.2</span></strong></td>
+<td>224</td>
+<td>61</td>
+<td><strong>1,264</strong></td>
+</tr>
+<tr class="odd">
+<td>Balanced logistic <span class="citation" data-cites="0.5">@0.5</span></td>
+<td>1,011</td>
+<td>159</td>
+<td>1,561</td>
+</tr>
+<tr class="even">
+<td>Balanced logistic <span class="citation" data-cites="0.2">@0.2</span></td>
+<td>2,760</td>
+<td>260</td>
+<td>2,805</td>
+</tr>
+</tbody>
+</table>
+<p>Threshold 0.5 is barely better than auditing nobody, and the balanced model that “catches more” costs more than auditing nobody, because its inflated probabilities lead to too many audits. When unsure about calibration, find the cost-minimizing threshold with CV (<code>TunedThresholdClassifierCV</code>, sklearn §3.3) and report the test cost once.</p>
+<p><strong>In the lab:</strong> <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a> is the module’s Exercise: the CV threshold is 0.204 and the test cost 1,158, against 1,498 at 0.5. Gemini answered 0.20 correctly from the formula but never asked whether the probabilities were calibrated.</p>
+</section>
+<section id="explainable-ai-explaining-the-model-not-the-world" class="level2">
+<h2 class="anchored" data-anchor-id="explainable-ai-explaining-the-model-not-the-world">7. Explainable AI: explaining the model, not the world</h2>
+<p>The main tools (Molnar, <em>Interpretable Machine Learning</em> Ch. 19, 23; sklearn §5):</p>
+<ul>
+<li><strong>Permutation importance:</strong> shuffle one column on the test set and see how much the AUC drops. Use it instead of impurity importance, which overrates columns with many distinct values.</li>
+<li><strong>Partial dependence (PDP):</strong> if every case had the same value of this feature, what would the model predict on average?</li>
+</ul>
+<p>Permutation importance of HistGradientBoosting on the test set: <code>late_filings_3y</code> 0.071, <code>years_operating</code> 0.046, <code>revenue_change</code> 0.037; <code>reminder_letter</code> is about 0 (−0.005).</p>
+<p><strong>Do reminder letters help?</strong> Looked at directly, businesses that got a letter are in arrears <strong>10.5%</strong> of the time against 8.1% for those that did not, as if letters made things worse. But the office sends letters to businesses that filed late before, so the PDP of <code>reminder_letter</code> changes with the features in the model:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>PDP: no letter → letter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>with <code>late_filings_3y</code></td>
+<td>0.098 → <strong>0.072</strong> (down)</td>
+</tr>
+<tr class="even">
+<td>without <code>late_filings_3y</code></td>
+<td>0.085 → <strong>0.092</strong> (up)</td>
+</tr>
+</tbody>
+</table>
+<p>A PDP shows how <strong>the model</strong> uses a feature, not what would happen if we sent more letters in the real world. That question needs causal methods (Module 4) or a randomized trial. For high-stakes decisions Rudin (2019) argues for models that are interpretable from the start rather than explaining a black box afterwards.</p>
+<p><strong>In the lab:</strong> in <a href="../m2-predictive-modeling/m2-lab4-explain.html">Lab 4</a> (dataset A) Gemini read the numbers of a model without the patients’ no-show history and, in both Thai runs, advised the director to <strong>suspend the SMS reminders</strong>, although once the model knows the history the SMS PDP goes down (0.220 → 0.211).</p>
+</section>
+<section id="labs" class="level2">
+<h2 class="anchored" data-anchor-id="labs">Labs</h2>
+<p>Every lab works with Gemini in Colab on a free account. Open the starter and try first; open the answers page if you get stuck.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Lab</th>
+<th>📖 Read on the web</th>
+<th>✏️ Starter</th>
+<th>✅ Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1: Ensembles against a baseline, and tuning without touching the test set · 30 min · dataset B</td>
+<td><a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: A 79% accuracy that means nothing · 30 min · dataset A</td>
+<td><a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.en.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: Probabilities you can trust, and a threshold from costs (Exercise) · 35 min · dataset B</td>
+<td><a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.en.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: Explaining the model, not the world · 25 min · dataset A</td>
+<td><a href="../m2-predictive-modeling/m2-lab4-explain.html">answers + outputs</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.en.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.en.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+<p>Datasets A–C are simulated, not real data from any organization.</p>
+<p><strong>Exercise (category 3, 15%):</strong> Lab 3 is the graded exercise. Hand in your answer to its last 🤔 question: the model and threshold you choose with your reasons, compared with a baseline and with policies that use no model, without using the test set to choose.</p>
+</section>
+<section id="review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="review-questions">Review questions</h2>
+<ol type="1">
+<li>A random forest gets a ROC-AUC of 0.668. What else do you need to know before calling it “good”?</li>
+<li>Logistic regression gets 0.692 ± 0.029 and a random forest 0.668 ± 0.037. Can we say logistic regression is better?</li>
+<li>Why does choosing hyperparameters from test results make the reported result too good?</li>
+<li>What does 91% accuracy tell you on data where 9% are in arrears? Which metrics should you look at instead?</li>
+<li>What happens to the test result if SMOTE is applied to all the data before the train/test split?</li>
+<li>An audit costs 1 unit and missing a business in arrears costs 5. What should the threshold be, and what does the formula assume?</li>
+<li>The PDP of reminder letters changes direction when <code>late_filings_3y</code> is removed. What does that say about using XAI to decide policy?</li>
+</ol>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>James et al.&nbsp;(2023), <em>ISLP</em>, §8.2 “Bagging, Random Forests, Boosting” · <a href="https://www.statlearning.com" class="uri">https://www.statlearning.com</a></li>
+<li>scikit-learn User Guide §1.11 Ensembles, §1.16 Probability calibration, §3.1 Cross-validation, §3.2 Tuning hyper-parameters, §3.3 Tuning the decision threshold, §3.4 Metrics, §5 Inspection · <a href="https://scikit-learn.org/stable/user_guide.html" class="uri">https://scikit-learn.org/stable/user_guide.html</a></li>
+<li>Grinsztajn, Oyallon &amp; Varoquaux (2022), “Why do tree-based models still outperform deep learning on typical tabular data?”, NeurIPS · <a href="https://arxiv.org/abs/2207.08815" class="uri">https://arxiv.org/abs/2207.08815</a></li>
+<li>Cawley &amp; Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, <em>JMLR</em> 11 · <a href="https://jmlr.org/papers/v11/cawley10a.html" class="uri">https://jmlr.org/papers/v11/cawley10a.html</a></li>
+<li>Bates, Hastie &amp; Tibshirani (2024), “Cross-validation: what does it estimate and how well does it do it?”, <em>JASA</em> 119(546) · <a href="https://arxiv.org/abs/2104.00673" class="uri">https://arxiv.org/abs/2104.00673</a></li>
+<li>Bischl et al.&nbsp;(2023), “Hyperparameter optimization: Foundations, algorithms, best practices, and open challenges”, <em>WIREs DMKD</em> 13 · <a href="https://arxiv.org/abs/2107.05847" class="uri">https://arxiv.org/abs/2107.05847</a></li>
+<li>Saito &amp; Rehmsmeier (2015), “The Precision-Recall Plot Is More Informative than the ROC Plot…”, <em>PLOS ONE</em> · <a href="https://doi.org/10.1371/journal.pone.0118432" class="uri">https://doi.org/10.1371/journal.pone.0118432</a></li>
+<li>imbalanced-learn User Guide §2 Over-sampling, §9 Common pitfalls · <a href="https://imbalanced-learn.org/stable/user_guide.html" class="uri">https://imbalanced-learn.org/stable/user_guide.html</a></li>
+<li>van den Goorbergh et al.&nbsp;(2022), “The harm of class imbalance corrections for risk prediction models”, <em>JAMIA</em> 29(9) · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395" class="uri">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395</a></li>
+<li>Silva Filho et al.&nbsp;(2023), “Classifier calibration: a survey on how to assess and improve predicted class probabilities”, <em>Machine Learning</em> 112 · <a href="https://doi.org/10.1007/s10994-023-06336-7" class="uri">https://doi.org/10.1007/s10994-023-06336-7</a></li>
+<li>Elkan (2001), “The Foundations of Cost-Sensitive Learning”, IJCAI-01 · <a href="https://www.ijcai.org/proceedings/2001/133" class="uri">https://www.ijcai.org/proceedings/2001/133</a></li>
+<li>Molnar, <em>Interpretable Machine Learning</em> (3rd ed.), Ch. 19 PDP, Ch. 23 Permutation Feature Importance (CC BY-NC-SA 4.0) · <a href="https://christophm.github.io/interpretable-ml-book" class="uri">https://christophm.github.io/interpretable-ml-book</a></li>
+<li>Rudin (2019), “Stop explaining black box machine learning models for high stakes decisions…”, <em>Nature Machine Intelligence</em> 1(5) · <a href="https://doi.org/10.1038/s42256-019-0048-x" class="uri">https://doi.org/10.1038/s42256-019-0048-x</a></li>
+</ul>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In preparation
+<span class="screen-reader-only">Note</span>4 points to remember
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This page is being written.</p>
+<ol type="1">
+<li><strong>Always compare with a baseline, and keep the test set out of tuning.</strong> Ensembles do not always win, and a difference smaller than the CV variation is not evidence (<a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a>).</li>
+<li><strong>Accuracy misleads when classes are imbalanced.</strong> Use PR-AUC and recall, and resample only the training data, inside a Pipeline (<a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a>).</li>
+<li><strong>Probabilities must be calibrated, and the threshold comes from costs</strong>, not 0.5; find it with CV, not the test set (<a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a>).</li>
+<li><strong>Importance and PDPs explain the model, not causes.</strong> Explanations change with the features included, and AI easily turns them into policy advice (<a href="../m2-predictive-modeling/m2-lab4-explain.html">Lab 4</a>).</li>
+</ol>
 </div>
 </div>
-<section id="topics" class="level2">
-<h2 class="anchored" data-anchor-id="topics">Topics</h2>
-<ul>
-<li>Machine Learning &amp; Ensemble Models</li>
-<li>Advanced Model Evaluation</li>
-<li>Hyperparameter Optimization</li>
-<li>Imbalanced Data</li>
-<li>Model Calibration</li>
-<li>Cost-sensitive Learning</li>
-<li>Explainable AI</li>
+<p><strong>After this module you should be able to</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">build a baseline and report other models against it, with ± from CV</label></li>
+<li><label><input type="checkbox">tune hyperparameters with RandomizedSearchCV on the training data and evaluate on the test set once</label></li>
+<li><label><input type="checkbox">choose metrics for imbalanced data and keep SMOTE inside a Pipeline</label></li>
+<li><label><input type="checkbox">draw a reliability curve, compute the Brier score and calibrate a model</label></li>
+<li><label><input type="checkbox">set a threshold from costs and compare the cost with policies that use no model</label></li>
+<li><label><input type="checkbox">read permutation importance and PDPs without concluding causes</label></li>
 </ul>
-</section>
-<section id="labs" class="level2">
-<h2 class="anchored" data-anchor-id="labs">Labs</h2>
-<table class="caption-top">
+<p><strong>Common mistakes</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Lab</th>
-<th>📖 On this site</th>
-<th>✏️ Starter</th>
-<th>✅ Solution</th>
+<th>When you see</th>
+<th>Ask</th>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>“The model has 91% accuracy”</td>
+<td>What is the rate of the class we care about, and what does predicting the large class for everyone get?</td>
+</tr>
+<tr class="even">
+<td>“After tuning, the test AUC improved”</td>
+<td>Was the test set used to pick hyperparameters, and how far above the baseline is it compared with the CV ±?</td>
+</tr>
+<tr class="odd">
+<td>“We fixed imbalance with SMOTE and got AUC 0.90”</td>
+<td>Was resampling done before or after the split, and does the test set keep the real rate?</td>
+</tr>
+<tr class="even">
+<td>“We use threshold 0.5”</td>
+<td>What does each kind of mistake cost, and are the probabilities calibrated?</td>
+</tr>
+<tr class="odd">
+<td>“Feature X matters most, so we should change X”</td>
+<td>On which data was importance computed, and who decided who gets X in the first place?</td>
+</tr>
 </tbody>
 </table>
-</section>
-<section id="recap" class="level2">
-<h2 class="anchored" data-anchor-id="recap">Recap: closing the module</h2>
-<!-- Written in step 3 (CLAUDE.md): key points, what you can now do, common mistakes, on to the next module -->
+<p><strong>Next:</strong> in Workshop 1 groups compete to build models as human + AI teams and use the checklist above to review each other’s models.</p>
 
 
 </section>
@@ -813,8 +1209,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../w1-human-ai-modeling/index.html" class="pagination-link" aria-label="Workshop: Human + AI Predictive Modeling Challenge">
-        <span class="nav-page-text"><span class="chapter-title">Workshop: Human + AI Predictive Modeling Challenge</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="pagination-link" aria-label="Lab 1: Ensembles against a baseline, and tuning without touching the test set">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: Ensembles against a baseline, and tuning without touching the test set</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

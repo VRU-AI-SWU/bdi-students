@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../w1-human-ai-modeling/index.html" rel="next">
+<link href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" rel="next">
 <link href="../m1-genai-data-science/m1-lab4-verify-ai.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
 
@@ -164,6 +167,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2-predictive-modeling/m2-lab4-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../w1-human-ai-modeling/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span></a>
   </div>
 </li>
@@ -225,8 +248,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#หวขอ" id="toc-หวขอ" class="nav-link active" data-scroll-target="#หวขอ">หัวข้อ</a></li>
+  <li><a href="#วตถประสงค" id="toc-วตถประสงค" class="nav-link active" data-scroll-target="#วตถประสงค">วัตถุประสงค์</a></li>
+  <li><a href="#ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ" id="toc-ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ" class="nav-link" data-scroll-target="#ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ">ตัวอย่างตลอดทั้งหน้า: เลือกธุรกิจที่จะตรวจภาษี</a></li>
+  <li><a href="#ensemble-models-และ-baseline" id="toc-ensemble-models-และ-baseline" class="nav-link" data-scroll-target="#ensemble-models-และ-baseline">1. Ensemble models และ baseline</a></li>
+  <li><a href="#ประเมนโมเดลใหเชอได-advanced-model-evaluation" id="toc-ประเมนโมเดลใหเชอได-advanced-model-evaluation" class="nav-link" data-scroll-target="#ประเมนโมเดลใหเชอได-advanced-model-evaluation">2. ประเมินโมเดลให้เชื่อได้ (Advanced Model Evaluation)</a></li>
+  <li><a href="#hyperparameter-optimization" id="toc-hyperparameter-optimization" class="nav-link" data-scroll-target="#hyperparameter-optimization">3. Hyperparameter Optimization</a></li>
+  <li><a href="#ขอมลไมสมดล-imbalanced-data" id="toc-ขอมลไมสมดล-imbalanced-data" class="nav-link" data-scroll-target="#ขอมลไมสมดล-imbalanced-data">4. ข้อมูลไม่สมดุล (Imbalanced Data)</a></li>
+  <li><a href="#model-calibration" id="toc-model-calibration" class="nav-link" data-scroll-target="#model-calibration">5. Model Calibration</a></li>
+  <li><a href="#cost-sensitive-learning-threshold-มาจากตนทน" id="toc-cost-sensitive-learning-threshold-มาจากตนทน" class="nav-link" data-scroll-target="#cost-sensitive-learning-threshold-มาจากตนทน">6. Cost-sensitive Learning: threshold มาจากต้นทุน</a></li>
+  <li><a href="#explainable-ai-อธบายโมเดล-ไมใชอธบายโลก" id="toc-explainable-ai-อธบายโมเดล-ไมใชอธบายโลก" class="nav-link" data-scroll-target="#explainable-ai-อธบายโมเดล-ไมใชอธบายโลก">7. Explainable AI: อธิบายโมเดล ไม่ใช่อธิบายโลก</a></li>
   <li><a href="#labs" id="toc-labs" class="nav-link" data-scroll-target="#labs">Labs</a></li>
+  <li><a href="#คำถามทบทวน" id="toc-คำถามทบทวน" class="nav-link" data-scroll-target="#คำถามทบทวน">คำถามทบทวน</a></li>
+  <li><a href="#แหลงอางอง" id="toc-แหลงอางอง" class="nav-link" data-scroll-target="#แหลงอางอง">แหล่งอ้างอิง</a></li>
   <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap: ปิดท้าย module</a></li>
   </ul>
 </nav>
@@ -237,7 +270,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../m1-genai-data-science/index.html">วันที่ 1</a></li><li class="breadcrumb-item"><a href="../m2-predictive-modeling/index.html"><span class="chapter-title">Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-title">Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง</span></h1>
-<p class="subtitle lead">วันที่ 1</p>
+<p class="subtitle lead">วันที่ 1 · 2.5 ชั่วโมง (บรรยาย 30 นาที + lab 120 นาที)</p>
 </div>
 
 
@@ -255,34 +288,267 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Module page: hand-written (CLAUDE.md → step 3). Keep the Thai and English pages in step. -->
-<div class="callout callout-style-simple callout-note callout-titled">
+<p>Gemini สร้างโมเดล random forest พร้อมจูน hyperparameter ได้ในไม่กี่วินาที แต่โมเดลที่ “รันผ่าน” ยังไม่ใช่โมเดลที่ใช้ตัดสินใจได้ Module นี้ถามคำถามที่ AI มักข้าม: <strong>ดีกว่าวิธีง่ายๆ จริงไหม, วัดด้วยตัวชี้วัดที่ถูกไหม, ความน่าจะเป็นเชื่อได้ไหม, ควรตัดสินใจที่ threshold เท่าไร และคำอธิบายโมเดลบอกอะไรได้บ้าง</strong></p>
+<section id="วตถประสงค" class="level2">
+<h2 class="anchored" data-anchor-id="วตถประสงค">วัตถุประสงค์</h2>
+<p>หลังจบ module นี้ ผู้เรียนจะ</p>
+<ol type="1">
+<li>สร้าง baseline แล้วเปรียบเทียบ ensemble model กับมันอย่างยุติธรรม พร้อมบอกความไม่แน่นอนของผล</li>
+<li>จูน hyperparameter ด้วย cross-validation บน train โดยไม่ให้ test รั่วเข้าไป</li>
+<li>เลือกตัวชี้วัดที่เหมาะกับข้อมูลไม่สมดุล (PR-AUC, recall) และจัดการ imbalance โดยไม่ทำให้ข้อมูลรั่ว</li>
+<li>ตรวจและแก้ calibration ของความน่าจะเป็น แล้วตั้ง threshold จากต้นทุนของการตัดสินใจ</li>
+<li>อ่าน feature importance และ partial dependence ได้ถูกต้อง และไม่สรุปเป็นสาเหตุ</li>
+</ol>
+</section>
+<section id="ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ" class="level2">
+<h2 class="anchored" data-anchor-id="ตวอยางตลอดทงหนา-เลอกธรกจทจะตรวจภาษ">ตัวอย่างตลอดทั้งหน้า: เลือกธุรกิจที่จะตรวจภาษี</h2>
+<p>หน้านี้ใช้ <strong>ข้อมูลจำลอง C</strong> (<code>tax.csv</code>): ธุรกิจขนาดเล็ก 4,000 รายของสำนักงานภาษีสมมติ มีคอลัมน์ <code>region</code>, <code>sector</code>, <code>size</code>, <code>years_operating</code>, <code>revenue_mthb</code>, <code>revenue_change</code>, <code>e_filing</code>, <code>late_filings_3y</code> (ยื่นช้ากี่ครั้งใน 3 ปี), <code>reminder_letter</code> (ได้จดหมายเตือนไหม) และ <code>arrears</code> (ค้างชำระ: 1) ธุรกิจค้างชำระ <strong>9.0%</strong> ตัวเลขทุกตัวในหน้านี้คำนวณจากไฟล์นี้จริง: แบ่ง test 25% ไว้ก่อน แล้วประเมินบน train 3,000 รายด้วย 5-fold cross-validation (CV) ส่วน lab ใช้ข้อมูล A (นัดผู้ป่วย) และ B (ใบอนุญาต)</p>
+<p>โจทย์: <strong>“สำนักงานตรวจได้จำกัด ควรเลือกตรวจธุรกิจรายไหน”</strong></p>
+</section>
+<section id="ensemble-models-และ-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="ensemble-models-และ-baseline">1. Ensemble models และ baseline</h2>
+<p><strong>Ensemble</strong> รวมต้นไม้ตัดสินใจหลายต้นเข้าด้วยกัน (ISLP §8.2)</p>
+<ul>
+<li><strong>Bagging / Random Forest:</strong> สร้างต้นไม้จำนวนมากจากข้อมูลที่สุ่มซ้ำ แล้วเฉลี่ยคำตอบ ลดความแกว่งของต้นไม้ต้นเดียว</li>
+<li><strong>Boosting (เช่น HistGradientBoosting, XGBoost, LightGBM):</strong> สร้างต้นไม้ทีละต้น ต้นใหม่แก้ส่วนที่ต้นก่อนทายพลาด</li>
+</ul>
+<p>บนข้อมูลตาราง gradient boosting มักชนะ deep learning (Grinsztajn et al., 2022) แต่ “มักชนะ” ไม่ได้แปลว่า “ชนะเสมอ” ต้องเทียบกับ <strong>baseline</strong> ก่อน:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>โมเดล (ค่า default)</th>
+<th>ROC-AUC จาก CV (± sd ระหว่าง fold)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ทายว่าไม่มีใครค้าง (DummyClassifier)</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<td>Logistic regression</td>
+<td><strong>0.692 ± 0.029</strong></td>
+</tr>
+<tr class="odd">
+<td>Random forest</td>
+<td>0.668 ± 0.037</td>
+</tr>
+<tr class="even">
+<td>HistGradientBoosting</td>
+<td>0.633 ± 0.036</td>
+</tr>
+</tbody>
+</table>
+<p>ในข้อมูลนี้ความเสี่ยงเพิ่มขึ้นตามแต่ละปัจจัยแบบค่อนข้างตรงไปตรงมา logistic regression จึงชนะ ensemble ที่ยังไม่จูน ถ้าไม่มีแถวแรกและแถวที่สอง เราจะไม่รู้เลยว่า random forest “ดี” หรือไม่</p>
+<p><strong>ใน lab:</strong> <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a> (ข้อมูล B) logistic ได้ CV AUC 0.736 ± 0.019 ส่วน GBM ที่ยังไม่จูนได้ 0.701 GBM หลังจูนได้ 0.738 และบน test 0.724 เทียบกับ logistic 0.721 ต่างกันน้อยกว่าความแกว่งของ CV</p>
+</section>
+<section id="ประเมนโมเดลใหเชอได-advanced-model-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="ประเมนโมเดลใหเชอได-advanced-model-evaluation">2. ประเมินโมเดลให้เชื่อได้ (Advanced Model Evaluation)</h2>
+<p>ตัวเลข ± ในตารางข้างบนสำคัญเท่ากับค่าเฉลี่ย: logistic กับ random forest ต่างกัน 0.024 แต่ sd ระหว่าง fold ราว 0.03 จึงยังสรุปไม่ได้ว่าตัวไหนดีกว่า (Bates, Hastie &amp; Tibshirani, 2024 ยังชี้ว่าช่วงจาก CV มักแคบเกินจริงด้วย)</p>
+<p>ข้อมูลต้องแบ่งเป็น 3 บทบาท และ <strong>test ใช้ครั้งเดียวตอนจบ</strong>:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  D["ข้อมูลทั้งหมด"] --&gt; TR["train 75%"]
+  D --&gt; TE["test 25%&lt;br/&gt;เก็บไว้ ไม่แตะ"]
+  TR --&gt; CV["CV บน train&lt;br/&gt;เทียบโมเดล · จูน · หา threshold"]
+  CV --&gt; F["โมเดลสุดท้าย&lt;br/&gt;fit บน train ทั้งหมด"]
+  F --&gt; E["ประเมินบน test&lt;br/&gt;ครั้งเดียว"]
+  TE --&gt; E
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>ถ้าเลือกโมเดลจากผล test หลายรอบ test จะกลายเป็นข้อมูลจูนไปโดยไม่รู้ตัว ผลที่รายงานจึงดีเกินจริง (Cawley &amp; Talbot, 2010) เมื่อข้อมูลน้อย ให้ใช้ <strong>nested CV</strong>: CV ชั้นในจูน CV ชั้นนอกประเมิน</p>
+</section>
+<section id="hyperparameter-optimization" class="level2">
+<h2 class="anchored" data-anchor-id="hyperparameter-optimization">3. Hyperparameter Optimization</h2>
+<p>Hyperparameter คือค่าที่เราตั้งก่อน fit เช่น จำนวนต้นไม้ ความลึก learning rate (sklearn §3.2, Bischl et al., 2023)</p>
+<ul>
+<li><strong>Grid search</strong> ลองทุกชุด จำนวนรอบโตเร็วมาก: 3 × 4 × 3 × 3 = 108 ชุด × 5 fold = 540 ครั้ง</li>
+<li><strong>Random search</strong> สุ่มลองจำนวนรอบที่กำหนด (<code>n_iter</code>) มักได้ผลใกล้เคียงในเวลาน้อยกว่ามาก</li>
+<li>วิธีที่ฉลาดขึ้น (successive halving, Hyperband, Optuna) ตัดชุดที่แย่ทิ้งเร็ว</li>
+</ul>
+<p>กฎเดียวที่ห้ามพลาด: <strong>การจูนทุกขั้นเกิดใน CV บน train</strong> ไม่ใช่ดูผล test แล้วปรับ</p>
+<p><strong>ใน lab:</strong> ในการลองจริง (2026-12-11) Gemini เลือก grid 108 ชุดให้ random forest ใช้เวลา 6 นาทีใน Colab ได้ test AUC 0.726 โดยไม่เทียบกับ baseline ซึ่ง logistic regression ใน <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a> ได้ 0.721</p>
+</section>
+<section id="ขอมลไมสมดล-imbalanced-data" class="level2">
+<h2 class="anchored" data-anchor-id="ขอมลไมสมดล-imbalanced-data">4. ข้อมูลไม่สมดุล (Imbalanced Data)</h2>
+<p>เมื่อค้างชำระมีแค่ 9% โมเดลที่ทายว่า “ไม่มีใครค้าง” ได้ <strong>accuracy 91.0%</strong> ดูดีแต่จับไม่ได้สักราย แม้ logistic regression ที่ threshold 0.5 ก็ได้ accuracy 90.9% และ recall แค่ 1.5%</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ตัวชี้วัด</th>
+<th>ทายว่าไม่มีใครค้าง</th>
+<th>Logistic <span class="citation" data-cites="0.5">@0.5</span></th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accuracy</td>
+<td>0.910</td>
+<td>0.909</td>
+<td>ถูกกี่ % ทั้งหมด: ถูกครอบงำด้วยกลุ่มใหญ่</td>
+</tr>
+<tr class="even">
+<td>Recall</td>
+<td>0.000</td>
+<td>0.015</td>
+<td>จับรายที่ค้างได้กี่ %</td>
+</tr>
+<tr class="odd">
+<td>ROC-AUC</td>
+<td>0.500</td>
+<td>0.692</td>
+<td>จัดอันดับรายเสี่ยงไว้ก่อนได้ดีแค่ไหน</td>
+</tr>
+<tr class="even">
+<td>PR-AUC</td>
+<td>0.090</td>
+<td>0.227</td>
+<td>เหมือน ROC-AUC แต่เน้นกลุ่มเล็ก ค่าฐาน = 0.09</td>
+</tr>
+</tbody>
+</table>
+<p>PR-AUC บอกชัดกว่า ROC-AUC เมื่อกลุ่มที่สนใจเล็ก (Saito &amp; Rehmsmeier, 2015)</p>
+<p><strong>วิธีแก้ imbalance</strong> มี 3 แบบ: resample (เช่น SMOTE), ถ่วงน้ำหนัก (<code>class_weight="balanced"</code>) หรือ <strong>เลื่อน threshold</strong> ในข้อมูลนี้ logistic แบบ balanced ได้ recall 59% แต่ ROC-AUC 0.691 เท่าเดิม การจัดอันดับไม่ได้ดีขึ้น ผลจริงของมันเหมือนการลด threshold และแลกด้วยความน่าจะเป็นที่ผิด (หัวข้อ 5; van den Goorbergh et al., 2022)</p>
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>กำลังจัดทำ
+<span class="screen-reader-only">Warning</span>Resample ก่อนแบ่งข้อมูล = data leakage
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>เนื้อหาของหน้านี้กำลังจัดทำ</p>
+<p>SMOTE สร้างจุดใหม่จากการผสมจุดที่มีอยู่ ถ้าทำก่อนแบ่ง train/test จุดใน test จะเป็นลูกผสมของจุดใน train ใน <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a> ทำแบบนี้แล้ว AUC พุ่งเป็น 0.900 แต่เมื่อ SMOTE อยู่ใน Pipeline (ทำเฉพาะ train ในแต่ละ fold) เหลือ 0.606</p>
 </div>
 </div>
-<section id="หวขอ" class="level2">
-<h2 class="anchored" data-anchor-id="หวขอ">หัวข้อ</h2>
+<p><strong>ใน lab:</strong> <a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a> (ข้อมูล A) Gemini ทำ SMOTE หลังแบ่งข้อมูลถูกต้อง แต่ทายที่ 0.5 ได้ recall แค่ 5% แล้วสรุปว่า “ดำเนินการเรียบร้อย” ทั้งที่ยังไม่บรรลุเป้า</p>
+</section>
+<section id="model-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="model-calibration">5. Model Calibration</h2>
+<p>โมเดลที่ <strong>calibrate แล้ว</strong> คือโมเดลที่บอก 20% แล้วในกลุ่มนั้นค้างจริงราว 20% (sklearn §1.16) ตรวจด้วย reliability curve: แบ่งรายตามความน่าจะเป็นที่ทาย แล้วเทียบกับสัดส่วนจริง</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>กลุ่มที่ทายสูงสุด 20%</th>
+<th>ทายเฉลี่ย</th>
+<th>ค้างจริง</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logistic regression</td>
+<td>0.21</td>
+<td>0.20</td>
+</tr>
+<tr class="even">
+<td>Logistic แบบ <code>class_weight="balanced"</code></td>
+<td><strong>0.71</strong></td>
+<td>0.20</td>
+</tr>
+</tbody>
+</table>
+<p>โมเดลแบบ balanced ทายเฉลี่ย 0.44 ทั้งที่อัตราจริงคือ 0.09 Brier score (ยิ่งต่ำยิ่งดี) จึงแย่ลงจาก 0.078 เป็น 0.213 ถ้าต้องใช้ความน่าจะเป็นไปคำนวณต้นทุนหรือรายงานความเสี่ยง ต้องแก้ด้วย <code>CalibratedClassifierCV</code> (Platt / isotonic) บนข้อมูลที่ไม่ได้ใช้ fit</p>
+<p><strong>ใน lab:</strong> <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a> (ข้อมูล B) โมเดล balanced ทาย 0.77 ในกลุ่มที่เกินกำหนดจริง 0.58 (Brier 0.2062) หลัง calibrate เหลือ 0.1741 เท่ากับ logistic ธรรมดา</p>
+</section>
+<section id="cost-sensitive-learning-threshold-มาจากตนทน" class="level2">
+<h2 class="anchored" data-anchor-id="cost-sensitive-learning-threshold-มาจากตนทน">6. Cost-sensitive Learning: threshold มาจากต้นทุน</h2>
+<p>ให้การตรวจ 1 รายใช้ทรัพยากร 1 หน่วย และธุรกิจที่ค้างแต่ไม่ถูกตรวจทำให้เสียภาษี 5 หน่วย ตรวจเมื่อ ต้นทุนการตรวจ ≤ ความน่าจะเป็น × ความเสียหาย คือ 1 ≤ 5p หรือ <strong>p ≥ 0.2</strong> (Elkan, 2001) สูตรนี้ใช้ได้ <strong>เฉพาะเมื่อความน่าจะเป็น calibrate แล้ว</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>นโยบาย (train 3,000 ราย, ค้าง 269 ราย)</th>
+<th>ตรวจ</th>
+<th>จับได้</th>
+<th>ต้นทุนรวม</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ไม่ตรวจเลย</td>
+<td>0</td>
+<td>0</td>
+<td>1,345</td>
+</tr>
+<tr class="even">
+<td>ตรวจทุกราย</td>
+<td>3,000</td>
+<td>269</td>
+<td>3,000</td>
+</tr>
+<tr class="odd">
+<td>Logistic <span class="citation" data-cites="0.5">@0.5</span></td>
+<td>11</td>
+<td>4</td>
+<td>1,336</td>
+</tr>
+<tr class="even">
+<td><strong>Logistic <span class="citation" data-cites="0.2">@0.2</span></strong></td>
+<td>224</td>
+<td>61</td>
+<td><strong>1,264</strong></td>
+</tr>
+<tr class="odd">
+<td>Logistic balanced <span class="citation" data-cites="0.5">@0.5</span></td>
+<td>1,011</td>
+<td>159</td>
+<td>1,561</td>
+</tr>
+<tr class="even">
+<td>Logistic balanced <span class="citation" data-cites="0.2">@0.2</span></td>
+<td>2,760</td>
+<td>260</td>
+<td>2,805</td>
+</tr>
+</tbody>
+</table>
+<p>threshold 0.5 แทบไม่ต่างจากการไม่ตรวจเลย ส่วนโมเดล balanced ที่ดู “จับได้เยอะ” กลับแพงกว่าไม่ตรวจ เพราะความน่าจะเป็นที่สูงเกินจริงทำให้ตรวจมากเกินไป ถ้าไม่แน่ใจเรื่อง calibration ให้หา threshold ที่ต้นทุนต่ำสุดด้วย CV (<code>TunedThresholdClassifierCV</code>, sklearn §3.3) แล้วรายงานต้นทุนบน test ครั้งเดียว</p>
+<p><strong>ใน lab:</strong> <a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a> คือ Exercise ของ module: threshold จาก CV ได้ 0.204 และต้นทุนบน test 1,158 เทียบกับ 1,498 ที่ threshold 0.5 Gemini ตอบ 0.20 ถูกจากสูตร แต่ไม่ถามเลยว่าความน่าจะเป็น calibrate แล้วหรือยัง</p>
+</section>
+<section id="explainable-ai-อธบายโมเดล-ไมใชอธบายโลก" class="level2">
+<h2 class="anchored" data-anchor-id="explainable-ai-อธบายโมเดล-ไมใชอธบายโลก">7. Explainable AI: อธิบายโมเดล ไม่ใช่อธิบายโลก</h2>
+<p>เครื่องมือหลัก (Molnar, <em>Interpretable Machine Learning</em> บทที่ 19, 23; sklearn §5):</p>
 <ul>
-<li>Machine Learning และ Ensemble Models</li>
-<li>Advanced Model Evaluation</li>
-<li>Hyperparameter Optimization</li>
-<li>Imbalanced Data</li>
-<li>Model Calibration</li>
-<li>Cost-sensitive Learning</li>
-<li>Explainable AI</li>
+<li><strong>Permutation importance:</strong> สลับค่าคอลัมน์หนึ่งบน test แล้วดูว่า AUC ลดเท่าไร ใช้แทน impurity importance ซึ่งยกคอลัมน์ที่มีค่าหลากหลายขึ้นเกินจริง</li>
+<li><strong>Partial dependence (PDP):</strong> ถ้าทุกรายมีค่า feature นี้เท่ากัน โมเดลจะทายเฉลี่ยเท่าไร</li>
 </ul>
+<p>Permutation importance ของ HistGradientBoosting บน test: <code>late_filings_3y</code> 0.071, <code>years_operating</code> 0.046, <code>revenue_change</code> 0.037 ส่วน <code>reminder_letter</code> แทบเป็น 0 (−0.005)</p>
+<p><strong>จดหมายเตือนช่วยไหม</strong> ดูจากข้อมูลตรงๆ ธุรกิจที่ได้จดหมายค้าง <strong>10.5%</strong> เทียบกับ 8.1% ที่ไม่ได้ เหมือนจดหมายทำให้แย่ลง แต่สำนักงานส่งจดหมายให้รายที่เคยยื่นช้า PDP ของ <code>reminder_letter</code> จึงเปลี่ยนไปตาม feature ที่ใส่ในโมเดล:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>โมเดล</th>
+<th>PDP: ไม่ได้จดหมาย → ได้จดหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>มี <code>late_filings_3y</code></td>
+<td>0.098 → <strong>0.072</strong> (ลดลง)</td>
+</tr>
+<tr class="even">
+<td>ไม่มี <code>late_filings_3y</code></td>
+<td>0.085 → <strong>0.092</strong> (เพิ่มขึ้น)</td>
+</tr>
+</tbody>
+</table>
+<p>PDP บอกว่า <strong>โมเดล</strong> ใช้ feature อย่างไร ไม่ได้บอกว่าถ้าส่งจดหมายเพิ่มในโลกจริงจะเกิดอะไร การตอบคำถามนั้นต้องใช้วิธีเชิงสาเหตุ (Module 4) หรือการทดลองแบบสุ่ม สำหรับการตัดสินใจที่กระทบคนมาก Rudin (2019) เสนอให้ใช้โมเดลที่ตีความได้ตั้งแต่แรก แทนการอธิบายโมเดลกล่องดำทีหลัง</p>
+<p><strong>ใน lab:</strong> <a href="../m2-predictive-modeling/m2-lab4-explain.html">Lab 4</a> (ข้อมูล A) Gemini อ่านตัวเลขของโมเดลที่ไม่มีประวัติการผิดนัด แล้วทั้ง 2 รอบภาษาไทย แนะนำให้ผู้อำนวยการ <strong>“ระงับ” การส่ง SMS</strong> ทั้งที่เมื่อโมเดลรู้ประวัติ PDP ของ SMS กลับลดลง (0.220 → 0.211)</p>
 </section>
 <section id="labs" class="level2">
 <h2 class="anchored" data-anchor-id="labs">Labs</h2>
-<table class="caption-top">
+<p>ทุก lab ใช้ Gemini ใน Colab ได้ด้วยบัญชีฟรี เปิด starter แล้วลองทำก่อน ถ้าติดค่อยเปิดหน้าเฉลย</p>
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Lab</th>
@@ -292,12 +558,130 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test · 30 นาที · ข้อมูล B</td>
+<td><a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 2: Accuracy 79% ที่ไม่มีความหมาย · 30 นาที · ข้อมูล A</td>
+<td><a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise) · 35 นาที · ข้อมูล B</td>
+<td><a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก · 25 นาที · ข้อมูล A</td>
+<td><a href="../m2-predictive-modeling/m2-lab4-explain.html">เฉลย + output</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.student.ipynb">Colab</a></td>
+<td><a href="https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.ipynb">Colab</a></td>
+</tr>
 </tbody>
 </table>
+<p>ข้อมูล A–C เป็นข้อมูลจำลอง ไม่ใช่ข้อมูลจริงของหน่วยงานใด</p>
+<p><strong>Exercise (หมวด 3, 15%):</strong> Lab 3 คือแบบฝึกหัดที่ใช้ประเมิน ส่งคำตอบของคำถาม 🤔 ข้อสุดท้าย: เลือกโมเดลและ threshold พร้อมเหตุผล เทียบกับ baseline และนโยบายที่ไม่ใช้โมเดล โดยไม่ใช้ test ในการเลือก</p>
+</section>
+<section id="คำถามทบทวน" class="level2">
+<h2 class="anchored" data-anchor-id="คำถามทบทวน">คำถามทบทวน</h2>
+<ol type="1">
+<li>Random forest ได้ ROC-AUC 0.668 ต้องรู้อะไรเพิ่มก่อนบอกว่าโมเดลนี้ “ดี”</li>
+<li>Logistic ได้ 0.692 ± 0.029 random forest ได้ 0.668 ± 0.037 สรุปได้ไหมว่า logistic ดีกว่า</li>
+<li>ทำไมการเลือก hyperparameter จากผล test จึงทำให้ผลที่รายงานดีเกินจริง</li>
+<li>โมเดลที่ accuracy 91% บนข้อมูลที่ค้างชำระ 9% บอกอะไรได้บ้าง ควรดูตัวชี้วัดอะไรแทน</li>
+<li>ถ้าใช้ SMOTE กับข้อมูลทั้งหมดก่อนแบ่ง train/test จะเกิดอะไรขึ้นกับผลบน test</li>
+<li>การตรวจ 1 รายใช้ 1 หน่วย การพลาดรายที่ค้างเสีย 5 หน่วย threshold ควรเป็นเท่าไร และสูตรนี้ต้องการเงื่อนไขอะไร</li>
+<li>PDP ของจดหมายเตือนเปลี่ยนทิศเมื่อตัด <code>late_filings_3y</code> ออก บอกอะไรเกี่ยวกับการใช้ XAI ตัดสินนโยบาย</li>
+</ol>
+</section>
+<section id="แหลงอางอง" class="level2">
+<h2 class="anchored" data-anchor-id="แหลงอางอง">แหล่งอ้างอิง</h2>
+<ul>
+<li>James et al.&nbsp;(2023), <em>ISLP</em>, §8.2 “Bagging, Random Forests, Boosting” · <a href="https://www.statlearning.com" class="uri">https://www.statlearning.com</a></li>
+<li>scikit-learn User Guide §1.11 Ensembles, §1.16 Probability calibration, §3.1 Cross-validation, §3.2 Tuning hyper-parameters, §3.3 Tuning the decision threshold, §3.4 Metrics, §5 Inspection · <a href="https://scikit-learn.org/stable/user_guide.html" class="uri">https://scikit-learn.org/stable/user_guide.html</a></li>
+<li>Grinsztajn, Oyallon &amp; Varoquaux (2022), “Why do tree-based models still outperform deep learning on typical tabular data?”, NeurIPS · <a href="https://arxiv.org/abs/2207.08815" class="uri">https://arxiv.org/abs/2207.08815</a></li>
+<li>Cawley &amp; Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, <em>JMLR</em> 11 · <a href="https://jmlr.org/papers/v11/cawley10a.html" class="uri">https://jmlr.org/papers/v11/cawley10a.html</a></li>
+<li>Bates, Hastie &amp; Tibshirani (2024), “Cross-validation: what does it estimate and how well does it do it?”, <em>JASA</em> 119(546) · <a href="https://arxiv.org/abs/2104.00673" class="uri">https://arxiv.org/abs/2104.00673</a></li>
+<li>Bischl et al.&nbsp;(2023), “Hyperparameter optimization: Foundations, algorithms, best practices, and open challenges”, <em>WIREs DMKD</em> 13 · <a href="https://arxiv.org/abs/2107.05847" class="uri">https://arxiv.org/abs/2107.05847</a></li>
+<li>Saito &amp; Rehmsmeier (2015), “The Precision-Recall Plot Is More Informative than the ROC Plot…”, <em>PLOS ONE</em> · <a href="https://doi.org/10.1371/journal.pone.0118432" class="uri">https://doi.org/10.1371/journal.pone.0118432</a></li>
+<li>imbalanced-learn User Guide §2 Over-sampling, §9 Common pitfalls · <a href="https://imbalanced-learn.org/stable/user_guide.html" class="uri">https://imbalanced-learn.org/stable/user_guide.html</a></li>
+<li>van den Goorbergh et al.&nbsp;(2022), “The harm of class imbalance corrections for risk prediction models”, <em>JAMIA</em> 29(9) · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395" class="uri">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9382395</a></li>
+<li>Silva Filho et al.&nbsp;(2023), “Classifier calibration: a survey on how to assess and improve predicted class probabilities”, <em>Machine Learning</em> 112 · <a href="https://doi.org/10.1007/s10994-023-06336-7" class="uri">https://doi.org/10.1007/s10994-023-06336-7</a></li>
+<li>Elkan (2001), “The Foundations of Cost-Sensitive Learning”, IJCAI-01 · <a href="https://www.ijcai.org/proceedings/2001/133" class="uri">https://www.ijcai.org/proceedings/2001/133</a></li>
+<li>Molnar, <em>Interpretable Machine Learning</em> (3rd ed.), บทที่ 19 PDP, บทที่ 23 Permutation Feature Importance (CC BY-NC-SA 4.0) · <a href="https://christophm.github.io/interpretable-ml-book" class="uri">https://christophm.github.io/interpretable-ml-book</a></li>
+<li>Rudin (2019), “Stop explaining black box machine learning models for high stakes decisions…”, <em>Nature Machine Intelligence</em> 1(5) · <a href="https://doi.org/10.1038/s42256-019-0048-x" class="uri">https://doi.org/10.1038/s42256-019-0048-x</a></li>
+</ul>
 </section>
 <section id="recap" class="level2">
 <h2 class="anchored" data-anchor-id="recap">Recap: ปิดท้าย module</h2>
-<!-- เขียนในขั้นที่ 3 (CLAUDE.md): ประเด็นสำคัญ, เช็กลิสต์สิ่งที่ต้องทำได้, ข้อผิดพลาดที่พบบ่อย, ต่อไปยัง module ถัดไป -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>4 ประเด็นที่ต้องจำ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>เทียบกับ baseline เสมอ และอย่าให้ test รั่วเข้าการจูน</strong> ensemble ไม่ได้ชนะเสมอ ความต่างที่เล็กกว่าความแกว่งของ CV ยังไม่ใช่หลักฐาน (<a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html">Lab 1</a>)</li>
+<li><strong>Accuracy หลอกได้เมื่อคลาสไม่สมดุล</strong> ใช้ PR-AUC และ recall และ resample เฉพาะใน train ภายใน Pipeline (<a href="../m2-predictive-modeling/m2-lab2-evaluation-imbalance.html">Lab 2</a>)</li>
+<li><strong>ความน่าจะเป็นต้อง calibrate และ threshold มาจากต้นทุน</strong> ไม่ใช่ 0.5 และหา threshold ด้วย CV ไม่ใช่ test (<a href="../m2-predictive-modeling/m2-lab3-calibration-cost.html">Lab 3</a>)</li>
+<li><strong>Importance และ PDP อธิบายโมเดล ไม่ใช่สาเหตุ</strong> คำอธิบายเปลี่ยนตาม feature ที่ใส่ และ AI แปลงมันเป็นข้อเสนอเชิงนโยบายได้ง่าย (<a href="../m2-predictive-modeling/m2-lab4-explain.html">Lab 4</a>)</li>
+</ol>
+</div>
+</div>
+<p><strong>หลังจบ module นี้ คุณควรทำได้</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">สร้าง baseline แล้วรายงานโมเดลอื่นเทียบกับมัน พร้อม ± จาก CV</label></li>
+<li><label><input type="checkbox">จูน hyperparameter ด้วย RandomizedSearchCV บน train และประเมิน test ครั้งเดียว</label></li>
+<li><label><input type="checkbox">เลือกตัวชี้วัดสำหรับข้อมูลไม่สมดุล และใส่ SMOTE ไว้ใน Pipeline</label></li>
+<li><label><input type="checkbox">วาด reliability curve, คำนวณ Brier score และ calibrate โมเดล</label></li>
+<li><label><input type="checkbox">ตั้ง threshold จากต้นทุน และเทียบต้นทุนกับนโยบายที่ไม่ใช้โมเดล</label></li>
+<li><label><input type="checkbox">อ่าน permutation importance และ PDP โดยไม่สรุปเป็นสาเหตุ</label></li>
+</ul>
+<p><strong>ข้อผิดพลาดที่พบบ่อย</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>เห็นแบบนี้</th>
+<th>ควรถาม</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“โมเดลได้ accuracy 91%”</td>
+<td>อัตราของกลุ่มที่สนใจเท่าไร และโมเดลที่ทายกลุ่มใหญ่ทุกรายได้เท่าไร</td>
+</tr>
+<tr class="even">
+<td>“จูนแล้ว AUC บน test ดีขึ้น”</td>
+<td>ใช้ test เลือก hyperparameter หรือเปล่า และดีกว่า baseline เท่าไรเทียบกับ ± ของ CV</td>
+</tr>
+<tr class="odd">
+<td>“แก้ imbalance ด้วย SMOTE แล้ว AUC 0.90”</td>
+<td>resample ก่อนหรือหลังแบ่งข้อมูล และ test ยังมีสัดส่วนจริงไหม</td>
+</tr>
+<tr class="even">
+<td>“ใช้ threshold 0.5”</td>
+<td>ต้นทุนของการพลาดแต่ละแบบเท่าไร และความน่าจะเป็น calibrate แล้วหรือยัง</td>
+</tr>
+<tr class="odd">
+<td>“feature X สำคัญที่สุด จึงควรแก้ X”</td>
+<td>importance คำนวณบนข้อมูลไหน และ X ถูกกำหนดให้ใครตั้งแต่ต้น</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ต่อไป:</strong> Workshop 1 ให้แต่ละกลุ่มแข่งกันสร้างโมเดลแบบมนุษย์ + AI และใช้ checklist ด้านบนตรวจโมเดลของกันและกัน</p>
 
 
 </section>
@@ -813,8 +1197,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../w1-human-ai-modeling/index.html" class="pagination-link" aria-label="Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์">
-        <span class="nav-page-text"><span class="chapter-title">Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../m2-predictive-modeling/m2-lab1-ensembles-tuning.html" class="pagination-link" aria-label="Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test">
+        <span class="nav-page-text"><span class="chapter-title">Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
