@@ -50,6 +50,15 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: โมเดลพยากรณ์ PM2.5 ที่ดีเกินจริง (Data Leakage) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab3-features-leakage.ipynb) |
 | Lab 4: ตรวจรายงานที่ Gemini เขียน (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m1-genai-data-science/m1-lab4-verify-ai.ipynb) |
 
+### Module 2: การสร้างแบบจำลองพยากรณ์ขั้นสูง
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Lab 1: Ensemble กับ baseline และการจูนที่ไม่แตะ test | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab1-ensembles-tuning.ipynb) |
+| Lab 2: Accuracy 79% ที่ไม่มีความหมาย (Imbalanced data) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab2-evaluation-imbalance.ipynb) |
+| Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.ipynb) |
+| Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.ipynb) |
+
 ## ข้อมูลที่ใช้
 
 notebook โหลดข้อมูลจากโฟลเดอร์ [`data/`](data/) ผ่าน URL โดยอัตโนมัติ ไม่ต้องดาวน์โหลดเอง
