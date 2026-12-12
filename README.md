@@ -59,7 +59,7 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.ipynb) |
 | Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.ipynb) |
 
-### Workshop: Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์
+### Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์
 
 | Lab | ✏️ ลงมือทำ | ✅ เฉลย |
 |---|---|---|
@@ -84,6 +84,14 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.ipynb) |
 | Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.ipynb) |
 
+### Workshop: พยากรณ์และเปรียบเทียบสถานการณ์
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Workshop 2 · 1: รอบ AI (Gemini พยากรณ์และเปรียบเทียบแผนเองใน notebook เปล่า) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab1-ai-round.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab1-ai-round.ipynb) |
+| Workshop 2 · 2: พยากรณ์ไตรมาสที่ซ่อนไว้ พร้อมช่วง 80% (เฉลยใช้ชุด D) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab2-forecast.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab2-forecast.ipynb) |
+| Workshop 2 · 3: เปรียบเทียบ 2 แผนด้วย scenario พร้อมสมมติฐานและช่วง (เฉลยใช้ชุด D) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab3-scenario.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab3-scenario.ipynb) |
+
 ### Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)
 
 | Lab | ✏️ ลงมือทำ | ✅ เฉลย |
@@ -102,7 +110,7 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: เรื่องไหนให้คนตรวจ (Human-in-the-loop) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.ipynb) |
 | Lab 4: เล่าเรื่องจากหลักฐาน (ข้อเสนอที่ไม่เกินหลักฐาน) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.ipynb) |
 
-### Capstone: Capstone: AI Decision Intelligence Challenge
+### Capstone: AI Decision Intelligence Challenge
 
 | Lab | ✏️ ลงมือทำ | ✅ เฉลย |
 |---|---|---|

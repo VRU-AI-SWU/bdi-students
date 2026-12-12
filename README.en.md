@@ -84,6 +84,14 @@ open the lab's page on the course website, where each answer is folded so you ca
 | Lab 3: How much do promotions add, and next quarter's plan (Scenario analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.en.ipynb) |
 | Lab 4: Simulating an SMS policy before deciding (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.en.ipynb) |
 
+### Workshop: AI Forecasting & Scenario Challenge
+
+| Lab | ✏️ Starter | ✅ Solution |
+|---|---|---|
+| Workshop 2 · 1: The AI round (Gemini forecasts and compares the plans alone, in a bare notebook) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab1-ai-round.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab1-ai-round.en.ipynb) |
+| Workshop 2 · 2: Forecast the hidden quarter with an 80% range (reference answers use dataset D) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab2-forecast.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab2-forecast.en.ipynb) |
+| Workshop 2 · 3: Compare two plans with scenarios, assumptions and ranges (reference answers use dataset D) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab3-scenario.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w2-forecast-scenario/w2-lab3-scenario.en.ipynb) |
+
 ### Module 5: AI-Powered Prescriptive Analytics
 
 | Lab | ✏️ Starter | ✅ Solution |
