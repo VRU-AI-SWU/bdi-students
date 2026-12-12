@@ -86,6 +86,15 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: ถ้าสต็อกเพิ่ม กำไรเพิ่มเท่าไร (Sensitivity analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab3-sensitivity.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab3-sensitivity.ipynb) |
 | Lab 4: แผนจัดเจ้าหน้าที่เดือนหน้า (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab4-decision-exercise.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab4-decision-exercise.ipynb) |
 
+### Module 6: การตัดสินใจด้วย AI ที่อธิบายได้และรับผิดชอบ
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Lab 1: ทำไมคำร้องนี้เสี่ยงล่าช้า (SHAP อธิบายรายคำร้อง) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab1-shap.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab1-shap.ipynb) |
+| Lab 2: ใครได้โทรเตือน (Fairness และความเสี่ยงของการตัดสินใจ) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab2-fairness.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab2-fairness.ipynb) |
+| Lab 3: เรื่องไหนให้คนตรวจ (Human-in-the-loop) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.ipynb) |
+| Lab 4: เล่าเรื่องจากหลักฐาน (ข้อเสนอที่ไม่เกินหลักฐาน) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.ipynb) |
+
 ## ข้อมูลที่ใช้
 
 notebook โหลดข้อมูลจากโฟลเดอร์ [`data/`](data/) ผ่าน URL โดยอัตโนมัติ ไม่ต้องดาวน์โหลดเอง
