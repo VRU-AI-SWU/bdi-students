@@ -59,6 +59,13 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: ความน่าจะเป็นที่เชื่อได้ และ threshold จากต้นทุน (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.ipynb) |
 | Lab 4: อธิบายโมเดล ไม่ใช่อธิบายโลก (Explainable AI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.ipynb) |
 
+### Workshop: Workshop: มนุษย์ + AI สร้างแบบจำลองพยากรณ์
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Workshop 1 · 1: รอบ AI (Gemini สร้างโมเดลเองใน notebook เปล่า) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab1-ai-round.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab1-ai-round.ipynb) |
+| Workshop 1 · 2: ตัวให้คะแนนกลางและรอบ Data Scientist (เฉลยใช้ชุด B) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab2-challenge.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab2-challenge.ipynb) |
+
 ### Module 3: การพยากรณ์อนุกรมเวลาด้วย AI
 
 | Lab | ✏️ ลงมือทำ | ✅ เฉลย |

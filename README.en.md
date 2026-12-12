@@ -59,6 +59,13 @@ open the lab's page on the course website, where each answer is folded so you ca
 | Lab 3: Probabilities you can trust, and a threshold from costs (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab3-calibration-cost.en.ipynb) |
 | Lab 4: Explaining the model, not the world (explainable AI) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m2-predictive-modeling/m2-lab4-explain.en.ipynb) |
 
+### Workshop: Human + AI Predictive Modeling Challenge
+
+| Lab | ✏️ Starter | ✅ Solution |
+|---|---|---|
+| Workshop 1 · 1: The AI round (Gemini builds a model alone in a bare notebook) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab1-ai-round.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab1-ai-round.en.ipynb) |
+| Workshop 1 · 2: The shared scorer and the data scientist round (reference answers use dataset B) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab2-challenge.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/w1-human-ai-modeling/w1-lab2-challenge.en.ipynb) |
+
 ### Module 3: AI-Enhanced Forecasting
 
 | Lab | ✏️ Starter | ✅ Solution |
