@@ -77,6 +77,15 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 | Lab 3: โปรโมชันเพิ่มยอดขายเท่าไร และแผนไตรมาสหน้า (Scenario Analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab3-promo-scenario.ipynb) |
 | Lab 4: จำลองนโยบาย SMS ก่อนตัดสินใจ (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m4-causal-whatif/m4-lab4-simulation.ipynb) |
 
+### Module 5: การวิเคราะห์เชิงแนะนำทางเลือก (Prescriptive Analytics)
+
+| Lab | ✏️ ลงมือทำ | ✅ เฉลย |
+|---|---|---|
+| Lab 1: ควรรับนัดเกินกี่ราย (จากค่าพยากรณ์สู่การตัดสินใจ) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab1-overbooking.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab1-overbooking.ipynb) |
+| Lab 2: จัดเจ้าหน้าที่ลงโต๊ะงาน (Optimization: objective และ constraints) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab2-staff-allocation.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab2-staff-allocation.ipynb) |
+| Lab 3: ถ้าสต็อกเพิ่ม กำไรเพิ่มเท่าไร (Sensitivity analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab3-sensitivity.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab3-sensitivity.ipynb) |
+| Lab 4: แผนจัดเจ้าหน้าที่เดือนหน้า (Exercise) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab4-decision-exercise.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m5-prescriptive/m5-lab4-decision-exercise.ipynb) |
+
 ## ข้อมูลที่ใช้
 
 notebook โหลดข้อมูลจากโฟลเดอร์ [`data/`](data/) ผ่าน URL โดยอัตโนมัติ ไม่ต้องดาวน์โหลดเอง
