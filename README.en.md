@@ -95,6 +95,13 @@ open the lab's page on the course website, where each answer is folded so you ca
 | Lab 3: Which cases go to a person? (Human-in-the-loop) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab3-human-review.en.ipynb) |
 | Lab 4: Telling the story from the evidence (recommendations that stay within it) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/m6-responsible-decisions/m6-lab4-evidence-story.en.ipynb) |
 
+### Capstone: AI Decision Intelligence Challenge
+
+| Lab | ✏️ Starter | ✅ Solution |
+|---|---|---|
+| Capstone worked example: who gets a letter, whom to audit (all 5 steps) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.ipynb) |
+| Your group's Capstone: the 5-step template (reference answers use dataset A) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.en.ipynb) |
+
 ## Data
 
 The notebooks load their data from the [`data/`](data/) folder by URL; there is nothing to download.
