@@ -114,7 +114,7 @@ Notebook สำหรับหลักสูตรอบรม **การพ�
 
 | Lab | ✏️ ลงมือทำ | ✅ เฉลย |
 |---|---|---|
-| Capstone ตัวอย่าง: ส่งจดหมายให้ใคร ตรวจรายไหน (สายงานครบ 5 ขั้น) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.ipynb) |
+| Capstone ตัวอย่าง: ส่งจดหมายเตือนธุรกิจไหน และตรวจภาษีรายไหน (ทำครบ 5 ขั้น) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.ipynb) |
 | Capstone ของกลุ่ม: แม่แบบ 5 ขั้น (เฉลยตัวอย่างใช้ชุด A) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.ipynb) |
 
 ## ข้อมูลที่ใช้

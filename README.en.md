@@ -114,7 +114,7 @@ open the lab's page on the course website, where each answer is folded so you ca
 
 | Lab | ✏️ Starter | ✅ Solution |
 |---|---|---|
-| Capstone worked example: who gets a letter, whom to audit (all 5 steps) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.ipynb) |
+| Capstone worked example: which firms get a reminder letter, and which to audit (all 5 steps) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab1-worked-example.en.ipynb) |
 | Your group's Capstone: the 5-step template (reference answers use dataset A) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.en.student.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VRU-AI-SWU/bdi-students/blob/main/capstone/cap-lab2-team-template.en.ipynb) |
 
 ## Data
